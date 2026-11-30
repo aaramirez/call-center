@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CTI y ficha del cliente · Cómo funciona un call center · Cómo funciona un call center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un centro de contacto por dentro, para operadores y para bancos: la llamada de punta a punta, la central y las troncales SIP, el IVR, la distribución de llamadas, la ficha del cliente, la grabación y la calidad, la gestión de la fuerza de trabajo, los marcadores, la omnicanalidad, las métricas y el contact center en la nube.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="cti-y-ficha-del-cliente">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>call center</b></a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 13</span><h1>CTI y la ficha del cliente: la pantalla que se llena sola</h1><p class="lede">Cuando el teléfono del agente suena, su pantalla ya sabe quién llama, por qué y qué le pasa a su servicio. Esa magia tiene nombre: integración de telefonía y computación. Este capítulo muestra cómo viaja el contexto con la llamada y qué pasa cuando no viaja.</p></header>
+<section><div class="prose"><p>Domingo, 22:40. Patricia Rojas sale de un restaurante y descubre que le robaron la cartera. Con el celular que le quedó en el bolsillo llama al 0800-555-0200 de Banco Ejemplo. El IVR la reconoce por su número, le pide su documento, lo valida y le ofrece bloquear la tarjeta sola, con el teclado. Ella, nerviosa, marca «hablar con un agente». Unos segundos después contesta Gabriel: «Señora Rojas, habla Gabriel. Vamos a bloquear su tarjeta terminada en 4417 ahora mismo».</p><p>Patricia no dijo su nombre, ni su documento, ni qué tarjeta quería bloquear. Gabriel ya lo sabía todo antes de decir una palabra. Entre la llamada que sonó en su diadema y la pantalla que se llenó con los datos de Patricia hay una pieza que casi nadie ve: la que une el teléfono con la computadora. Este capítulo la abre.</p></div></section>
+<section><h2>La integración de telefonía y computación (CTI): que el sistema sepa quién llama</h2><div class="prose"><p><b>Imagínalo así.</b> En la recepción de un hotel antiguo, el teléfono de la recepción tenía una lucecita por habitación. Cuando sonaba, el recepcionista miraba qué luz estaba encendida, buscaba en el libro de huéspedes quién estaba en la 214 y contestaba: «Buenas noches, señor Pérez». En un hotel moderno, el teléfono y la computadora de la recepción están conectados: cuando llaman desde la 214, la pantalla muestra sola el nombre del huésped, su fecha de salida y si pidió que lo despierten.</p></div><div class="analogia"><b>Imagínalo así</b><p>El libro de huéspedes es el CRM, donde están los datos del cliente. La lucecita de la habitación es el número que llama. Y el cable invisible que hace que la computadora se entere de lo que pasa en el teléfono, y que el teléfono obedezca lo que se hace en la computadora, es la CTI. Sin ese cable, el recepcionista tiene que preguntar «¿de qué habitación me llama?» y buscar en el libro. Con el cable, empieza la conversación sabiendo con quién habla.</p></div><div class="prose"><p>La <b>CTI</b> (<i>Computer Telephony Integration</i>, integración de telefonía y computación) es el conjunto de programas que conecta la plataforma de voz (la central y el ACD de los capítulos <a href="03-central-y-troncales-sip.html">3</a> y <a href="05-acd-y-distribucion.html">5</a>) con las aplicaciones que el agente usa en su computadora. Hace dos cosas, una en cada sentido:</p><ul><li><b>Eventos</b> (<i>events</i>), de la voz hacia la computadora: «está sonando una llamada para el puesto 112», «el agente contestó», «el cliente quedó en espera», «la llamada se transfirió», «colgaron». Cada evento lleva datos: quién llama, a qué número llamó y lo que averiguó el IVR.</li><li><b>Comandos</b> (<i>commands</i>), de la computadora hacia la voz: contestar, poner en espera, transferir, conferenciar o colgar desde un botón de la pantalla, sin tocar un teléfono físico.</li></ul><p>Los datos que viajan con cada llamada tienen nombres propios que vale la pena reconocer:</p><ul><li><b>ANI</b> (<i>Automatic Number Identification</i>, identificación automática del número): el número desde el que llama el cliente. Es parecido al identificador de llamadas de un celular, pero viene de la red telefónica. En una llamada SIP viaja en las cabeceras del mensaje inicial (el protocolo SIP está explicado en <a href="https://aaramirez.github.io/telco/22-voz-sobre-ip.html" target="_blank" rel="noopener">Cómo funciona un telco, cap. 22</a>).</li><li><b>DNIS</b> (<i>Dialed Number Identification Service</i>, servicio de identificación del número marcado): el número al que llamó. Con él, la plataforma sabe si la llamada es para Fibra Ejemplo (0800-555-0100) o para Banco Ejemplo (0800-555-0200), aunque las dos lleguen por la misma troncal.</li><li><b>Datos adjuntos</b> (<i>attached data</i> o <i>call-attached data</i>): todo lo que el IVR y el ACD le pegaron a la llamada en el camino. El número de cliente encontrado, si la identidad quedó validada, la opción elegida en el menú, la falla masiva de la zona, la prioridad. En las redes SIP, una forma estándar de llevar estos datos de un equipo a otro es la cabecera <i>User-to-User</i> (<a href="https://www.rfc-editor.org/rfc/rfc7433" target="_blank" rel="noopener">RFC 7433</a>); dentro de una misma plataforma suelen viajar como variables de la llamada.</li></ul><p>En las centrales de los años noventa, la CTI se hacía con normas como <b>CSTA</b> (<i>Computer Supported Telecommunications Applications</i>, aplicaciones de telecomunicaciones asistidas por computadora, la norma ECMA-269) o con interfaces del sistema operativo como <b>TAPI</b> (<i>Telephony Application Programming Interface</i>, interfaz de programación de telefonía) de Windows. Hoy casi todas las plataformas ofrecen lo mismo con tecnologías de la web: los eventos llegan al navegador del agente por un canal <b>WebSocket</b> (una conexión que queda abierta para que el servidor avise apenas pasa algo) y los comandos se mandan con <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones) de tipo REST, las mismas que usan las aplicaciones de un celular. Amazon Connect, por ejemplo, publica una biblioteca abierta para que el CRM reciba esos eventos; Genesys, Twilio y Asterisk tienen las suyas.</p></div><figure class="fig fig-arquitectura" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 940 440" style="min-width:760px" role="img" aria-label="Arquitectura de la CTI: a la izquierda, la plataforma de voz con la troncal por donde entra la llamada con su ANI y su DNIS, el IVR y el ACD; en el medio, el servidor CTI; a la derecha, el puesto del agente con el teléfono por software y el CRM. Los eventos con los datos adjuntos van de la voz al puesto del agente; los comandos como contestar o transferir vuelven del puesto a la voz. Abajo a la derecha, la base de clientes que consulta el CRM">
+  <defs>
+    <marker id="c61-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="c61-ft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="c61-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  
+  <rect x="10" y="20" width="300" height="400" rx="12" class="d-oper" style="opacity:.5"/>
+  <text x="26" y="44" class="t t-xs t-b k-oper">PLATAFORMA DE VOZ</text>
+  <rect x="630" y="20" width="300" height="400" rx="12" class="d-sis" style="opacity:.5"/>
+  <text x="646" y="44" class="t t-xs t-b k-sis">PUESTO DEL AGENTE</text>
+
+  
+  <rect x="30" y="64" width="260" height="70" rx="10" class="caja"/>
+  <text x="46" y="90" class="t t-b">Troncal</text>
+  <text x="46" y="108" class="t t-s t-mono">ANI: número que llama</text>
+  <text x="46" y="124" class="t t-s t-mono">DNIS: 0800-555-0200</text>
+  <line x1="160" y1="134" x2="160" y2="166" class="ln" marker-end="url(#c61-fl)"/>
+  <rect x="30" y="168" width="260" height="70" rx="10" class="caja"/>
+  <text x="46" y="194" class="t t-b">IVR</text>
+  <text x="46" y="212" class="t t-s">busca y valida al cliente;</text>
+  <text x="46" y="228" class="t t-s">adjunta datos a la llamada</text>
+  <line x1="160" y1="238" x2="160" y2="270" class="ln" marker-end="url(#c61-fl)"/>
+  <rect x="30" y="272" width="260" height="70" rx="10" class="caja"/>
+  <text x="46" y="298" class="t t-b">ACD</text>
+  <text x="46" y="316" class="t t-s">elige al agente y hace</text>
+  <text x="46" y="332" class="t t-s">sonar su puesto</text>
+
+  
+  <rect x="370" y="200" width="200" height="110" rx="12" class="c-apl"/>
+  <text x="470" y="236" text-anchor="middle" class="t t-b">Servidor CTI</text>
+  <text x="470" y="256" text-anchor="middle" class="t t-s">traduce la voz a eventos</text>
+  <text x="470" y="272" text-anchor="middle" class="t t-s">y los clics a comandos</text>
+  <text x="470" y="292" text-anchor="middle" class="t t-s t-m">(WebSocket y API)</text>
+
+  
+  <line x1="290" y1="290" x2="368" y2="240" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c61-fa)"/>
+  <line x1="368" y1="282" x2="292" y2="324" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#c61-ft)"/>
+  <text x="300" y="232" class="t t-s k-apl t-b">eventos</text>
+  <text x="300" y="352" class="t t-s k-tra t-b">comandos</text>
+
+  
+  <rect x="650" y="64" width="260" height="90" rx="10" class="caja"/>
+  <text x="666" y="90" class="t t-b">Teléfono por software</text>
+  <text x="666" y="110" class="t t-s">contestar · espera · transferir</text>
+  <text x="666" y="128" class="t t-s">estado del agente</text>
+  <text x="666" y="144" class="t t-s t-m">la voz va por la diadema</text>
+  <rect x="650" y="200" width="260" height="110" rx="10" class="caja"/>
+  <text x="666" y="226" class="t t-b">CRM con la ficha</text>
+  <text x="666" y="246" class="t t-s">se abre sola con los</text>
+  <text x="666" y="262" class="t t-s">datos adjuntos: cliente,</text>
+  <text x="666" y="278" class="t t-s">validación, motivo, prioridad</text>
+
+  
+  <line x1="570" y1="230" x2="648" y2="230" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c61-fa)"/>
+  <line x1="570" y1="214" x2="648" y2="140" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c61-fa)"/>
+  <line x1="648" y1="290" x2="572" y2="290" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#c61-ft)"/>
+  <text x="578" y="182" class="t t-s k-apl">«suena»</text>
+  <text x="578" y="322" class="t t-s k-tra">«transferir»</text>
+
+  
+  <rect x="650" y="346" width="260" height="56" rx="10" class="caja"/>
+  <text x="666" y="370" class="t t-b">Base de clientes</text>
+  <text x="666" y="388" class="t t-s t-m">búsqueda por número o por cliente</text>
+  <line x1="780" y1="310" x2="780" y2="344" class="ln" marker-start="url(#c61-fl)" marker-end="url(#c61-fl)"/>
+
+  <text x="470" y="400" text-anchor="middle" class="t t-s t-m">Rosado: eventos con datos adjuntos.</text>
+  <text x="470" y="418" text-anchor="middle" class="t t-s t-m">Violeta: comandos que vuelven a la voz.</text>
+</svg></div><figcaption><b>Las piezas de la CTI.</b> A la izquierda, la plataforma de voz: la troncal por donde entra la llamada con su ANI y su DNIS, el IVR y el ACD. En el medio, el servidor CTI, que traduce lo que pasa en la voz a eventos y lo que hace el agente a comandos. A la derecha, el puesto del agente: el teléfono por software y el CRM en la misma pantalla. Las flechas rosadas que van hacia la derecha son eventos («suena», «contestó», «colgó»), con los datos adjuntos; las violetas que vuelven son comandos («contestar», «transferir»). Abajo, la base de clientes que el CRM consulta con el ANI o el número de cliente.</figcaption></figure></section>
+<section><h2>La ficha emergente: los datos del cliente antes de decir «hola»</h2><div class="prose"><p>La <b>ficha emergente</b> (<i>screen pop</i>) es la ventana con los datos del cliente que se abre sola en la pantalla del agente cuando le suena la llamada. Es la parte más visible de la CTI y la que más tiempo ahorra.</p><p>Así se arma la ficha de Patricia, paso a paso:</p><ol class="steps"><li><span><b>La llamada entra</b> por la troncal con su ANI (el celular de Patricia) y su DNIS (0800-555-0200).</span></li><li><span><b>El IVR busca al cliente.</b> Con el ANI consulta la base del banco y encuentra a una clienta con ese celular registrado. Le pide el documento por teclado y lo compara. Como coinciden, adjunta a la llamada: número de cliente, «identidad validada por IVR: número y documento», motivo «bloqueo por robo o pérdida».</span></li><li><span><b>El ACD elige agente</b> (capítulo 5): la llamada va a la cola del banco con prioridad alta, porque un bloqueo por robo no puede esperar, y Gabriel es el agente disponible.</span></li><li><span><b>El servidor CTI avisa</b> al escritorio de Gabriel: «suena una llamada», con todos los datos adjuntos.</span></li><li><span><b>El escritorio consulta el CRM</b> con el número de cliente y trae la ficha: nombre, productos, tarjetas, últimos contactos.</span></li><li><span><b>La ficha aparece</b> en la pantalla de Gabriel, al mismo tiempo que suena el tono en su diadema. Gabriel contesta ya sabiendo con quién habla y por qué.</span></li></ol><p>Todo eso ocurre en menos de un segundo. Si tarda más, la ficha llega cuando el agente ya está preguntando «¿con quién hablo?», y el ahorro se pierde. Por eso la consulta al CRM se hace con el dato más preciso que haya (el número de cliente que encontró el IVR, mejor que el ANI) y por eso las plataformas miden el tiempo entre el evento «suena» y la ficha en pantalla.</p></div><figure class="fig fig-flujo" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 1000 540" style="min-width:760px" role="img" aria-label="Flujo de la ficha emergente de la llamada de Patricia: la llamada entra con el ANI y el DNIS al IVR; el IVR consulta la base con el ANI y valida el documento; adjunta a la llamada el número de cliente, la validación y el motivo; el ACD elige a Gabriel; el servidor CTI manda al escritorio el evento suena con los datos adjuntos; el escritorio pide la ficha al CRM con el número de cliente; la ficha aparece mientras suena la diadema y Gabriel contesta">
+  <defs>
+    <marker id="c62-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="c62-ft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+  </defs>
+  <g class="t t-b" text-anchor="middle">
+    <rect x="20" y="14" width="120" height="50" rx="10" class="caja"/><text x="80" y="36">Patricia</text>
+    <rect x="180" y="14" width="120" height="50" rx="10" class="caja"/><text x="240" y="36">IVR</text>
+    <rect x="340" y="14" width="120" height="50" rx="10" class="caja"/><text x="400" y="36">ACD</text>
+    <rect x="490" y="14" width="140" height="50" rx="10" class="c-apl"/><text x="560" y="36">Servidor CTI</text>
+    <rect x="660" y="14" width="160" height="50" rx="10" class="caja"/><text x="740" y="36">Escritorio y CRM</text>
+  </g>
+  <g class="t t-s t-m" text-anchor="middle">
+    <text x="80" y="54">su celular</text><text x="240" y="54">menú y validación</text><text x="400" y="54">colas</text><text x="560" y="54">eventos</text><text x="740" y="54">pantalla de Gabriel</text>
+  </g>
+  <line x1="80" y1="64" x2="80" y2="490" class="vida"/>
+  <line x1="240" y1="64" x2="240" y2="490" class="vida"/>
+  <line x1="400" y1="64" x2="400" y2="490" class="vida"/>
+  <line x1="560" y1="64" x2="560" y2="490" class="vida"/>
+  <line x1="740" y1="64" x2="740" y2="490" class="vida"/>
+
+  <line x1="80" y1="106" x2="238" y2="108" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#c62-ft)"/>
+  <text x="90" y="98" class="t t-s">① llamada: ANI y DNIS</text>
+
+  <path d="M240 140 h40 v28 h-38" class="ln s-apl" style="stroke-width:2" marker-end="url(#c62-fa)"/>
+  <text x="290" y="150" class="t t-s">② busca por ANI</text>
+  <text x="290" y="166" class="t t-s">y valida el documento</text>
+
+  <line x1="240" y1="214" x2="398" y2="216" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c62-fa)"/>
+  <text x="250" y="200" class="t t-s">③ datos adjuntos:</text>
+  <text x="250" y="234" class="t t-s t-mono">cliente · validada · robo</text>
+
+  <path d="M400 262 h40 v26 h-38" class="ln s-apl" style="stroke-width:2" marker-end="url(#c62-fa)"/>
+  <text x="450" y="272" class="t t-s">④ elige a Gabriel</text>
+  <text x="450" y="288" class="t t-s">(cola del banco, alta)</text>
+
+  <line x1="400" y1="330" x2="558" y2="332" class="ln s-apl" style="stroke-width:2" marker-end="url(#c62-fa)"/>
+  <line x1="560" y1="350" x2="738" y2="352" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#c62-fa)"/>
+  <text x="570" y="342" class="t t-s">⑤ evento «suena» + datos</text>
+
+  <path d="M740 386 h40 v30 h-38" class="ln s-apl" style="stroke-width:2" marker-end="url(#c62-fa)"/>
+  <text x="730" y="398" text-anchor="end" class="t t-s">⑥ pide la ficha</text>
+  <text x="730" y="414" text-anchor="end" class="t t-s">con el n.º de cliente</text>
+
+  <rect x="660" y="436" width="160" height="40" rx="8" class="c-apl"/>
+  <text x="740" y="461" text-anchor="middle" class="t t-s t-b">⑦ ficha en pantalla</text>
+  <line x1="400" y1="456" x2="82" y2="458" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#c62-ft)"/>
+  <text x="110" y="448" class="t t-s">la diadema suena y Gabriel contesta</text>
+
+  <g class="t t-xs t-b">
+    <path d="M850 90v150" class="ln s-tra" style="stroke-width:3"/><text x="862" y="150" class="k-tra">EN EL IVR</text><text x="862" y="164" class="t-m">20 a 40 s</text><text x="862" y="178" class="t-m">(la clienta habla</text><text x="862" y="192" class="t-m">con el menú)</text>
+    <path d="M850 256v50" class="ln" style="stroke-width:3"/><text x="862" y="278" class="t-m">EN COLA</text><text x="862" y="292" class="t-m">lo que diga el ACD</text>
+    <path d="M850 322v160" class="ln s-apl" style="stroke-width:3"/><text x="862" y="390" class="k-apl">FICHA</text><text x="862" y="404" class="t-m">menos de 1 s:</text><text x="862" y="418" class="t-m">antes de que</text><text x="862" y="432" class="t-m">Gabriel conteste</text>
+  </g>
+  <text x="500" y="526" text-anchor="middle" class="t t-s t-m">Violeta: la voz. Rosado: datos y eventos. Las flechas que vuelven sobre sí mismas son trabajo interno de cada pieza.</text>
+</svg></div><figcaption><b>Cómo se arma la ficha emergente.</b> Cinco participantes: la clienta, el IVR, el ACD, el servidor CTI y el escritorio de Gabriel con el CRM; el tiempo corre hacia abajo. ① La llamada entra con el ANI y el DNIS. ② El IVR consulta la base con el ANI y valida el documento. ③ Adjunta a la llamada el número de cliente, la validación y el motivo. ④ El ACD elige a Gabriel. ⑤ El servidor CTI manda el evento «suena» con los datos adjuntos. ⑥ El escritorio pide la ficha al CRM con el número de cliente. ⑦ La ficha aparece mientras suena la diadema. A la derecha, el tiempo de cada fase: la ficha tiene que estar antes de que el agente conteste.</figcaption></figure><div class="prose"><p>¿Y si el ANI no sirve? Pasa más de lo que se cree. El cliente llama desde el teléfono de otra persona, desde un número oculto o desde un teléfono fijo compartido por toda una familia. Para eso la ficha tiene tres estados que el agente debe distinguir de un vistazo:</p><ul><li><b>Identificado y validado</b>: el IVR encontró al cliente y comprobó algo que solo él sabe (documento, clave, una pregunta). El agente puede ir al grano.</li><li><b>Identificado, sin validar</b>: el número coincide con un cliente, pero nadie comprobó que quien habla sea él. El agente ve la ficha, pero debe verificar antes de dar información o hacer cambios. Un número de teléfono <b>no es una prueba de identidad</b>: se puede falsificar, y el <a href="13-seguridad-cumplimiento-y-continuidad.html">capítulo 13</a> cuenta cómo lo aprovechan los estafadores.</li><li><b>Sin identificar</b>: el agente busca a mano, con lo que le dicte el cliente.</li></ul><p>La diferencia entre el primero y el segundo es la que más importa en un banco y la que más se olvida. Que la ficha de Patricia aparezca no autoriza a Gabriel a bloquear nada; que diga «identidad validada por IVR» sí, dentro de lo que las reglas del banco permitan con esa validación. Un bloqueo, que protege al cliente, suele pedir menos verificación que un cambio de dirección o un aumento de cupo, que podrían servirle a un estafador.</p><p>Compara las dos versiones de la misma llamada.</p></div><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ficha emergente</h3></div><p class="hint">Atiende la llamada de Patricia con y sin CTI. Enciende o apaga la ficha emergente, la validación de identidad en el IVR y el bloqueo integrado en la ficha, y mira qué pasos desaparecen, cuántos segundos tarda Gabriel en bloquear la tarjeta y cuántas horas de agente se ahorran en un mes.</p><style>
+[id="06-lab-1"] .c6a-sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+[id="06-lab-1"] .c6a-sw button{text-align:left;line-height:1.3}
+[id="06-lab-1"] .c6a-sw button small{display:block;font-weight:400;font-size:.78rem;opacity:.85}
+[id="06-lab-1"] .c6a-fila{display:grid;grid-template-columns:110px 1fr 64px;gap:8px;align-items:center;font:500 .84rem var(--f-display)}
+[id="06-lab-1"] .c6a-fila b{font-family:var(--f-mono);text-align:right}
+[id="06-lab-1"] .c6a-pasos{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.9rem}
+[id="06-lab-1"] .c6a-pasos li{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:baseline;padding:4px 8px;border-radius:6px;background:var(--paper)}
+[id="06-lab-1"] .c6a-pasos li i{width:12px;height:12px;border-radius:3px;display:block;align-self:center}
+[id="06-lab-1"] .c6a-pasos li b{font-family:var(--f-mono);font-weight:600}
+[id="06-lab-1"] .c6a-pasos li.fuera{opacity:.45;text-decoration:line-through}
+[id="06-lab-1"] .c6a-pasos li.fuera b{text-decoration:none}
+@media (max-width:480px){[id="06-lab-1"] .c6a-fila{grid-template-columns:1fr 56px}[id="06-lab-1"] .c6a-fila .crono-bar{grid-column:1/-1;grid-row:2}}
+</style>
+<div class="c6a-sw" role="group" aria-label="Qué tiene el centro de contacto">
+  <button type="button" id="c6a-cti" aria-pressed="true">Ficha emergente (CTI)<small>la ficha aparece al sonar la llamada</small></button>
+  <button type="button" id="c6a-ivr" aria-pressed="true">El IVR valida la identidad<small>número y documento antes de pasar al agente</small></button>
+  <button type="button" id="c6a-int" aria-pressed="true">Bloqueo integrado en la ficha<small>tarjetas y bloqueo sin abrir otro sistema</small></button>
+</div>
+<div class="btns"><button type="button" id="c6a-nada">Apagar todo</button><button type="button" id="c6a-todo">Encender todo</button></div>
+<div class="c6a-fila"><span>Sin nada</span><div class="crono-bar" id="c6a-b0" aria-hidden="true"></div><b id="c6a-t0"></b></div>
+<div class="c6a-fila"><span>Tu centro</span><div class="crono-bar" id="c6a-b1" aria-hidden="true"></div><b id="c6a-t1"></b></div>
+<div class="crono-ley" aria-hidden="true"><span><i style="background:var(--c-tra)"></i>saludo y motivo</span><span><i style="background:var(--warm)"></i>identificar y buscar</span><span><i style="background:var(--c-fis)"></i>verificar</span><span><i style="background:var(--c-apl)"></i>encontrar la tarjeta</span><span><i style="background:var(--good)"></i>bloquear</span></div>
+<ol class="c6a-pasos" id="c6a-pasos" aria-label="Pasos de la llamada"></ol>
+<div class="readout texto" id="c6a-out" aria-live="polite"></div>
+<p class="hint">Tiempos de ejemplo de una llamada de bloqueo. Con 1.200 bloqueos al mes en la cola del banco, cada segundo ahorrado son unos 20 minutos de agente por mes; y cada segundo antes del bloqueo es un segundo menos para un uso indebido de la tarjeta.</p></div></section>
+<section><h2>El escritorio del agente: teléfono por software, CRM, guiones y base de conocimiento en una pantalla</h2><div class="prose"><p>La ficha es una parte de algo más grande: el <b>escritorio del agente</b> (<i>agent desktop</i>), todo lo que el agente ve y usa durante la llamada. En un centro de contacto ordenado, está en una sola pantalla, casi siempre dentro del navegador:</p><ul><li><b>El teléfono por software</b> (<i>softphone</i>): los botones de contestar, espera, transferir, conferencia y colgar, el estado del agente (disponible, en pausa, en trabajo posterior) y un cronómetro de la llamada. Muchos funcionan con <b>WebRTC</b> (<i>Web Real-Time Communication</i>, comunicación en tiempo real por la web), la tecnología que permite que el navegador lleve la voz sin instalar nada.</li><li><b>El CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente): la ficha, los productos, el historial de contactos y los casos abiertos. Salesforce, Microsoft Dynamics 365, Zendesk o HubSpot son ejemplos del mercado; el curso <a href="https://aaramirez.github.io/sistemas-crm/temario.html" target="_blank" rel="noopener">Sistemas CRM</a> los explica a fondo.</li><li><b>El guion</b> (<i>script</i>): el texto o los pasos que el agente sigue en ciertas llamadas. Un buen guion no es un texto para leer de memoria, sino una guía que cambia según las respuestas del cliente: si dice que ya reinició el equipo, salta ese paso.</li><li><b>La base de conocimiento</b> (<i>knowledge base</i>): artículos con procedimientos, precios, coberturas y respuestas a las preguntas frecuentes. La mejor es la que aparece sola: si la llamada viene con el motivo «bloqueo por robo», el artículo del procedimiento de bloqueo se abre al lado de la ficha.</li><li><b>Los avisos</b>: fallas masivas, cambios de precios, campañas del día. Lo que todos los agentes deben saber antes de que el cliente lo cuente.</li></ul><p>Cuando cada una de esas cosas es una aplicación distinta, con su propio usuario y su propia ventana, el agente pasa buena parte de la llamada saltando entre pantallas y copiando datos de una a otra. Es la <b>silla giratoria</b> (<i>swivel chair</i>), como se le dice a ese ir y venir. El <b>escritorio unificado</b> (<i>unified desktop</i>) junta todo en una pantalla que se arma según la llamada. Es una de las inversiones que más bajan el AHT sin bajar la calidad.</p></div><figure class="fig fig-esquema" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 570" style="min-width:760px" role="img" aria-label="Escritorio de Lucía cuando suena la llamada de Héctor: arriba, la barra del teléfono por software con el estado en llamada, el cronómetro y los botones de espera, transferir y colgar; a la izquierda, la ficha de Héctor Salinas, casa 118 de Las Acacias, manzana 8, identificado por su número; en el centro, el estado del servicio con la ONT sin señal desde las 8:40, la conexión en la OLT-NORTE-1 puerto 0/5/1 caja NAP-ACA-08 y la falla masiva de las manzanas 7 y 8; a la derecha, el guion para clientes afectados por una falla masiva y el artículo de la base de conocimiento; abajo, el historial de contactos y el cuadro de tipificación">
+  <rect x="10" y="10" width="940" height="550" rx="12" class="caja"/>
+  
+  <rect x="20" y="20" width="920" height="52" rx="8" class="c-apl"/>
+  <circle cx="44" cy="46" r="7" class="c-enl"/>
+  <text x="60" y="51" class="t t-b">En llamada · 00:12</text>
+  <text x="210" y="51" class="t t-s t-mono">entrante · 0800-555-0100 · cola Fibra soporte</text>
+  <g class="t t-s t-b" text-anchor="middle">
+    <rect x="620" y="32" width="90" height="28" rx="6" class="caja"/><text x="665" y="51">Espera</text>
+    <rect x="720" y="32" width="100" height="28" rx="6" class="caja"/><text x="770" y="51">Transferir</text>
+    <rect x="830" y="32" width="96" height="28" rx="6" class="caja"/><text x="878" y="51">Colgar</text>
+  </g>
+
+  
+  <rect x="20" y="84" width="290" height="250" rx="8" class="caja"/>
+  <text x="34" y="108" class="t t-xs t-b t-m">FICHA DEL CLIENTE · CRM</text>
+  <text x="34" y="136" class="t t-b" style="font-size:16px">Héctor Salinas</text>
+  <text x="34" y="160" class="t t-s">Casa 118, Las Acacias</text>
+  <text x="34" y="178" class="t t-s">Manzana 8</text>
+  <text x="34" y="196" class="t t-s">Servicio: Internet por fibra</text>
+  <rect x="34" y="212" width="250" height="26" rx="6" class="c-fis"/>
+  <text x="44" y="230" class="t t-s t-b">identificado por su número, sin validar</text>
+  <text x="34" y="262" class="t t-s t-m">Motivo elegido en el IVR:</text>
+  <text x="34" y="280" class="t t-s t-b">«Sin Internet» → pidió agente</text>
+  <text x="34" y="306" class="t t-s t-m">Escuchó el aviso de falla masiva</text>
+  <text x="34" y="322" class="t t-s t-m">en el IVR antes de pedir agente</text>
+
+  
+  <rect x="322" y="84" width="300" height="250" rx="8" class="caja"/>
+  <text x="336" y="108" class="t t-xs t-b t-m">ESTADO DEL SERVICIO · RED Y OSS</text>
+  <rect x="336" y="122" width="272" height="56" rx="6" class="c-apl"/>
+  <text x="348" y="144" class="t t-b">ONT: sin señal</text>
+  <text x="348" y="164" class="t t-s">desde las 8:40 de hoy</text>
+  <text x="336" y="202" class="t t-s t-mono">OLT-NORTE-1 · puerto 0/5/1</text>
+  <text x="336" y="220" class="t t-s t-mono">caja NAP-ACA-08</text>
+  <rect x="336" y="236" width="272" height="84" rx="6" class="c-fis"/>
+  <text x="348" y="258" class="t t-b">Falla masiva asociada</text>
+  <text x="348" y="276" class="t t-s">cable de distribución cortado</text>
+  <text x="348" y="292" class="t t-s">manzanas 7 y 8</text>
+  <text x="348" y="308" class="t t-s">cuadrilla asignada · plazo del NOC</text>
+
+  
+  <rect x="634" y="84" width="306" height="250" rx="8" class="caja"/>
+  <text x="648" y="108" class="t t-xs t-b t-m">GUION · FALLA MASIVA</text>
+  <text x="648" y="134" class="t t-s">1. Confirmar la falla y la zona.</text>
+  <text x="648" y="154" class="t t-s">2. Informar el plazo del NOC.</text>
+  <text x="648" y="174" class="t t-s">3. No pedir reinicios ni agendar visita.</text>
+  <text x="648" y="194" class="t t-s">4. Ofrecer aviso por SMS al volver</text>
+  <text x="660" y="210" class="t t-s">el servicio.</text>
+  <line x1="648" y1="228" x2="926" y2="228" class="ln" style="stroke:var(--line)"/>
+  <text x="648" y="252" class="t t-xs t-b t-m">BASE DE CONOCIMIENTO</text>
+  <text x="648" y="276" class="t t-s t-b">Fallas masivas: qué decir y qué no</text>
+  <text x="648" y="296" class="t t-s">Ajustes en la factura por horas sin</text>
+  <text x="648" y="312" class="t t-s">servicio: quién los aplica</text>
+
+  
+  <rect x="20" y="346" width="440" height="204" rx="8" class="caja"/>
+  <text x="34" y="370" class="t t-xs t-b t-m">HISTORIAL DE CONTACTOS</text>
+  <text x="34" y="398" class="t t-s">Hoy 9:00 · IVR · aviso de falla masiva escuchado</text>
+  <text x="34" y="422" class="t t-s t-m">Sin otros contactos en los últimos 90 días</text>
+  <text x="34" y="446" class="t t-s t-m">Casos abiertos: ninguno</text>
+  <text x="34" y="490" class="t t-xs t-b t-m">ESTE CAPÍTULO</text>
+  <text x="34" y="512" class="t t-s">Todo lo que ves llegó solo: nadie le</text>
+  <text x="34" y="530" class="t t-s">preguntó nada a Héctor todavía.</text>
+
+  
+  <rect x="472" y="346" width="468" height="204" rx="8" class="caja"/>
+  <text x="486" y="370" class="t t-xs t-b t-m">TIPIFICACIÓN (AL CERRAR)</text>
+  <g class="t t-s">
+    <text x="486" y="398" class="t-m">Motivo</text><rect x="590" y="384" width="330" height="22" rx="4" class="caja"/><text x="600" y="400">Soporte técnico ▾</text>
+    <text x="486" y="428" class="t-m">Submotivo</text><rect x="590" y="414" width="330" height="22" rx="4" class="caja"/><text x="600" y="430">Sin servicio ▾</text>
+    <text x="486" y="458" class="t-m">Detalle</text><rect x="590" y="444" width="330" height="22" rx="4" class="caja"/><text x="600" y="460">Falla masiva ▾</text>
+    <text x="486" y="488" class="t-m">Resultado</text><rect x="590" y="474" width="330" height="22" rx="4" class="caja"/><text x="600" y="490" class="t-m">elegir al cerrar ▾</text>
+    <text x="486" y="520" class="t-m">Nota</text><rect x="590" y="506" width="330" height="32" rx="4" class="caja"/>
+  </g>
+</svg></div><figcaption><b>El escritorio de Lucía cuando suena la llamada de Héctor.</b> Una sola pantalla dividida en zonas. Arriba, la barra del teléfono por software: estado «en llamada», cronómetro y los botones de espera, transferir y colgar. A la izquierda, la ficha: Héctor Salinas, casa 118 de Las Acacias, manzana 8, identificado por su número. En el centro, el estado del servicio: la ONT sin señal desde las 8:40 y la falla masiva de las manzanas 7 y 8 asociada a su dirección. A la derecha, el guion para clientes afectados por una falla masiva y el artículo de la base de conocimiento. Abajo, el historial de contactos y el cuadro de tipificación que Lucía completará al cerrar.</figcaption></figure></section>
+<section><h2>Consultar los sistemas del negocio: el estado del equipo del cliente en el operador, los movimientos de la tarjeta en el banco</h2><div class="prose"><p>La ficha del CRM dice quién es el cliente. Pero para resolver, el agente casi siempre necesita saber qué le está pasando <b>ahora</b>, y eso no está en el CRM: está en los sistemas que operan el servicio. El escritorio los consulta por medio de una <b>capa de integración</b> (<i>integration layer</i>), un conjunto de servicios que traduce las preguntas del escritorio («¿cómo está el equipo de este cliente?») a las preguntas que entiende cada sistema.</p><p><b>En el operador</b>, la pantalla de Lucía junta datos de varios sistemas de Fibra Ejemplo:</p><ul><li>Del <b>inventario</b> y del <b>OSS</b> (<i>Operations Support Systems</i>, sistemas de soporte a la operación): en qué OLT, puerto y caja está conectada la casa de Héctor. Para la casa 118 es la <code>OLT-NORTE-1</code>, puerto <code>0/5/1</code>, caja <code>NAP-ACA-08</code>.</li><li>Del <b>NMS</b> (<i>Network Management System</i>, sistema de gestión de red): si hay una falla abierta que afecte a esa caja o a ese puerto. Hay una: el corte del cable de distribución de las manzanas 7 y 8.</li><li>De la OLT o del <b>ACS</b> (<i>Auto Configuration Server</i>, servidor de autoconfiguración): el estado de la ONT de Héctor, si está en línea, cuánta luz recibe y desde cuándo está caída. La de Héctor está sin señal desde las 8:40.</li></ul><p>Con eso, Lucía no tiene que pedirle a Héctor que reinicie el router ni que mire las luces: ya sabe que el problema está en la calle y no en su casa, que hay una cuadrilla trabajando y que no hace falta mandar un técnico. Cada uno de esos sistemas tiene su curso: <a href="https://aaramirez.github.io/oss/temario.html" target="_blank" rel="noopener">OSS</a>, <a href="https://aaramirez.github.io/nms/temario.html" target="_blank" rel="noopener">NMS</a>, <a href="https://aaramirez.github.io/ont/temario.html" target="_blank" rel="noopener">ONT</a> y <a href="https://aaramirez.github.io/gestion-remota-de-equipos/temario.html" target="_blank" rel="noopener">Gestión remota de equipos</a>. Aquí importa solo que el escritorio los consulta y muestra el resultado en un lenguaje que entiende cualquier agente: «sin señal por falla masiva», no «LOS en 0/5/1».</p><p><b>En el banco</b>, la pantalla de Gabriel consulta:</p><ul><li>El <b>core bancario</b> (el sistema central de cuentas del banco): las cuentas y el estado de Patricia como clienta.</li><li>El <b>procesador de tarjetas</b> (<i>card processor</i>): las tarjetas de Patricia, su estado, los últimos movimientos y la orden de bloqueo, que es el comando que importa esta noche (<a href="https://aaramirez.github.io/procesadores-de-tarjetas/temario.html" target="_blank" rel="noopener">Procesadores de tarjetas</a>).</li><li>El sistema <b>antifraude</b>: si en los últimos minutos hubo intentos de compra sospechosos con esa tarjeta (<a href="https://aaramirez.github.io/antifraude/temario.html" target="_blank" rel="noopener">Antifraude</a>).</li></ul><p>Las consultas tienen tres cuidados técnicos. <b>Tiempo</b>: si el sistema de la red tarda diez segundos en contestar, la ficha debe mostrar lo que tiene y avisar «estado del equipo: consultando», no quedarse en blanco. <b>Fallas</b>: si un sistema está caído, la pantalla debe decirlo, para que el agente no concluya que «el equipo está bien» porque no ve nada. <b>Mínimo necesario</b>: el agente ve lo que necesita para su tarea y nada más. Gabriel ve los últimos cuatro dígitos de la tarjeta, no el número completo; Lucía ve la potencia de la ONT, no el historial de navegación de nadie. El curso <a href="https://aaramirez.github.io/proteccion-de-datos/temario.html" target="_blank" rel="noopener">Protección de datos</a> cuenta por qué.</p></div><figure class="fig fig-arquitectura" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 480" style="min-width:760px" role="img" aria-label="Arquitectura de integración: arriba, el escritorio del agente; debajo, la capa de integración que recibe sus preguntas por API. A la izquierda, los sistemas de Fibra Ejemplo: CRM, inventario y OSS, NMS, y ACS u OLT con el estado de la ONT. A la derecha, los de Banco Ejemplo: CRM, core bancario, procesador de tarjetas y antifraude. Casi todas las conexiones son consultas de solo lectura; dos cambian algo: crear el caso en el CRM y bloquear la tarjeta">
+  <defs>
+    <marker id="c64-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="c64-fw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <rect x="330" y="16" width="300" height="60" rx="10" class="c-apl"/>
+  <text x="480" y="42" text-anchor="middle" class="t t-b">Escritorio del agente</text>
+  <text x="480" y="62" text-anchor="middle" class="t t-s">ficha, estado del servicio, acciones</text>
+  <line x1="480" y1="76" x2="480" y2="110" class="ln" marker-start="url(#c64-fl)" marker-end="url(#c64-fl)"/>
+  <text x="490" y="98" class="t t-s t-m">API</text>
+  <rect x="180" y="112" width="600" height="50" rx="10" class="c-tra"/>
+  <text x="480" y="134" text-anchor="middle" class="t t-b">Capa de integración</text>
+  <text x="480" y="152" text-anchor="middle" class="t t-s">traduce cada pregunta al idioma de cada sistema · consultas en paralelo · tiempos límite</text>
+
+  <rect x="10" y="196" width="455" height="276" rx="12" class="d-oper" style="opacity:.5"/>
+  <text x="26" y="460" class="t t-xs t-b k-oper">SISTEMAS DE FIBRA EJEMPLO</text>
+  <rect x="495" y="196" width="455" height="276" rx="12" class="d-sis" style="opacity:.5"/>
+  <text x="511" y="460" class="t t-xs t-b k-sis">SISTEMAS DE BANCO EJEMPLO</text>
+
+  
+  <rect x="26" y="236" width="200" height="96" rx="10" class="caja"/>
+  <text x="40" y="260" class="t t-b">CRM</text><text x="40" y="280" class="t t-s">quién es, historial,</text><text x="40" y="296" class="t t-s">casos abiertos</text>
+  <text x="40" y="320" class="t t-s t-b k-warm">escribe: crear el caso</text>
+  <rect x="246" y="236" width="204" height="96" rx="10" class="caja"/>
+  <text x="260" y="260" class="t t-b">Inventario y OSS</text><text x="260" y="280" class="t t-s">dónde está conectada</text><text x="260" y="296" class="t t-s">la casa (OLT, puerto, caja)</text>
+  <rect x="26" y="350" width="200" height="96" rx="10" class="caja"/>
+  <text x="40" y="374" class="t t-b">NMS</text><text x="40" y="394" class="t t-s">fallas abiertas en</text><text x="40" y="410" class="t t-s">esa caja o ese puerto</text>
+  <rect x="246" y="350" width="204" height="96" rx="10" class="caja"/>
+  <text x="260" y="374" class="t t-b">ACS u OLT</text><text x="260" y="394" class="t t-s">estado de la ONT: en línea,</text><text x="260" y="410" class="t t-s">luz recibida, desde cuándo</text>
+
+  
+  <rect x="511" y="236" width="200" height="96" rx="10" class="caja"/>
+  <text x="525" y="260" class="t t-b">CRM</text><text x="525" y="280" class="t t-s">quién es, historial,</text><text x="525" y="296" class="t t-s">reclamos abiertos</text>
+  <text x="525" y="320" class="t t-s t-b k-warm">escribe: crear el caso</text>
+  <rect x="731" y="236" width="204" height="96" rx="10" class="caja"/>
+  <text x="745" y="260" class="t t-b">Core bancario</text><text x="745" y="280" class="t t-s">cuentas y estado</text><text x="745" y="296" class="t t-s">de la clienta</text>
+  <rect x="511" y="350" width="200" height="96" rx="10" class="caja"/>
+  <text x="525" y="374" class="t t-b">Procesador de tarjetas</text><text x="525" y="394" class="t t-s">tarjetas, movimientos</text>
+  <text x="525" y="434" class="t t-s t-b k-warm">escribe: bloquear</text>
+  <rect x="731" y="350" width="204" height="96" rx="10" class="caja"/>
+  <text x="745" y="374" class="t t-b">Antifraude</text><text x="745" y="394" class="t t-s">intentos sospechosos</text><text x="745" y="410" class="t t-s">de los últimos minutos</text>
+
+  
+  <g style="stroke-width:1.6">
+    <line x1="230" y1="162" x2="126" y2="234" class="ln s-warm" marker-end="url(#c64-fw)"/>
+    <line x1="330" y1="162" x2="348" y2="234" class="ln" marker-end="url(#c64-fl)"/>
+    <path d="M200 162 C 10 200, 10 300, 24 398" class="ln" marker-end="url(#c64-fl)"/>
+    <path d="M420 162 C 470 220, 470 330, 452 398" class="ln" marker-end="url(#c64-fl)"/>
+    <line x1="620" y1="162" x2="611" y2="234" class="ln s-warm" marker-end="url(#c64-fw)"/>
+    <line x1="730" y1="162" x2="833" y2="234" class="ln" marker-end="url(#c64-fl)"/>
+    <path d="M560 162 C 490 220, 490 320, 509 410" class="ln s-warm" marker-end="url(#c64-fw)"/>
+    <path d="M760 162 C 950 200, 950 300, 937 398" class="ln" marker-end="url(#c64-fl)"/>
+  </g>
+</svg></div><figcaption><b>El escritorio y los sistemas del negocio.</b> En el centro, el escritorio del agente; debajo, la capa de integración, que recibe sus preguntas por API y las reparte. A la izquierda, los sistemas de Fibra Ejemplo: CRM, inventario y OSS (dónde está conectada la casa), NMS (fallas abiertas) y ACS u OLT (estado de la ONT). A la derecha, los de Banco Ejemplo: CRM, core bancario, procesador de tarjetas (estado y bloqueo) y antifraude. Las flechas son consultas de solo lectura, salvo dos que cambian algo y están marcadas: crear el caso en el CRM y bloquear la tarjeta. Cada sistema sigue siendo de su empresa; Contacto Uno solo accede a lo que el contrato le permite.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Consulta una ficha de cliente por API</h3></div><p>Vas a hacer lo mismo que hace el escritorio cuando arma la ficha: pedirle datos a un servicio por una API y medir cuánto tarda. Usarás JSONPlaceholder, un servicio público y gratuito de datos inventados que existe para practicar; no necesitas registro y solo lees.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -s "https://jsonplaceholder.typicode.com/users?email=Sincere@april.biz"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -s "https://jsonplaceholder.typicode.com/users/1/todos?completed=false"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -s -o NUL -w "%{time_total}" "https://jsonplaceholder.typicode.com/users?email=Sincere@april.biz"</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -s "https://jsonplaceholder.typicode.com/users?email=Sincere@april.biz"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -s "https://jsonplaceholder.typicode.com/users/1/todos?completed=false"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -s -o /dev/null -w "%{time_total}\n" "https://jsonplaceholder.typicode.com/users?email=Sincere@april.biz"</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>El primer comando busca a un «cliente» por su correo, como el escritorio busca por el número que llama. Mira qué campos trae y fíjate en el <code>id</code>.</span></li><li><span>El segundo usa ese <code>id</code> para traer sus tareas pendientes, como el escritorio trae los casos abiertos de un cliente.</span></li><li><span>El tercero no muestra los datos: solo cuántos segundos tardó la consulta completa. Córrelo tres o cuatro veces.</span></li></ol><p><b>Qué observar:</b> la respuesta es texto en formato <b>JSON</b> (<i>JavaScript Object Notation</i>, notación de objetos de JavaScript), campos con nombre y valor, que es lo que el escritorio recibe y convierte en una ficha bonita. Fíjate en que la segunda consulta depende de un dato de la primera: así se encadenan las consultas de la ficha, y cada eslabón suma tiempo. Desde una conexión doméstica, cada consulta suele tardar entre 0,1 y 0,6 segundos; si la ficha necesitara cinco consultas seguidas, ya pasaría del segundo y llegaría tarde. Por eso las plataformas hacen las consultas en paralelo y empiezan a buscar apenas el IVR identifica al cliente, antes de que el ACD elija agente.</p></div></section>
+<section><h2>Transferir con contexto: que el cliente no repita nada</h2><div class="prose"><p>Pocas cosas molestan más a un cliente que contar su problema dos veces. Y pocas cosas son más comunes: una encuesta tras otra muestra que tener que repetirse es de lo que más enoja a quien llama a un centro de contacto. Pasa en las <b>transferencias</b> (<i>transfers</i>), cuando el primer agente no puede resolver y pasa la llamada a otro.</p><p>Hay dos formas de transferir:</p><ul><li><b>Transferencia ciega</b> (<i>blind transfer</i>, también llamada directa o en frío): el agente manda la llamada a otra cola o a otra persona y cuelga. El cliente vuelve a esperar y el siguiente agente lo recibe sin saber nada, salvo lo que viaje en los datos de la llamada.</li><li><b>Transferencia consultada</b> (<i>warm transfer</i> o <i>consultative transfer</i>, en caliente): el agente deja al cliente en espera, habla primero con el especialista, le cuenta el caso y, cuando el otro acepta, une la llamada o se la pasa. Cuesta más tiempo al primer agente, pero el cliente no empieza de cero.</li></ul><p>Con CTI, las dos pueden llevar <b>contexto</b>: los datos adjuntos de la llamada se actualizan durante la conversación (identidad validada, motivo, notas del agente, lo que se revisó) y viajan con la llamada a la siguiente pantalla. El especialista recibe una ficha emergente que ya dice lo que el primer agente sabía.</p><p>Imagina una variante de la llamada de Héctor. Lucía le confirma la falla y que no necesita quedarse en casa, pero esta vez Héctor quiere algo más: que le descuenten de la factura las horas sin servicio. Lucía no puede aplicar ajustes de facturación; eso lo hace el equipo de facturación de Fibra Ejemplo. Si lo transfiere a ciegas y sin contexto, el especialista empieza: «¿Me dice su número de documento? ¿En qué lo puedo ayudar? ¿Desde cuándo está sin servicio?». Si lo transfiere con contexto, la ficha del especialista ya dice: «Héctor Salinas, identificado. Sin servicio desde las 8:40 por la falla masiva de las manzanas 7 y 8. Pide un ajuste por las horas sin servicio. Nota de Lucía: cliente informado de la falla, sin visita técnica». Y el especialista empieza: «Señor Salinas, ya veo lo de la falla. Revisemos el ajuste».</p></div><figure class="fig fig-flujo" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 560" style="min-width:760px" role="img" aria-label="Comparación de dos transferencias de la llamada de Héctor. A la izquierda, la ciega: Lucía manda la llamada a la cola de facturación y cuelga; Héctor vuelve a esperar; el especialista contesta sin datos y pregunta otra vez documento, motivo y desde cuándo. A la derecha, la consultada con contexto: Lucía actualiza los datos de la llamada, deja a Héctor en espera y llama al especialista; el especialista ve la ficha con el contexto y acepta; Lucía une la llamada y se despide; el especialista retoma donde quedó. Abajo, la ciega suma hasta cinco preguntas repetidas y la consultada con contexto, ninguna">
+  <defs>
+    <marker id="c65-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="c65-fw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+    <marker id="c65-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+  </defs>
+  <text x="240" y="26" text-anchor="middle" class="t t-b">Transferencia ciega, sin contexto</text>
+  <text x="720" y="26" text-anchor="middle" class="t t-b">Transferencia consultada, con contexto</text>
+  <line x1="480" y1="12" x2="480" y2="548" class="ln" style="stroke:var(--line)"/>
+
+  
+  <g class="t t-s t-b" text-anchor="middle">
+    <rect x="22" y="42" width="96" height="34" rx="8" class="caja"/><text x="70" y="64">Héctor</text>
+    <rect x="182" y="42" width="96" height="34" rx="8" class="caja"/><text x="230" y="64">Lucía</text>
+    <rect x="332" y="42" width="116" height="34" rx="8" class="caja"/><text x="390" y="64">Especialista</text>
+    <rect x="502" y="42" width="96" height="34" rx="8" class="caja"/><text x="550" y="64">Héctor</text>
+    <rect x="662" y="42" width="96" height="34" rx="8" class="caja"/><text x="710" y="64">Lucía</text>
+    <rect x="812" y="42" width="116" height="34" rx="8" class="caja"/><text x="870" y="64">Especialista</text>
+  </g>
+  <line x1="70" y1="76" x2="70" y2="470" class="vida"/>
+  <line x1="230" y1="76" x2="230" y2="150" class="vida"/>
+  <line x1="390" y1="76" x2="390" y2="470" class="vida"/>
+  <line x1="550" y1="76" x2="550" y2="470" class="vida"/>
+  <line x1="710" y1="76" x2="710" y2="400" class="vida"/>
+  <line x1="870" y1="76" x2="870" y2="470" class="vida"/>
+
+  
+  <line x1="230" y1="116" x2="388" y2="118" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#c65-fa)"/>
+  <text x="236" y="108" class="t t-s">① a la cola de facturación</text>
+  <text x="236" y="140" class="t t-s t-m">Lucía cuelga</text>
+  <rect x="20" y="170" width="100" height="70" rx="8" class="caja" style="stroke-dasharray:4 3"/>
+  <text x="70" y="196" text-anchor="middle" class="t t-s t-b">② espera</text>
+  <text x="70" y="212" text-anchor="middle" class="t t-s">otra vez,</text>
+  <text x="70" y="228" text-anchor="middle" class="t t-s">con música</text>
+  <line x1="390" y1="270" x2="72" y2="272" class="ln s-apl" style="stroke-width:2" marker-end="url(#c65-fa)"/>
+  <text x="120" y="262" class="t t-s">③ contesta sin datos en pantalla</text>
+  <line x1="390" y1="320" x2="72" y2="322" class="ln s-warm" style="stroke-width:2.4" marker-end="url(#c65-fw)"/>
+  <text x="96" y="312" class="t t-s t-b k-warm">④ «¿Su documento? ¿En qué lo ayudo?</text>
+  <text x="96" y="344" class="t t-s t-b k-warm">¿Desde cuándo está sin servicio?»</text>
+  <line x1="70" y1="380" x2="388" y2="382" class="ln s-warm" style="stroke-width:2" marker-end="url(#c65-fw)"/>
+  <text x="80" y="372" class="t t-s">Héctor cuenta todo de nuevo</text>
+  <line x1="390" y1="430" x2="72" y2="432" class="ln s-apl" style="stroke-width:2" marker-end="url(#c65-fa)"/>
+  <text x="120" y="422" class="t t-s">recién ahora: el ajuste</text>
+
+  
+  <path d="M710 104 h44 v26 h-42" class="ln s-apl" style="stroke-width:2" marker-end="url(#c65-fa)"/>
+  <text x="762" y="114" class="t t-s">① anota motivo</text>
+  <text x="762" y="130" class="t t-s">y nota en la llamada</text>
+  <rect x="500" y="160" width="100" height="44" rx="8" class="caja" style="stroke-dasharray:4 3"/>
+  <text x="550" y="178" text-anchor="middle" class="t t-s t-b">en espera</text>
+  <text x="550" y="194" text-anchor="middle" class="t t-s">unos segundos</text>
+  <line x1="710" y1="184" x2="868" y2="186" class="ln s-apl" style="stroke-width:2" marker-end="url(#c65-fa)"/>
+  <text x="716" y="176" class="t t-s">② «te paso un cliente…»</text>
+  <line x1="870" y1="240" x2="712" y2="242" class="ln s-enl" style="stroke-width:2" marker-end="url(#c65-fg)"/>
+  <text x="724" y="232" class="t t-s">③ ve la ficha y acepta</text>
+  <line x1="710" y1="300" x2="552" y2="302" class="ln s-apl" style="stroke-width:2" marker-end="url(#c65-fa)"/>
+  <text x="566" y="292" class="t t-s">④ los une y se despide</text>
+  <line x1="870" y1="370" x2="552" y2="372" class="ln s-enl" style="stroke-width:2.4" marker-end="url(#c65-fg)"/>
+  <text x="566" y="362" class="t t-s t-b k-enl">⑤ «Señor Salinas, ya veo lo de la</text>
+  <text x="566" y="394" class="t t-s t-b k-enl">falla. Revisemos el ajuste.»</text>
+
+  
+  <rect x="20" y="484" width="440" height="60" rx="10" class="caja" style="stroke:var(--warm)"/>
+  <text x="240" y="508" text-anchor="middle" class="t t-b k-warm">hasta 5 preguntas repetidas</text>
+  <text x="240" y="528" text-anchor="middle" class="t t-s t-m">otra espera en cola y más de dos minutos antes de resolver</text>
+  <rect x="500" y="484" width="440" height="60" rx="10" class="caja" style="stroke:var(--c-enl)"/>
+  <text x="720" y="508" text-anchor="middle" class="t t-b k-enl">ninguna pregunta repetida</text>
+  <text x="720" y="528" text-anchor="middle" class="t t-s t-m">unos segundos en espera; Lucía invierte su tiempo, Héctor no</text>
+</svg></div><figcaption><b>Transferencia ciega y transferencia consultada con contexto.</b> Dos columnas. A la izquierda, la ciega: ① Lucía manda la llamada a la cola de facturación y cuelga; ② Héctor vuelve a esperar; ③ el especialista contesta sin datos y ④ pregunta otra vez documento, motivo y desde cuándo. A la derecha, la consultada con contexto: ① Lucía actualiza los datos de la llamada con el motivo y su nota; ② deja a Héctor en espera y llama al especialista; ③ el especialista ve la ficha con el contexto y acepta; ④ Lucía une la llamada y se despide; ⑤ el especialista retoma donde quedó. Abajo de cada columna, cuántas preguntas repite el cliente y cuántos segundos se suman.</figcaption></figure><div class="prose"><p>Hay un costo escondido en las transferencias, aunque lleven contexto: cada una es un <b>segundo contacto</b> dentro de la misma llamada, con su espera y su AHT. Por eso los centros miden la tasa de transferencia y buscan que el primer agente pueda resolver más cosas, con más habilidades o con permisos para acciones simples. El <a href="11-metricas.html">capítulo 11</a> cuenta cómo se mide la resolución al primer contacto.</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Transferencia con contexto</h3></div><p class="hint">En la variante en que Héctor pide un ajuste, pasa su llamada de Lucía al especialista de facturación. Elige si la transferencia es ciega o consultada y qué datos viajan con ella, y mira qué preguntas tiene que repetir el especialista, cuántos segundos más pasa Héctor en la línea y cuánto esfuerzo le cuesta.</p><style>
+[id="06-lab-2"] .c6b-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:6px}
+[id="06-lab-2"] .c6b-g button{text-align:left}
+[id="06-lab-2"] .c6b-t{font:600 .82rem var(--f-display);color:var(--muted);margin:0}
+[id="06-lab-2"] .c6b-chat{display:grid;gap:6px;font-size:.92rem}
+[id="06-lab-2"] .c6b-chat p{margin:0;padding:7px 10px;border-radius:8px;background:var(--paper);border-left:4px solid var(--line)}
+[id="06-lab-2"] .c6b-chat p.rep{border-left-color:var(--warm);background:var(--warm-soft)}
+[id="06-lab-2"] .c6b-chat p.ok{border-left-color:var(--good);background:var(--good-soft)}
+[id="06-lab-2"] .c6b-chat p small{display:block;color:var(--muted);font-size:.78rem}
+[id="06-lab-2"] .c6b-fila{display:grid;grid-template-columns:1fr 64px;gap:8px;align-items:center;font:500 .84rem var(--f-display)}
+[id="06-lab-2"] .c6b-fila b{font-family:var(--f-mono);text-align:right}
+</style>
+<p class="c6b-t">Tipo de transferencia</p>
+<div class="btns" role="group" aria-label="Tipo de transferencia">
+  <button type="button" data-c6b-tipo="ciega" aria-pressed="true">Ciega: a la cola y cuelga</button>
+  <button type="button" data-c6b-tipo="consultada" aria-pressed="false">Consultada: habla antes con el especialista</button>
+</div>
+<p class="c6b-t">Datos que viajan con la llamada a la pantalla del especialista</p>
+<div class="c6b-g" role="group" aria-label="Datos que viajan con la llamada">
+  <button type="button" data-c6b="id" aria-pressed="false">Identidad validada</button>
+  <button type="button" data-c6b="mot" aria-pressed="false">Motivo: ajuste por horas sin servicio</button>
+  <button type="button" data-c6b="fm" aria-pressed="false">Falla masiva asociada (desde las 8:40)</button>
+  <button type="button" data-c6b="ont" aria-pressed="false">Estado de la ONT: sin señal</button>
+  <button type="button" data-c6b="nota" aria-pressed="false">Nota de Lucía</button>
+</div>
+<div class="btns"><button type="button" id="c6b-sin">Sin contexto</button><button type="button" id="c6b-con">Todo el contexto</button></div>
+<div class="c6b-fila"><div class="crono-bar" id="c6b-bar" aria-hidden="true"></div><b id="c6b-tot"></b></div>
+<div class="crono-ley" aria-hidden="true"><span><i style="background:var(--muted)"></i>espera de Héctor</span><span><i style="background:var(--warm)"></i>preguntas repetidas</span><span><i style="background:var(--good)"></i>resolver el ajuste</span></div>
+<div class="c6b-chat" id="c6b-chat" aria-label="Lo que dice el especialista al tomar la llamada"></div>
+<div class="readout texto" id="c6b-out" aria-live="polite"></div>
+<p class="hint">Tiempos de ejemplo. La espera en la cola de facturación (45 s) y la consulta de Lucía con el especialista (25 s) cambian según la hora; lo que no cambia es que cada dato que no viaja se vuelve una pregunta.</p></div></section>
+<section><h2>Tipificación y registro de la llamada en el CRM</h2><div class="prose"><p>Cuando la llamada termina, falta el último trabajo: dejar escrito qué pasó. Se hace en los segundos de <b>trabajo posterior a la llamada</b> (<i>after-call work</i>, ACW), los 60 que suma cada llamada de Fibra Ejemplo a su AHT de 320 segundos.</p><p>La parte central es la <b>tipificación</b> (<i>call disposition</i> o <i>wrap-up code</i>): elegir de una lista cerrada el motivo de la llamada y su resultado. La lista suele ser un árbol de tres o cuatro niveles:</p><div class="tbl"><table><thead><tr><th>Llamada</th><th>Motivo</th><th>Submotivo</th><th>Detalle</th><th>Resultado</th></tr></thead><tbody><tr><td>Héctor</td><td>Soporte técnico</td><td>Sin servicio</td><td>Falla masiva</td><td>Informado, sin visita</td></tr><tr><td>Patricia</td><td>Tarjetas</td><td>Bloqueo</td><td>Robo</td><td>Tarjeta bloqueada; reposición solicitada</td></tr></tbody></table></div><p>¿Por qué una lista cerrada y no un texto libre? Porque la tipificación es la materia prima de casi todas las decisiones del centro de contacto: cuántas llamadas de cada motivo llegan (lo que pronostica Sergio en el <a href="08-gestion-de-la-fuerza-de-trabajo.html">capítulo 8</a>), qué motivos crecen (lo que vigila Paula en el capítulo 7), qué se podría resolver en el IVR (capítulo 4) y qué le cuesta a cada empresa cliente cada tipo de problema. Un texto libre no se puede contar; un código, sí. El texto libre va aparte, en la <b>nota</b> del agente, para el que lea el caso después.</p><p>La tipificación tiene dos problemas conocidos. El primero es el <b>árbol demasiado grande</b>: con 200 códigos, el agente elige el primero que se parece, o el que está más arriba, y los datos dejan de servir. El segundo es el <b>apuro</b>: si el trabajo posterior se mide y presiona, el agente tipifica cualquier cosa para volver a estar disponible. Se combaten con árboles cortos, revisados cada cierto tiempo, y con la ayuda del propio sistema: el motivo que eligió el cliente en el IVR viene marcado de antemano, y el agente solo lo corrige si hace falta. Algunas plataformas ya proponen la tipificación y un resumen de la llamada con inteligencia artificial, a partir de la transcripción; el agente lo revisa y lo confirma.</p><p>Además del código, el CRM guarda el <b>registro de la interacción</b>: quién llamó, cuándo, por qué canal, qué agente atendió, cuánto duró, la grabación asociada (capítulo 7) y, si hace falta seguimiento, un <b>caso</b> o <b>ticket</b>. El caso de Héctor queda vinculado a la falla masiva: cuando la cuadrilla repare el cable, todos los casos vinculados se pueden cerrar juntos y avisar a cada cliente. Cómo funcionan los tickets y la mesa de ayuda del lado del operador está en <a href="https://aaramirez.github.io/telco/35-atencion-al-cliente.html" target="_blank" rel="noopener">Cómo funciona un telco, cap. 35</a>.</p></div><div class="caso"><b>Un caso real</b><p>Un centro de contacto de la región que atendía a un banco tenía la ficha emergente funcionando, pero sus agentes seguían pidiendo el documento a cada cliente. Al revisar las grabaciones descubrieron por qué: la ficha mostraba al cliente encontrado por el número que llamaba, sin decir si el IVR lo había validado, y los agentes, con razón, no se fiaban. Bastó con agregar un sello visible («validado por IVR: documento y clave» o «solo número, sin validar») y con escribir en el procedimiento qué podía hacer el agente en cada caso. El tiempo de identificación de los clientes validados bajó a la mitad, y las verificaciones de los no validados se volvieron más cuidadosas.</p></div><div class="ml"><b>En la práctica</b><p>Si eres agente o supervisas agentes, revisa tres cosas de tu ficha emergente. ¿Dice claramente si el cliente está validado o solo identificado por su número? ¿Muestra el motivo que eligió el cliente en el IVR, para no volver a preguntarlo? ¿Avisa cuando un sistema no respondió, en lugar de mostrar campos vacíos que parecen datos? Y antes de transferir, pregúntate: ¿lo que sé de este cliente va a llegar a la pantalla del siguiente, o se queda en mi cabeza?</p></div><div class="prose"><p>Gabriel bloqueó la tarjeta de Patricia en poco más de medio minuto, revisó con ella los últimos movimientos, pidió la reposición y dejó el caso anotado para el área de fraudes. Lucía, del otro lado del edificio, cerró la llamada de Héctor con su tipificación y su nota. Las dos conversaciones quedaron grabadas. Quién las escucha después, con qué pauta y para qué, es el tema del <a href="07-grabacion-y-calidad.html">capítulo 7</a>.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre un evento y un comando en la CTI?</summary><p>El evento va de la plataforma de voz a la computadora y avisa lo que pasó (suena, contestó, colgó), con sus datos; el comando va de la computadora a la voz y ordena algo (contestar, transferir, colgar).</p></details><details><summary>¿Qué son el ANI y el DNIS, y para qué sirve cada uno?</summary><p>El ANI es el número desde el que llama el cliente y sirve para buscarlo; el DNIS es el número que marcó y sirve para saber a qué empresa o servicio llamó.</p></details><details><summary>La ficha de un cliente aparece porque su número coincide con la base. ¿Puede el agente darle información sensible sin preguntar nada?</summary><p>No. Que el número coincida identifica, pero no valida: el número se puede falsificar o usar otra persona. El agente debe verificar la identidad, salvo que el IVR ya la haya validado y la ficha lo diga.</p></details><details><summary>¿Qué gana el cliente con una transferencia consultada frente a una ciega?</summary><p>No vuelve a esperar en una cola ni repite su historia: el especialista ya sabe el caso cuando toma la llamada.</p></details><details><summary>¿Por qué la tipificación se hace con una lista cerrada de códigos y no solo con texto libre?</summary><p>Porque los códigos se pueden contar y comparar: de ellos salen los pronósticos, los motivos que crecen y lo que se podría resolver en el IVR. El texto libre va aparte, en la nota.</p></details><details><summary>¿Por qué la ficha de Gabriel muestra solo los últimos cuatro dígitos de la tarjeta?</summary><p>Porque el agente ve solo lo necesario para su tarea; el número completo no le hace falta para bloquear y exponerlo aumenta el riesgo.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es WebRTC y qué hace falta, además del navegador, para que una llamada por WebRTC llegue a un teléfono común?<small>Pista: busca «WebRTC gateway SIP».</small></li><li>¿Qué es STIR/SHAKEN y cómo intenta impedir que se falsifique el número que llama?<small>Pista: busca «STIR SHAKEN <a href="https://www.rfc-editor.org/rfc/rfc8224" target="_blank" rel="noopener">RFC 8224</a> identidad del llamante».</small></li><li>¿Qué diferencia hay entre una API REST y un WebSocket, y por qué los eventos de una llamada usan el segundo?<small>Pista: busca «WebSocket vs REST tiempo real».</small></li><li>¿Qué es el CTI de primera parte (<i>first-party</i>) y el de tercera parte (<i>third-party</i>)?<small>Pista: busca «first-party third-party call control CSTA».</small></li><li>¿Qué es un middleware o bus de integración (ESB) y por qué muchas empresas lo ponen entre el escritorio y sus sistemas?<small>Pista: busca «enterprise service bus integración de sistemas».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Computer_telephony_integration" target="_blank" rel="noopener">Integración de telefonía y computación (Wikipedia, inglés) <small>lectura</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc7433" target="_blank" rel="noopener">RFC 7433: transporte de datos de usuario a usuario en SIP (inglés) <small>norma</small></a><a class="vid" href="https://ecma-international.org/publications-and-standards/standards/ecma-269/" target="_blank" rel="noopener">ECMA-269: la norma CSTA de control de llamadas (inglés) <small>norma</small></a><a class="vid" href="https://docs.aws.amazon.com/connect/latest/adminguide/what-is-a-contact-attribute.html" target="_blank" rel="noopener">Atributos de contacto en Amazon Connect: los datos que viajan con la llamada (inglés) <small>referencia</small></a><a class="vid" href="https://aaramirez.github.io/sistemas-crm/temario.html" target="_blank" rel="noopener">Sistemas CRM: el curso completo <small>curso</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const C={s:'var(--c-tra)',i:'var(--warm)',v:'var(--c-fis)',t:'var(--c-apl)',b:'var(--good)'};
+  const st={cti:true,ivr:true,int:true};
+  function pasos(o){
+    const P=[];
+    P.push({k:'s',t:o.cti?'Gabriel saluda por su nombre: «Señora Rojas, habla Gabriel»':'Gabriel saluda: «Banco Ejemplo, buenas noches, ¿con quién hablo?»',s:6});
+    P.push({k:'s',t:'Gabriel pregunta el motivo y Patricia cuenta el robo',s:8,fuera:o.cti,por:'la ficha ya trae el motivo que eligió en el IVR'});
+    P.push({k:'i',t:'Pide el documento y Patricia lo dicta',s:18,fuera:o.cti,por:'el IVR encontró a la clienta por su número'});
+    P.push({k:'i',t:'Busca a la clienta en el CRM y abre su ficha',s:15,fuera:o.cti,por:'la ficha se abrió sola'});
+    P.push({k:'v',t:'Preguntas de verificación: fecha de nacimiento y una compra reciente',s:25,fuera:o.cti&&o.ivr,por:'la ficha dice «validada por IVR: número y documento»'});
+    if(o.cti&&o.ivr)P.push({k:'v',t:'Una sola pregunta de seguridad adicional',s:10});
+    if(!o.cti&&o.ivr)P.push({k:'v',t:'(El IVR validó, pero Gabriel no lo ve: sin CTI el dato no llega a su pantalla)',s:0});
+    P.push({k:'t',t:'Abre el sistema de tarjetas y busca las de Patricia',s:20,fuera:o.int,por:'las tarjetas están en la ficha'});
+    P.push({k:'t',t:o.int?'Confirma con Patricia la tarjeta terminada en 4417, que ve en la ficha':'Confirma con Patricia la tarjeta terminada en 4417',s:o.int?6:8});
+    P.push({k:'b',t:o.int?'Bloquea con un botón de la ficha y lee el número de reclamo':'Bloquea en el sistema de tarjetas y copia el número de reclamo al CRM',s:o.int?10:15});
+    return P;
+  }
+  const total=P=>P.filter(p=>!p.fuera).reduce((a,p)=>a+p.s,0);
+  function barra(el,P,max){
+    const vis=P.filter(p=>!p.fuera&&p.s>0);
+    el.innerHTML=vis.map(p=>'<i style="width:'+(p.s/max*100)+'%;background:'+C[p.k]+'"></i>').join('');
+  }
+  function calc(){
+    ['cti','ivr','int'].forEach(k=>$('#c6a-'+k).setAttribute('aria-pressed',st[k]?'true':'false'));
+    const P0=pasos({cti:false,ivr:false,int:false}), P1=pasos(st);
+    const t0=total(P0), t1=total(P1);
+    barra($('#c6a-b0'),P0,t0);barra($('#c6a-b1'),P1,t0);
+    $('#c6a-t0').textContent=t0+' s';$('#c6a-t1').textContent=t1+' s';
+    $('#c6a-pasos').innerHTML=P1.map(p=>'<li class="'+(p.fuera?'fuera':'')+'"><i style="background:'+C[p.k]+'"></i><span>'+p.t+(p.fuera?' <em>(no hace falta: '+p.por+')</em>':'')+'</span><b>'+(p.fuera?'0':p.s)+' s</b></li>').join('');
+    const ah=t0-t1, horas=ah*1200/3600;
+    let o='<span class="'+(t1<=40?'ok':'big')+'">Tarjeta bloqueada a los '+t1+' s de contestar (sin nada: '+t0+' s).</span>';
+    o+='<span>Ahorro por llamada: '+ah+' s ('+Math.round(ah/t0*100)+' %). Con 1.200 bloqueos al mes: unas '+horas.toLocaleString('de-DE',{maximumFractionDigits:1})+' horas de agente.</span>';
+    if(st.ivr&&!st.cti)o+='<span class="warn">El IVR validó a Patricia, pero sin ficha emergente ese dato se pierde: Gabriel vuelve a preguntarlo todo.</span>';
+    else if(st.cti&&!st.ivr)o+='<span>La ficha identifica a Patricia por su número, pero sin validación Gabriel debe verificar: un número no prueba la identidad.</span>';
+    else if(st.cti&&st.ivr&&!st.int)o+='<span>La identificación ya es rápida; ahora el tiempo se va en abrir otro sistema para encontrar la tarjeta y bloquearla.</span>';
+    else if(st.cti&&st.ivr&&st.int)o+='<span>Patricia no repitió nada de lo que ya dijo al IVR. El tiempo que queda es conversación útil.</span>';
+    $('#c6a-out').innerHTML=o;
+  }
+  ['cti','ivr','int'].forEach(k=>$('#c6a-'+k).addEventListener('click',()=>{st[k]=!st[k];calc();}));
+  $('#c6a-nada').addEventListener('click',()=>{st.cti=st.ivr=st.int=false;calc();});
+  $('#c6a-todo').addEventListener('click',()=>{st.cti=st.ivr=st.int=true;calc();});
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const box=document.getElementById('06-lab-2');
+  const st={tipo:'ciega',id:false,mot:false,fm:false,ont:false,nota:false};
+  const Q=[
+    {k:'id',q:'«¿Me confirma su número de documento y su fecha de nacimiento?»',s:25,ok:'«Señor Salinas, ya está identificado.»',verbal:false},
+    {k:'mot',q:'«¿En qué lo puedo ayudar?» Héctor vuelve a contar todo.',s:20,ok:'«Me dicen que quiere un ajuste por las horas sin servicio.»',verbal:true},
+    {k:'fm',q:'«¿Desde cuándo está sin servicio?»',s:10,ok:'«Veo la falla de su zona desde las 8:40.»',verbal:true},
+    {k:'ont',q:'«¿Ya reinició el equipo? ¿Qué luces tiene encendidas?»',s:30,ok:'«Su equipo está sin señal por la falla, no hace falta revisarlo.»',verbal:false},
+    {k:'nota',q:'«¿Qué le dijo mi compañera sobre el plazo de reparación?»',s:12,ok:'«Mi compañera ya le informó el plazo.»',verbal:true}];
+  const RES=60;
+  function calc(){
+    box.querySelectorAll('[data-c6b-tipo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c6bTipo===st.tipo?'true':'false'));
+    box.querySelectorAll('[data-c6b]').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.c6b]?'true':'false'));
+    const cons=st.tipo==='consultada';
+    const espera=cons?25:45;
+    let rep=0,repS=0,h='';
+    h+='<p><small>'+(cons?'Lucía deja a Héctor en espera y le cuenta el caso al especialista':'Lucía manda la llamada a la cola de facturación y cuelga; Héctor espera')+' · '+espera+' s</small>'+(cons?'«Te paso a un cliente de la falla de Las Acacias que pide un ajuste.»':'Música de espera.')+'</p>';
+    Q.forEach(x=>{
+      const viaja=st[x.k], dicho=cons&&x.verbal;
+      if(viaja||dicho){h+='<p class="ok"><small>'+(viaja?'viajó en los datos de la llamada':'Lucía se lo dijo al consultar')+'</small>'+x.ok+'</p>';}
+      else{rep++;repS+=x.s;h+='<p class="rep"><small>el dato no llegó: pregunta repetida · '+x.s+' s</small>'+x.q+'</p>';}
+    });
+    h+='<p class="ok"><small>conversación útil · '+RES+' s</small>«Revisemos el ajuste por las horas sin servicio.»</p>';
+    $('#c6b-chat').innerHTML=h;
+    const tot=espera+repS+RES, max=45+97+RES;
+    $('#c6b-bar').innerHTML='<i style="width:'+(espera/max*100)+'%;background:var(--muted)"></i><i style="width:'+(repS/max*100)+'%;background:var(--warm)"></i><i style="width:'+(RES/max*100)+'%;background:var(--good)"></i>';
+    $('#c6b-tot').textContent=tot+' s';
+    const esfuerzo=Math.min(5,1+rep*0.7+espera/45).toLocaleString('de-DE',{maximumFractionDigits:1});
+    let o='<span class="'+(rep===0?'ok':rep>2?'warn':'big')+'">Preguntas que Héctor tiene que responder otra vez: '+rep+' de 5 ('+repS+' s).</span>';
+    o+='<span>Tiempo de Héctor desde que Lucía transfiere hasta que se resuelve: '+tot+' s. Esfuerzo percibido (1 = nada, 5 = mucho): '+esfuerzo+'.</span>';
+    if(cons)o+='<span>La consulta le cuesta a Lucía unos 25 s más de su tiempo, pero Héctor no vuelve a una cola.</span>';
+    else o+='<span>Con la transferencia ciega, Lucía queda libre enseguida; Héctor vuelve a esperar en otra cola.</span>';
+    if(!st.id)o+='<span>La identidad es lo único que la consulta de palabra no reemplaza: el especialista tiene que verla validada en su pantalla.</span>';
+    if(!st.ont&&rep>0)o+='<span>Sin el estado de la ONT, el especialista puede volver a diagnosticar un equipo que no tiene la culpa.</span>';
+    $('#c6b-out').innerHTML=o;
+  }
+  box.querySelectorAll('[data-c6b-tipo]').forEach(b=>b.addEventListener('click',()=>{st.tipo=b.dataset.c6bTipo;calc();}));
+  box.querySelectorAll('[data-c6b]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.c6b;st[k]=!st[k];calc();}));
+  $('#c6b-sin').addEventListener('click',()=>{['id','mot','fm','ont','nota'].forEach(k=>st[k]=false);calc();});
+  $('#c6b-con').addEventListener('click',()=>{['id','mot','fm','ont','nota'].forEach(k=>st[k]=true);calc();});
+  calc();
+})();
+</script>
+</body>
+</html>

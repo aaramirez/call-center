@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grabación y calidad · Cómo funciona un call center · Cómo funciona un call center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un centro de contacto por dentro, para operadores y para bancos: la llamada de punta a punta, la central y las troncales SIP, el IVR, la distribución de llamadas, la ficha del cliente, la grabación y la calidad, la gestión de la fuerza de trabajo, los marcadores, la omnicanalidad, las métricas y el contact center en la nube.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="grabacion-y-calidad">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>call center</b></a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 13</span><h1>Grabación y calidad: escuchar para mejorar</h1><p class="lede">«Esta llamada puede ser grabada con fines de calidad.» Detrás de esa frase hay un grabador que guarda miles de conversaciones al día, una analista que escucha algunas con una pauta en la mano y programas que transcriben todas las demás. Este capítulo cuenta para qué sirve cada cosa y qué no se debe grabar nunca.</p></header>
+<section><div class="prose"><p>Martes, 10:00. Paula, la analista de calidad de Contacto Uno, se pone los audífonos y abre la lista de llamadas del lunes de la cola de Fibra Ejemplo. Fueron miles. Ella va a escuchar unas veinte. Entre ellas está la de Héctor Salinas con Lucía, y otra, del mismo cuarto de hora, de una vecina de la manzana 7 que llamó por lo mismo y terminó la llamada sin saber cuándo volvería su Internet. Las dos tuvieron la misma falla, la misma espera y la misma ficha en pantalla. Una salió bien y la otra no. ¿Por qué?</p><p>Para contestar esa pregunta, el centro de contacto tiene tres herramientas: la <b>grabación</b>, que guarda lo que pasó; la <b>evaluación de calidad</b>, en la que una persona escucha con una pauta; y la <b>analítica</b>, que deja que una computadora escuche todas las llamadas que ninguna persona alcanzaría. Este capítulo recorre las tres y termina con lo que nunca debe quedar grabado.</p></div></section>
+<section><h2>Grabar: voz, pantalla, consentimiento y cuánto tiempo se guarda</h2><div class="prose"><p><b>Imagínalo así.</b> Un equipo de fútbol graba todos sus partidos. El entrenador no los vuelve a ver completos: elige algunas jugadas, las mira con los jugadores y les muestra qué salió bien y qué no. Si hay una discusión con el árbitro, el video decide. Y si un jugador repite el mismo error en diez partidos, el video lo muestra mejor que cualquier opinión.</p></div><div class="analogia"><b>Imagínalo así</b><p>Las grabaciones de un centro de contacto sirven para lo mismo: para aprender (el entrenador es la analista de calidad), para resolver disputas («el agente me prometió un descuento») y para encontrar patrones que una sola llamada no muestra. Y como en el fútbol, grabar no sirve de nada si nadie mira.</p></div><div class="prose"><h3>Qué se graba y cómo</h3><p>La <b>grabación de llamadas</b> (<i>call recording</i>) guarda el audio de la conversación, desde que el agente contesta hasta que cuelga. Hay dos lugares típicos donde se hace la copia:</p><ul><li><b>En la central o en la plataforma</b>: el mismo software que conecta la llamada guarda el audio. Es lo más común en las centrales de código abierto como Asterisk y en las plataformas en la nube.</li><li><b>En un grabador aparte</b>: la central o el <b>SBC</b> (<i>Session Border Controller</i>, controlador de borde de sesión, la puerta de seguridad de la voz del <a href="03-central-y-troncales-sip.html">capítulo 3</a>) le manda una copia del audio a un sistema de grabación especializado. La norma para hacerlo en redes SIP es <b>SIPREC</b> (<i>SIP Recording</i>, grabación sobre SIP), descrita en la <a href="https://www.rfc-editor.org/rfc/rfc7866" target="_blank" rel="noopener">RFC 7866</a>: la central abre una sesión con el grabador y le envía los dos lados de la conversación, más los datos de la llamada (quién, cuándo, qué agente).</li></ul><p>Un detalle técnico con muchas consecuencias: se graba en <b>dos canales</b> (estéreo), el agente por uno y el cliente por otro. Con un solo canal mezclado se puede escuchar la llamada, pero con dos se puede saber quién dijo qué, cuánto habló cada uno y cuándo se interrumpieron. Eso es lo que necesita la analítica de la última parte del capítulo.</p><p>Además de la voz, muchos centros graban <b>la pantalla</b> del agente (<i>screen recording</i>) durante la llamada y el trabajo posterior. Así la analista ve lo que el agente hizo, no solo lo que dijo: si buscó en la base de conocimiento, si tipificó bien, si tardó tres minutos en encontrar un dato que estaba en la ficha.</p><p>Cada grabación se guarda con sus <b>metadatos</b> (<i>metadata</i>): fecha, hora, número que llamó, cola, agente, duración, tipificación y el identificador de la llamada en el CRM. Sin metadatos, encontrar una llamada entre millones sería imposible; con ellos, Paula puede pedir «las llamadas del lunes de la cola de Fibra Ejemplo, tipificadas como falla masiva, de más de cinco minutos».</p><h3>Cuánto pesa una grabación</h3><p>La voz telefónica clásica usa el códec <b>G.711</b>, que necesita 64 kbit/s: 8 kilobytes por segundo. Una llamada de 260 segundos de conversación y espera, como el promedio de Fibra Ejemplo (el trabajo posterior no tiene audio), ocupa unos 2,1 megabytes por canal. Una hora de audio, unos 29 megabytes. Por eso los grabadores comprimen con códecs más eficientes, que ocupan entre cinco y diez veces menos, y por eso la grabación de pantalla, que es video, pesa mucho más que la voz. Con miles de llamadas al día y años de retención, el almacenamiento es una partida real del presupuesto.</p><h3>Consentimiento y retención</h3><p><b>Consentimiento</b>: casi todos los países exigen que el cliente sepa que lo graban. Por eso el IVR dice «esta llamada puede ser grabada» antes de pasar al agente. Las reglas cambian de país en país: en algunos basta con avisar; en otros hay que decir para qué se graba, o pedir que el cliente acepte, o darle la opción de no ser grabado. Cada empresa revisa las suyas con su equipo legal.</p><p><b>Retención</b> (<i>retention</i>): cuánto tiempo se guarda cada grabación. También la fija la regulación, el contrato con cada empresa cliente y el uso. Una grabación para formar agentes sirve unos meses; una de una venta o de una autorización por teléfono puede tener que guardarse años, y en la banca los plazos suelen ser más largos. Lo importante es que haya un plazo y que se cumpla: las grabaciones que pasan su fecha se borran solas.</p><p>Mientras existen, las grabaciones son <b>datos personales</b>, a veces muy sensibles: la voz del cliente, su dirección, sus problemas de dinero. Se guardan <b>cifradas</b> (<i>encrypted</i>), solo las escucha quien tiene permiso y cada acceso queda en un <b>registro de auditoría</b> (<i>audit log</i>): quién escuchó qué grabación y cuándo. El curso <a href="https://aaramirez.github.io/proteccion-de-datos/temario.html" target="_blank" rel="noopener">Protección de datos</a> cuenta los principios y las leyes.</p></div><figure class="fig fig-arquitectura" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:760px" role="img" aria-label="Arquitectura de la grabación: la llamada entra por el SBC a la central, que la conecta con el puesto del agente; la central manda una copia del audio al grabador con SIPREC en dos canales, agente y cliente; el puesto del agente envía la grabación de pantalla; el CTI y el CRM aportan los metadatos; todo llega al almacenamiento cifrado con su plazo de retención; lo usan calidad, la analítica y reclamos, y cada acceso queda en el registro de auditoría">
+  <defs>
+    <marker id="c71-ft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="c71-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="c71-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  
+  <rect x="20" y="40" width="120" height="56" rx="10" class="caja"/>
+  <text x="80" y="64" text-anchor="middle" class="t t-b">Cliente</text><text x="80" y="82" text-anchor="middle" class="t t-s t-m">red telefónica</text>
+  <line x1="140" y1="68" x2="188" y2="68" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#c71-ft)"/>
+  <rect x="190" y="40" width="120" height="56" rx="10" class="caja"/>
+  <text x="250" y="64" text-anchor="middle" class="t t-b">SBC</text><text x="250" y="82" text-anchor="middle" class="t t-s t-m">puerta de la voz</text>
+  <line x1="310" y1="68" x2="358" y2="68" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#c71-ft)"/>
+  <rect x="360" y="40" width="150" height="56" rx="10" class="caja"/>
+  <text x="435" y="64" text-anchor="middle" class="t t-b">Central y ACD</text><text x="435" y="82" text-anchor="middle" class="t t-s t-m">conecta la llamada</text>
+  <line x1="510" y1="68" x2="578" y2="68" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#c71-ft)"/>
+  <rect x="580" y="40" width="160" height="56" rx="10" class="caja"/>
+  <text x="660" y="64" text-anchor="middle" class="t t-b">Puesto del agente</text><text x="660" y="82" text-anchor="middle" class="t t-s t-m">diadema y pantalla</text>
+  <text x="20" y="24" class="t t-xs t-b t-m">LA LLAMADA</text>
+
+  
+  <rect x="780" y="40" width="160" height="56" rx="10" class="caja"/>
+  <text x="860" y="64" text-anchor="middle" class="t t-b">CTI y CRM</text><text x="860" y="82" text-anchor="middle" class="t t-s t-m">cola, agente, tipificación</text>
+
+  
+  <rect x="300" y="180" width="380" height="80" rx="12" class="c-apl"/>
+  <text x="490" y="208" text-anchor="middle" class="t t-b">Grabador</text>
+  <text x="490" y="228" text-anchor="middle" class="t t-s">canal 1: agente · canal 2: cliente</text>
+  <text x="490" y="246" text-anchor="middle" class="t t-s">+ video de la pantalla + metadatos</text>
+
+  <line x1="435" y1="96" x2="435" y2="178" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#c71-ft)"/>
+  <line x1="445" y1="96" x2="445" y2="178" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#c71-ft)"/>
+  <text x="300" y="130" class="t t-s t-b k-tra">copia del audio</text><text x="300" y="146" class="t t-s k-tra">SIPREC, dos canales</text>
+  <line x1="640" y1="96" x2="590" y2="178" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#c71-fa)"/>
+  <text x="628" y="146" class="t t-s k-apl">grabación de pantalla</text>
+  <path d="M860 96 C 860 150, 760 200, 682 214" class="ln" style="stroke-width:1.8" marker-end="url(#c71-fl)"/>
+  <text x="790" y="150" class="t t-s t-m">metadatos</text>
+
+  
+  <line x1="490" y1="260" x2="490" y2="302" class="ln" marker-end="url(#c71-fl)"/>
+  <rect x="300" y="304" width="380" height="66" rx="12" class="caja"/>
+  <text x="490" y="330" text-anchor="middle" class="t t-b">Almacenamiento cifrado</text>
+  <text x="490" y="350" text-anchor="middle" class="t t-s t-m">plazo de retención: se borra solo al vencer</text>
+
+  
+  <text x="760" y="296" class="t t-xs t-b t-m">QUIÉN LA USA</text>
+  <rect x="740" y="306" width="200" height="34" rx="8" class="caja"/><text x="754" y="328" class="t t-s"><tspan class="t-b">Calidad</tspan>: busca y evalúa</text>
+  <rect x="740" y="348" width="200" height="34" rx="8" class="caja"/><text x="754" y="370" class="t t-s"><tspan class="t-b">Analítica</tspan>: transcribe todo</text>
+  <rect x="740" y="390" width="200" height="34" rx="8" class="caja"/><text x="754" y="412" class="t t-s"><tspan class="t-b">Reclamos</tspan>: una llamada puntual</text>
+  <line x1="680" y1="337" x2="738" y2="323" class="ln" marker-end="url(#c71-fl)"/>
+  <line x1="680" y1="340" x2="738" y2="365" class="ln" marker-end="url(#c71-fl)"/>
+  <line x1="680" y1="345" x2="738" y2="405" class="ln" marker-end="url(#c71-fl)"/>
+
+  <rect x="300" y="400" width="380" height="50" rx="10" class="c-fis"/>
+  <text x="490" y="422" text-anchor="middle" class="t t-b">Registro de auditoría</text>
+  <text x="490" y="440" text-anchor="middle" class="t t-s">quién escuchó o descargó qué grabación y cuándo</text>
+  <line x1="490" y1="370" x2="490" y2="398" class="ln ln-d" marker-end="url(#c71-fl)"/>
+
+  <text x="20" y="300" class="t t-s t-m">El aviso «esta llamada</text>
+  <text x="20" y="316" class="t t-s t-m">puede ser grabada» lo da</text>
+  <text x="20" y="332" class="t t-s t-m">el IVR antes del agente.</text>
+</svg></div><figcaption><b>Cómo se graba una llamada.</b> A la izquierda, la llamada entra por el SBC a la central, que la conecta con el puesto del agente. La central manda una copia del audio al grabador con SIPREC, en dos canales: agente y cliente. Del puesto del agente sale, aparte, la grabación de pantalla. El CTI y el CRM aportan los metadatos (cola, agente, tipificación). Todo llega al almacenamiento cifrado, con su plazo de retención. A la derecha, quiénes la usan: calidad, que busca y evalúa; la analítica, que transcribe todo; y reclamos, que escucha una llamada puntual. Cada acceso queda en el registro de auditoría.</figcaption></figure></section>
+<section><h2>La pauta de calidad: saludo, identificación, solución, cierre y errores críticos</h2><div class="prose"><p>Escuchar una llamada y decir «estuvo bien» no sirve para mejorar: dos personas escuchan cosas distintas, y el agente no sabe qué hacer distinto. Por eso la evaluación se hace con una <b>pauta de calidad</b> (<i>quality form</i> o <i>scorecard</i>), una lista de puntos que la llamada debe cumplir, cada uno con su peso.</p><p>La pauta que usa Contacto Uno en la cola de Fibra Ejemplo tiene siete puntos:</p><div class="tbl"><table><thead><tr><th>Punto</th><th>Qué se espera</th><th>Peso</th></tr></thead><tbody><tr><td>Saludo y presentación</td><td>Saluda, dice la empresa y su nombre</td><td>10</td></tr><tr><td>Identificación y verificación</td><td>Identifica al cliente y verifica antes de dar o pedir datos de la cuenta</td><td>15</td></tr><tr><td>Diagnóstico</td><td>Usa lo que muestra la pantalla (falla masiva, estado de la ONT) y no pide pasos inútiles</td><td>20</td></tr><tr><td>Solución y procedimiento</td><td>Resuelve o deriva según el procedimiento; ofrece lo que corresponde</td><td>25</td></tr><tr><td>Información clara</td><td>Explica qué pasa, el plazo y los próximos pasos sin vaguedades</td><td>15</td></tr><tr><td>Cierre</td><td>Resume, pregunta si hay algo más y se despide</td><td>10</td></tr><tr><td>Tono y empatía</td><td>Trato amable, escucha, no interrumpe</td><td>5</td></tr></tbody></table></div><p>Cada punto se marca como «cumple», «cumple en parte» o «no cumple», y la nota es la suma ponderada. Pero hay faltas que no se compensan con lo demás: son los <b>errores críticos</b> (<i>critical errors</i>), que dejan la llamada en cero aunque el resto haya sido perfecto. En la cola del operador, por ejemplo, dar o pedir datos de la cuenta sin verificar la identidad, dar información falsa o maltratar al cliente. En la cola del banco, la lista es más larga y más estricta: no verificar antes de un cambio, no ofrecer el bloqueo ante un robo, pedir datos que el banco nunca pide (como la clave completa).</p><p>Una buena pauta tiene pocos puntos, escritos de forma que se puedan observar («dice su nombre», no «es profesional»), con pesos que reflejan lo que le importa al cliente y a la empresa: en Fibra Ejemplo pesa más resolver bien que saludar bonito.</p><p>Ponla a prueba con la llamada de la vecina de Héctor.</p></div><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Evalúa una llamada</h3></div><p class="hint">Lee la transcripción de la llamada de una clienta de la manzana 7 y califícala con la pauta: marca cada punto y decide si hubo un error crítico. Después compara tu nota con las de Paula, Mónica y la auditora de Fibra Ejemplo, y mira en qué puntos no coinciden.</p><style>
+[id="07-lab-1"] .c7a-tr{max-height:340px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper);display:grid;gap:4px;font-size:.9rem}
+[id="07-lab-1"] .c7a-tr p{margin:0;display:grid;grid-template-columns:26px 64px 1fr;gap:6px}
+[id="07-lab-1"] .c7a-tr p span:first-child{font-family:var(--f-mono);color:var(--muted);font-size:.8rem}
+[id="07-lab-1"] .c7a-tr p b{font-family:var(--f-display);font-size:.82rem}
+[id="07-lab-1"] .c7a-tr p.ag b{color:var(--accent)}
+[id="07-lab-1"] .c7a-tr p.cl b{color:var(--c-tra)}
+@media (max-width:480px){[id="07-lab-1"] .c7a-tr p{grid-template-columns:22px 1fr}[id="07-lab-1"] .c7a-tr p b{grid-column:2}[id="07-lab-1"] .c7a-tr p span:last-child{grid-column:2}}
+[id="07-lab-1"] .c7a-pa{display:grid;gap:6px}
+[id="07-lab-1"] .c7a-it{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:6px 8px;border-radius:8px;background:var(--paper)}
+[id="07-lab-1"] .c7a-it>span{font:600 .86rem var(--f-display)}
+[id="07-lab-1"] .c7a-it>span small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+[id="07-lab-1"] .c7a-it .btns button{padding:4px 8px;font-size:.78rem}
+@media (max-width:520px){[id="07-lab-1"] .c7a-it{grid-template-columns:1fr}}
+[id="07-lab-1"] .c7a-tab{overflow-x:auto}
+[id="07-lab-1"] .c7a-tab table{min-width:460px;font-size:.84rem}
+[id="07-lab-1"] .c7a-tab td,[id="07-lab-1"] .c7a-tab th{padding:5px 6px;text-align:center}
+[id="07-lab-1"] .c7a-tab td:first-child,[id="07-lab-1"] .c7a-tab th:first-child{text-align:left}
+[id="07-lab-1"] .c7a-tab tr.dif td{background:var(--warm-soft)}
+[id="07-lab-1"] svg{width:100%;min-width:420px;height:auto;display:block;font-family:var(--f-display)}
+[id="07-lab-1"] .c7a-bar{fill:var(--accent)}
+[id="07-lab-1"] .c7a-bar.cero{fill:var(--warm)}
+[id="07-lab-1"] .c7a-tx{fill:var(--ink);font-size:12px}
+[id="07-lab-1"] .c7a-tm{fill:var(--muted);font-size:11px}
+[id="07-lab-1"] .c7a-ej{stroke:var(--line);stroke-width:1}
+</style>
+<div class="c7a-tr" id="c7a-tr" tabindex="0" aria-label="Transcripción de la llamada"></div>
+<div class="c7a-pa" id="c7a-pa"></div>
+<div class="btns"><button type="button" class="primary" id="c7a-comp">Comparar con otros evaluadores</button><button type="button" id="c7a-limpiar">Borrar mi evaluación</button></div>
+<div class="readout texto" id="c7a-out" aria-live="polite"></div>
+<div id="c7a-res" hidden>
+  <div class="lab-desliza" style="overflow-x:auto"><svg id="c7a-g" viewBox="0 0 560 170" role="img" aria-label="Nota final de cada evaluador"></svg></div>
+  <div class="c7a-tab"><table><thead><tr><th>Punto</th><th>Tú</th><th>Paula</th><th>Mónica</th><th>Auditora</th></tr></thead><tbody id="c7a-tb"></tbody></table></div>
+</div>
+<p class="hint">C = cumple (todo el peso), P = cumple en parte (la mitad), N = no cumple (cero). Un error crítico deja la nota en cero. La transcripción es simulada.</p></div></section>
+<section><h2>Monitoreo en vivo: escuchar, susurrar al agente e intervenir</h2><div class="prose"><p>La grabación muestra lo que ya pasó. A veces la supervisora necesita estar <b>en</b> la llamada mientras ocurre: con un agente nuevo, con un cliente muy enojado o con una venta grande. Para eso las plataformas tienen tres modos de <b>monitoreo en vivo</b> (<i>live monitoring</i>):</p><ul><li><b>Escuchar</b> (<i>silent monitoring</i> o <i>listen</i>): la supervisora oye a los dos, y ninguno la oye a ella. Sirve para evaluar en el momento o para decidir si hace falta entrar.</li><li><b>Susurrar</b> (<i>whisper</i> o <i>coach</i>): la supervisora le habla solo al agente; el cliente no la oye. «Ofrécele el aviso por SMS», «no le prometas una hora». Es la herramienta típica de las primeras semanas de un agente.</li><li><b>Intervenir</b> (<i>barge-in</i>): la supervisora entra a la conversación y los tres se oyen. Se usa cuando el agente no puede seguir o cuando el cliente pide hablar con un superior.</li></ul><p>Detrás de los tres modos hay lo mismo: la central arma una pequeña <b>conferencia</b> (<i>conference</i>) y decide, para cada participante, a quién oye y quién lo oye a él. En Asterisk, por ejemplo, esto lo hace una aplicación llamada <code>ChanSpy</code>, con opciones para cada modo; en las plataformas en la nube, son botones en la pantalla de la supervisora, junto al tablero de la cola.</p><p>Muchos centros también ofrecen la <b>escucha de pantalla en vivo</b>: la supervisora ve en su monitor la pantalla del agente mientras atiende. Con agentes que trabajan desde casa (<a href="12-contact-center-en-la-nube.html">capítulo 12</a>), estos modos son casi la única forma de acompañarlos.</p></div><figure class="fig fig-esquema" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 380" style="min-width:760px" role="img" aria-label="Tres modos de monitoreo en vivo con el cliente, el agente y la supervisora. Escuchar: la supervisora recibe la voz del cliente y del agente y no envía nada. Susurrar: además, su voz llega solo al agente. Intervenir: los tres se oyen entre sí. Debajo, cuándo se usa cada modo">
+  <defs>
+    <marker id="c72-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="c72-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+  </defs>
+  <rect x="10" y="10" width="300" height="360" rx="12" class="caja"/>
+  <text x="160" y="38" text-anchor="middle" class="t t-b">Escuchar</text><text x="160" y="56" text-anchor="middle" class="t t-s t-m">(silent monitoring)</text>
+  <rect x="25" y="80" width="90" height="36" rx="8" class="c-tra"/><text x="70" y="103" text-anchor="middle" class="t t-s t-b">Cliente</text>
+  <rect x="205" y="80" width="90" height="36" rx="8" class="c-red"/><text x="250" y="103" text-anchor="middle" class="t t-s t-b">Agente</text>
+  <rect x="105" y="210" width="110" height="36" rx="8" class="c-apl"/><text x="160" y="233" text-anchor="middle" class="t t-s t-b">Supervisora</text>
+  <line x1="117" y1="98" x2="203" y2="98" class="ln" style="stroke-width:2" marker-start="url(#c72-fl)" marker-end="url(#c72-fl)"/>
+  <line x1="80" y1="118" x2="130" y2="208" class="ln ln-d" style="stroke-width:1.8" marker-end="url(#c72-fl)"/>
+  <line x1="228" y1="118" x2="178" y2="208" class="ln ln-d" style="stroke-width:1.8" marker-end="url(#c72-fl)"/>
+  <text x="160" y="280" text-anchor="middle" class="t t-s">la supervisora oye a los dos;</text><text x="160" y="296" text-anchor="middle" class="t t-s">nadie la oye a ella</text>
+  <line x1="30" y1="314" x2="290" y2="314" class="ln" style="stroke:var(--line)"/>
+  <text x="160" y="338" text-anchor="middle" class="t t-xs t-b t-m">SE USA PARA</text><text x="160" y="356" text-anchor="middle" class="t t-s">evaluar en el momento</text>
+  <rect x="330" y="10" width="300" height="360" rx="12" class="caja"/>
+  <text x="480" y="38" text-anchor="middle" class="t t-b">Susurrar</text><text x="480" y="56" text-anchor="middle" class="t t-s t-m">(whisper o coach)</text>
+  <rect x="345" y="80" width="90" height="36" rx="8" class="c-tra"/><text x="390" y="103" text-anchor="middle" class="t t-s t-b">Cliente</text>
+  <rect x="525" y="80" width="90" height="36" rx="8" class="c-red"/><text x="570" y="103" text-anchor="middle" class="t t-s t-b">Agente</text>
+  <rect x="425" y="210" width="110" height="36" rx="8" class="c-apl"/><text x="480" y="233" text-anchor="middle" class="t t-s t-b">Supervisora</text>
+  <line x1="437" y1="98" x2="523" y2="98" class="ln" style="stroke-width:2" marker-start="url(#c72-fl)" marker-end="url(#c72-fl)"/>
+  <line x1="400" y1="118" x2="450" y2="208" class="ln ln-d" style="stroke-width:1.8" marker-end="url(#c72-fl)"/>
+  <line x1="548" y1="118" x2="498" y2="208" class="ln ln-d" style="stroke-width:1.8" marker-end="url(#c72-fl)"/>
+  <line x1="522" y1="208" x2="576" y2="118" class="ln s-apl" style="stroke-width:2.6" marker-end="url(#c72-fa)"/>
+  <text x="582" y="156" class="t t-s t-b k-apl">solo al</text><text x="582" y="170" class="t t-s t-b k-apl">agente</text>
+  <text x="480" y="280" text-anchor="middle" class="t t-s">su voz llega solo</text><text x="480" y="296" text-anchor="middle" class="t t-s">al agente</text>
+  <line x1="350" y1="314" x2="610" y2="314" class="ln" style="stroke:var(--line)"/>
+  <text x="480" y="338" text-anchor="middle" class="t t-xs t-b t-m">SE USA PARA</text><text x="480" y="356" text-anchor="middle" class="t t-s">acompañar a un agente nuevo</text>
+  <rect x="650" y="10" width="300" height="360" rx="12" class="caja"/>
+  <text x="800" y="38" text-anchor="middle" class="t t-b">Intervenir</text><text x="800" y="56" text-anchor="middle" class="t t-s t-m">(barge-in)</text>
+  <rect x="665" y="80" width="90" height="36" rx="8" class="c-tra"/><text x="710" y="103" text-anchor="middle" class="t t-s t-b">Cliente</text>
+  <rect x="845" y="80" width="90" height="36" rx="8" class="c-red"/><text x="890" y="103" text-anchor="middle" class="t t-s t-b">Agente</text>
+  <rect x="745" y="210" width="110" height="36" rx="8" class="c-apl"/><text x="800" y="233" text-anchor="middle" class="t t-s t-b">Supervisora</text>
+  <line x1="757" y1="98" x2="843" y2="98" class="ln" style="stroke-width:2" marker-start="url(#c72-fl)" marker-end="url(#c72-fl)"/>
+  <line x1="720" y1="118" x2="770" y2="208" class="ln s-apl" style="stroke-width:2.4" marker-start="url(#c72-fa)" marker-end="url(#c72-fa)"/>
+  <line x1="880" y1="118" x2="830" y2="208" class="ln s-apl" style="stroke-width:2.4" marker-start="url(#c72-fa)" marker-end="url(#c72-fa)"/>
+  <text x="800" y="280" text-anchor="middle" class="t t-s">entra a la conversación:</text><text x="800" y="296" text-anchor="middle" class="t t-s">los tres se oyen</text>
+  <line x1="670" y1="314" x2="930" y2="314" class="ln" style="stroke:var(--line)"/>
+  <text x="800" y="338" text-anchor="middle" class="t t-xs t-b t-m">SE USA PARA</text><text x="800" y="356" text-anchor="middle" class="t t-s">el agente no puede seguir</text>
+</svg></div><figcaption><b>Escuchar, susurrar e intervenir.</b> Tres paneles, uno por modo, con los mismos tres participantes: el cliente, el agente y la supervisora. Las flechas dicen quién oye a quién. Al escuchar, la supervisora recibe la voz de los dos y no envía nada. Al susurrar, su voz llega solo al agente. Al intervenir, los tres se oyen entre sí. Debajo de cada panel, cuándo se usa.</figcaption></figure></section>
+<section><h2>Calibración: que dos evaluadores califiquen igual la misma llamada</h2><div class="prose"><p>Si Paula le pone 80 a una llamada y Mónica le pone 50 a la misma, el problema no es del agente: es de la evaluación. Un agente que recibe notas distintas según quién lo escuche deja de confiar en el sistema, y con razón. Por eso los equipos de calidad hacen <b>calibración</b> (<i>calibration</i>): sesiones en las que varios evaluadores califican la misma llamada por separado, comparan sus notas y discuten las diferencias hasta acordar un criterio.</p><p>Una sesión típica funciona así:</p><ol class="steps"><li><span>Se eligen dos o tres llamadas, a propósito difíciles o con puntos discutibles.</span></li><li><span>Cada evaluador las califica solo, con la pauta, sin hablar con los demás.</span></li><li><span>Se comparan las notas punto por punto. Las diferencias de más de unos pocos puntos se discuten.</span></li><li><span>Se escribe lo que se acordó: «mencionar una deuda antes de verificar al cliente es error crítico», «“seguramente hoy” no es un plazo». Esos acuerdos se agregan a la guía de la pauta.</span></li></ol><p>En los centros tercerizados como Contacto Uno se suma un participante: el área de calidad de la <b>empresa cliente</b>. Fibra Ejemplo y Banco Ejemplo tienen sus propios auditores, que escuchan una muestra de las llamadas y califican con la misma pauta. Si las notas de Contacto Uno y las de la empresa cliente se separan mucho, el contrato lo nota: muchas veces una parte del pago depende de la calidad.</p><p>La calibración se mide. Una forma simple es el <b>porcentaje de acuerdo</b>: en cuántos puntos de la pauta coinciden los evaluadores. Otra es la <b>diferencia de nota</b> entre cada evaluador y el promedio del grupo; muchos centros buscan que no pase de cinco puntos sobre cien. Si un evaluador está siempre por encima o por debajo de los demás, no es que sea bueno o malo: es que tiene su propio criterio, y la calibración está para alinearlo.</p></div></section>
+<section><h2>Retroalimentación y formación del agente</h2><div class="prose"><p>La evaluación no termina en una nota: termina en una conversación. La <b>retroalimentación</b> (<i>feedback</i>) es la reunión, de quince o veinte minutos, en la que la analista o la supervisora escucha con el agente una o dos de sus llamadas y conversan sobre lo que salió bien y lo que se puede hacer distinto.</p><p>Una buena retroalimentación tiene una forma conocida: empieza por algo concreto que el agente hizo bien, escucha juntos el momento a mejorar (no lo describe de memoria), pregunta antes de explicar («¿qué crees que necesitaba la clienta en ese momento?»), acuerda <b>una</b> cosa para practicar, no diez, y vuelve a mirarla en las próximas evaluaciones. Paula suele cerrar con la misma pregunta: «¿qué necesitas para que esto te salga más fácil?». A veces la respuesta no es del agente: es un artículo de la base de conocimiento que no se encuentra, un guion confuso o un sistema lento.</p><p>Ese es el otro uso de la calidad: <b>mejorar el proceso</b>, no solo a las personas. Si cinco agentes distintos le piden a los clientes que reinicien el equipo durante una falla masiva, el problema no son los cinco agentes; es que el guion no dice lo contrario, o que la falla no se ve bien en la pantalla. Por eso los hallazgos de calidad van a tres destinos: al agente (retroalimentación), al equipo de <b>formación</b> (<i>training</i>), que ajusta los cursos de los agentes nuevos y prepara repasos para todos, y a los dueños de los procesos y sistemas (guiones, base de conocimiento, IVR, escritorio).</p><p>¿Cuántas llamadas se evalúan? Lo común son entre cuatro y diez por agente al mes. Con un agente que atiende unas 60 llamadas al día, más de mil al mes, eso es menos del 1 % de lo que hace. Alcanza para acompañar al agente, pero no para saber qué pasa en todo el centro. Para eso está la analítica.</p></div><figure class="fig fig-flujo" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 530" style="min-width:740px" role="img" aria-label="El ciclo de la calidad en seis pasos en círculo: grabar todas las llamadas; elegir una muestra por agente y las llamadas que marca la analítica; evaluar con la pauta; calibrar entre evaluadores y con la empresa cliente; dar retroalimentación al agente; formar y ajustar el proceso. Del último paso se vuelve al primero. En el centro, la analítica de voz alimenta la elección de la muestra y el ajuste del proceso">
+  <defs><marker id="c73-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+  <marker id="c73-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <line x1="507.2" y1="103.0" x2="559.1" y2="133.0" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#c73-fa)"/>
+  <line x1="616.3" y1="202.0" x2="616.3" y2="322.0" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#c73-fa)"/>
+  <line x1="559.1" y1="391.0" x2="507.2" y2="421.0" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#c73-fa)"/>
+  <line x1="392.8" y1="421.0" x2="340.9" y2="391.0" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#c73-fa)"/>
+  <line x1="283.7" y1="322.0" x2="283.7" y2="202.0" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#c73-fa)"/>
+  <line x1="340.9" y1="133.0" x2="392.8" y2="103.0" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#c73-fa)"/>
+  <rect x="334.0" y="40.0" width="232" height="60" rx="10" class="caja"/>
+  <text x="450.0" y="66.0" text-anchor="middle" class="t t-b">① Grabar</text><text x="450.0" y="86.0" text-anchor="middle" class="t t-s t-m">todas las llamadas</text>
+  <rect x="500.3" y="136.0" width="232" height="60" rx="10" class="caja"/>
+  <text x="616.3" y="162.0" text-anchor="middle" class="t t-b">② Elegir la muestra</text><text x="616.3" y="182.0" text-anchor="middle" class="t t-s t-m">por agente y lo que marca la analítica</text>
+  <rect x="500.3" y="328.0" width="232" height="60" rx="10" class="c-apl"/>
+  <text x="616.3" y="354.0" text-anchor="middle" class="t t-b">③ Evaluar</text><text x="616.3" y="374.0" text-anchor="middle" class="t t-s t-m">con la pauta</text>
+  <rect x="334.0" y="424.0" width="232" height="60" rx="10" class="caja"/>
+  <text x="450.0" y="450.0" text-anchor="middle" class="t t-b">④ Calibrar</text><text x="450.0" y="470.0" text-anchor="middle" class="t t-s t-m">entre evaluadores y con el cliente</text>
+  <rect x="167.7" y="328.0" width="232" height="60" rx="10" class="c-apl"/>
+  <text x="283.7" y="354.0" text-anchor="middle" class="t t-b">⑤ Retroalimentar</text><text x="283.7" y="374.0" text-anchor="middle" class="t t-s t-m">una cosa para practicar</text>
+  <rect x="167.7" y="136.0" width="232" height="60" rx="10" class="caja"/>
+  <text x="283.7" y="162.0" text-anchor="middle" class="t t-b">⑥ Formar y ajustar</text><text x="283.7" y="182.0" text-anchor="middle" class="t t-s t-m">cursos, guiones, base, IVR</text>
+  <circle cx="450" cy="262" r="74" class="c-tra"/>
+  <text x="450" y="256" text-anchor="middle" class="t t-b">Analítica</text><text x="450" y="274" text-anchor="middle" class="t t-b">de voz</text><text x="450" y="292" text-anchor="middle" class="t t-s">todas las llamadas</text>
+  <line x1="515.8" y1="224.0" x2="578.2" y2="188.0" class="ln ln-d s-tra" style="stroke-width:2" marker-end="url(#c73-fl)"/>
+  <line x1="384.2" y1="224.0" x2="321.8" y2="188.0" class="ln ln-d s-tra" style="stroke-width:2" marker-end="url(#c73-fl)"/>
+  <text x="450" y="520" text-anchor="middle" class="t t-s t-m">Rosado: los pasos que hace una persona, con la pauta y con el agente. Las próximas grabaciones muestran si el cambio funcionó.</text>
+</svg></div><figcaption><b>El ciclo de la calidad.</b> Seis pasos en círculo. ① Grabar todas las llamadas. ② Elegir una muestra por agente, más las llamadas que marca la analítica. ③ Evaluar con la pauta. ④ Calibrar entre evaluadores y con la empresa cliente. ⑤ Dar retroalimentación al agente y acordar una cosa para practicar. ⑥ Formar y ajustar el proceso: cursos, guiones, base de conocimiento e IVR. Del paso 6 se vuelve al 1: las próximas grabaciones muestran si el cambio funcionó. En el centro, la analítica de voz, que alimenta los pasos 2 y 6 con datos de todas las llamadas.</figcaption></figure></section>
+<section><h2>Analítica de voz y texto: transcribir, buscar palabras y medir emociones en todas las llamadas</h2><div class="prose"><p>La <b>analítica de voz</b> (<i>speech analytics</i>) es el conjunto de programas que convierten las grabaciones en datos. Hace con todas las llamadas lo que la analista no alcanza a hacer con ninguna: escucharlas. Funciona como una cadena:</p><ol class="steps"><li><span><b>Transcribir</b>: un sistema de <b>reconocimiento automático del habla</b> (<i>Automatic Speech Recognition</i>, ASR) convierte el audio en texto. Hoy se hace con modelos de inteligencia artificial que funcionan bien con voz telefónica, aunque se equivocan más con nombres propios, números, acentos marcados y ruido de fondo.</span></li><li><span><b>Separar quién habla</b>: con la grabación en dos canales es directo; con un canal, hay que adivinarlo (<i>diarization</i>, diarización). Saber quién dijo qué permite medir cuánto habló cada uno, los <b>silencios</b> largos (el agente buscando algo) y las <b>interrupciones</b> (los dos hablando a la vez).</span></li><li><span><b>Buscar y clasificar</b>: palabras y frases («cancelar», «dar de baja», «reclamo», «no reconozco esta compra»), temas (falla, factura, cambio de plan) y el cumplimiento de frases obligatorias (el aviso legal, la verificación de identidad).</span></li><li><span><b>Medir emociones</b> (<i>sentiment analysis</i>, análisis de sentimiento): si el tono y las palabras del cliente son positivos o negativos, y si mejoran o empeoran durante la llamada.</span></li><li><span><b>Mostrar</b>: tableros con tendencias por cola, por motivo y por agente, y alertas cuando algo crece.</span></li></ol><p>Lo mismo se hace con los canales escritos (chat, correo, WhatsApp, <a href="10-omnicanalidad.html">capítulo 10</a>), donde se salta el primer paso porque el texto ya está escrito. Por eso se habla de <b>analítica de interacciones</b>, de voz y de texto.</p><p>Con la analítica, Paula ya no elige al azar qué llamadas escuchar: elige las que la analítica marca (clientes muy molestos, silencios largos, la palabra «baja», llamadas sin el aviso de grabación). Y puede responder preguntas que antes eran imposibles: ¿cuántos clientes de Fibra Ejemplo mencionaron «cancelar» este mes, y en qué barrios? ¿Cuántas llamadas del banco hablan de compras no reconocidas, y desde cuándo crecen?</p><p>Plataformas como NICE, Verint, Genesys o Amazon Connect (con su módulo Contact Lens) ofrecen estas funciones como ejemplos del mercado; también hay modelos abiertos de transcripción que una empresa puede correr en sus propios servidores.</p></div><figure class="fig fig-flujo" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 990 330" style="min-width:760px" role="img" aria-label="Cadena de la analítica de voz de izquierda a derecha: la grabación en dos canales entra al reconocimiento del habla, que la convierte en texto con marcas de tiempo; la separación por hablante dice quién dijo qué y mide silencios e interrupciones; la clasificación busca palabras, temas y frases obligatorias; el análisis de sentimiento mide el tono y el tablero muestra tendencias y alertas. Debajo de cada paso, un ejemplo con la llamada de la vecina de Héctor">
+  <defs><marker id="c74-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker></defs>
+  <text x="20" y="26" class="t t-xs t-b t-m">DE LA GRABACIÓN AL TABLERO</text>
+  <rect x="20" y="44" width="170" height="120" rx="10" class="caja"/>
+  <text x="105" y="72" text-anchor="middle" class="t t-b">Grabación</text><text x="105" y="90" text-anchor="middle" class="t t-b">dos canales</text>
+  <text x="105" y="118" text-anchor="middle" class="t t-s">audio de agente</text><text x="105" y="134" text-anchor="middle" class="t t-s">y de cliente</text>
+  <line x1="190" y1="104" x2="214" y2="104" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#c74-fa)"/>
+  <line x1="105" y1="164" x2="105" y2="200" class="ln ln-d"/>
+  <rect x="20" y="200" width="170" height="64" rx="8" class="caja" style="stroke-dasharray:4 3"/>
+  <text x="105" y="226" text-anchor="middle" class="t t-s t-mono">«…sigue la luz roja…»</text><text x="105" y="244" text-anchor="middle" class="t t-s t-mono">canal 2 (cliente)</text>
+  <rect x="216" y="44" width="170" height="120" rx="10" class="c-apl"/>
+  <text x="301" y="72" text-anchor="middle" class="t t-b">Reconocimiento</text><text x="301" y="90" text-anchor="middle" class="t t-b">del habla (ASR)</text>
+  <text x="301" y="118" text-anchor="middle" class="t t-s">audio → texto</text><text x="301" y="134" text-anchor="middle" class="t t-s">con marcas de tiempo</text>
+  <line x1="386" y1="104" x2="410" y2="104" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#c74-fa)"/>
+  <line x1="301" y1="164" x2="301" y2="200" class="ln ln-d"/>
+  <rect x="216" y="200" width="170" height="64" rx="8" class="caja" style="stroke-dasharray:4 3"/>
+  <text x="301" y="226" text-anchor="middle" class="t t-s t-mono">00:41 «sigue la luz</text><text x="301" y="244" text-anchor="middle" class="t t-s t-mono">roja»</text>
+  <rect x="412" y="44" width="170" height="120" rx="10" class="caja"/>
+  <text x="497" y="72" text-anchor="middle" class="t t-b">Quién habla</text><text x="497" y="90" text-anchor="middle" class="t t-b">por canal o</text>
+  <text x="497" y="118" text-anchor="middle" class="t t-s">diarización; silencios</text><text x="497" y="134" text-anchor="middle" class="t t-s">e interrupciones</text>
+  <line x1="582" y1="104" x2="606" y2="104" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#c74-fa)"/>
+  <line x1="497" y1="164" x2="497" y2="200" class="ln ln-d"/>
+  <rect x="412" y="200" width="170" height="64" rx="8" class="caja" style="stroke-dasharray:4 3"/>
+  <text x="497" y="226" text-anchor="middle" class="t t-s t-mono">cliente · 4 s de</text><text x="497" y="244" text-anchor="middle" class="t t-s t-mono">silencio del agente</text>
+  <rect x="608" y="44" width="170" height="120" rx="10" class="c-apl"/>
+  <text x="693" y="72" text-anchor="middle" class="t t-b">Clasificar</text><text x="693" y="90" text-anchor="middle" class="t t-b">palabras, temas,</text>
+  <text x="693" y="118" text-anchor="middle" class="t t-s">frases obligatorias</text><text x="693" y="134" text-anchor="middle" class="t t-s">(aviso, verificación)</text>
+  <line x1="778" y1="104" x2="802" y2="104" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#c74-fa)"/>
+  <line x1="693" y1="164" x2="693" y2="200" class="ln ln-d"/>
+  <rect x="608" y="200" width="170" height="64" rx="8" class="caja" style="stroke-dasharray:4 3"/>
+  <text x="693" y="226" text-anchor="middle" class="t t-s t-mono">tema: falla masiva;</text><text x="693" y="244" text-anchor="middle" class="t t-s t-mono">sin verificación</text>
+  <rect x="804" y="44" width="170" height="120" rx="10" class="caja"/>
+  <text x="889" y="72" text-anchor="middle" class="t t-b">Sentimiento</text><text x="889" y="90" text-anchor="middle" class="t t-b">y tablero</text>
+  <text x="889" y="118" text-anchor="middle" class="t t-s">tono del cliente;</text><text x="889" y="134" text-anchor="middle" class="t t-s">tendencias y alertas</text>
+  <line x1="889" y1="164" x2="889" y2="200" class="ln ln-d"/>
+  <rect x="804" y="200" width="170" height="64" rx="8" class="caja" style="stroke-dasharray:4 3"/>
+  <text x="889" y="226" text-anchor="middle" class="t t-s t-mono">tono negativo al final;</text><text x="889" y="244" text-anchor="middle" class="t t-s t-mono">alerta: sin plazo</text>
+  <text x="20" y="296" class="t t-s t-m">Arriba, cada paso. Abajo, qué produce con la llamada de la vecina de Héctor (manzana 7).</text>
+  <text x="20" y="314" class="t t-s t-m">En los canales escritos (chat, correo) se salta el reconocimiento del habla: el texto ya existe.</text>
+</svg></div><figcaption><b>La cadena de la analítica de voz.</b> De izquierda a derecha: la grabación en dos canales entra al reconocimiento del habla, que la convierte en texto con marcas de tiempo; la separación por hablante dice qué dijo el agente y qué dijo el cliente; la clasificación busca palabras, temas y frases obligatorias; el análisis de sentimiento mide el tono; y el tablero muestra las tendencias por cola y por motivo. Debajo de cada paso, un ejemplo con la llamada de la vecina de Héctor: «sigue la luz roja», cliente, tema falla masiva, tono negativo al final, alerta por plazo no informado.</figcaption></figure><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Analítica de voz</h3></div><p class="hint">Elige una palabra («cancelar», «reclamo», «no reconozco», «sin servicio» y otras) y mira cuántas veces aparece cada día en un mes de llamadas simuladas de las dos colas. Compara la última semana con la anterior, encuentra los picos y lee fragmentos de las transcripciones donde aparece.</p><style>
+[id="07-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="07-lab-2"] .c7b-ej{stroke:var(--line);stroke-width:1}
+[id="07-lab-2"] .c7b-gr{stroke:var(--grid);stroke-width:1;stroke-dasharray:2 4}
+[id="07-lab-2"] .c7b-fin{fill:var(--grid);opacity:.5}
+[id="07-lab-2"] .c7b-tx{fill:var(--muted);font-size:11px}
+[id="07-lab-2"] .c7b-f{fill:none;stroke:var(--c-apl);stroke-width:2.5}
+[id="07-lab-2"] .c7b-b{fill:none;stroke:var(--c-red);stroke-width:2.5}
+[id="07-lab-2"] .c7b-sem{fill:var(--accent-soft);opacity:.6}
+[id="07-lab-2"] .c7b-ley{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 .84rem var(--f-display);color:var(--muted)}
+[id="07-lab-2"] .c7b-ley i{display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:4px}
+[id="07-lab-2"] .c7b-fr{display:grid;gap:6px;font-size:.9rem}
+[id="07-lab-2"] .c7b-fr p{margin:0;padding:6px 10px;border-radius:8px;background:var(--paper);border-left:4px solid var(--line)}
+[id="07-lab-2"] .c7b-fr p.f{border-left-color:var(--c-apl)}
+[id="07-lab-2"] .c7b-fr p.b{border-left-color:var(--c-red)}
+[id="07-lab-2"] .c7b-fr small{display:block;color:var(--muted);font-size:.78rem}
+[id="07-lab-2"] .c7b-fr mark{background:var(--warm-soft);color:var(--ink);padding:0 2px;border-radius:3px}
+</style>
+<div class="btns" role="group" aria-label="Palabra a buscar" id="c7b-pal"></div>
+<div class="btns" role="group" aria-label="Cómo contar">
+  <button type="button" data-c7b-m="abs" aria-pressed="true">Menciones por día</button>
+  <button type="button" data-c7b-m="rel" aria-pressed="false">Por cada 1.000 llamadas</button>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="c7b-g" viewBox="0 0 640 260" role="img" aria-label="Menciones diarias de la palabra elegida en las colas de Fibra Ejemplo y Banco Ejemplo durante un mes"></svg></div>
+<div class="c7b-ley" aria-hidden="true"><span><i style="background:var(--c-apl)"></i>cola de Fibra Ejemplo</span><span><i style="background:var(--c-red)"></i>cola de Banco Ejemplo</span><span><i style="background:var(--grid)"></i>fin de semana</span><span><i style="background:var(--accent-soft)"></i>las dos semanas que se comparan</span></div>
+<div class="readout texto" id="c7b-out" aria-live="polite"></div>
+<div class="c7b-fr" id="c7b-fr" aria-label="Fragmentos de transcripciones"></div>
+<p class="hint">Datos simulados de un mes de 30 días que empieza un lunes; el día 8 es el lunes de la falla de Las Acacias. Las transcripciones automáticas tienen errores: por eso se buscan también variantes de cada palabra y se leen tendencias, no llamadas sueltas.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Transcribe tu propia voz</h3></div><p>Vas a probar el reconocimiento automático del habla con una demostración pública y gratuita de Google, sin registro. Necesitas Chrome (o un navegador basado en Chromium) y un micrófono; el navegador te pedirá permiso para usarlo.</p><ol class="steps"><li><span>Abre <code>https://www.google.com/intl/es/chrome/demos/speech.html</code> y elige «Español» y tu país en las listas.</span></li><li><span>Aprieta el micrófono y di, con voz normal: «Buenos días, vivo en Las Acacias, manzana siete, y no tengo Internet desde las ocho y cuarenta. Quiero cancelar el servicio si no lo arreglan hoy».</span></li><li><span>Repite la frase hablando más rápido, con ruido de fondo (una radio, una canción) y, si puedes, imitando la voz de alguien con otro acento.</span></li><li><span>Prueba también números: «mi tarjeta termina en cuatro cuatro uno siete».</span></li></ol><p><b>Qué observar:</b> el texto aparece casi mientras hablas, y casi todas las palabras comunes salen bien. Los errores se concentran donde el capítulo dijo: nombres propios («Las Acacias» puede salir como «las acacias» o algo parecido), números (a veces escribe «4417», a veces «cuatro cuatro uno siete») y frases dichas con ruido o muy rápido. Ahora imagina buscar «cancelar» en miles de transcripciones con esos errores: por eso la analítica busca también variantes («dar de baja», «cancelación») y por eso sus resultados se miran como tendencias, no como verdades exactas de cada llamada. Fíjate también en que esta demostración manda tu audio a los servidores de Google: un centro de contacto debe saber dónde se procesan las grabaciones de sus clientes.</p></div></section>
+<section><h2>Pausar la grabación cuando se dicta una tarjeta y otros cuidados</h2><div class="prose"><p>Grabar todo tiene una excepción importante: los datos de las tarjetas de pago. Si un cliente de Fibra Ejemplo paga su factura por teléfono y dicta el número completo de su tarjeta, la fecha de vencimiento y el código de seguridad de tres dígitos, y todo eso queda en una grabación, esa grabación se vuelve un botín. Cualquiera con acceso a ella podría usar la tarjeta.</p><p>Las reglas de la industria de tarjetas lo prohíben. La norma <b>PCI DSS</b> (<i>Payment Card Industry Data Security Standard</i>, norma de seguridad de datos de la industria de tarjetas de pago), que publica el consejo creado por las grandes marcas de tarjetas, dice que el código de seguridad no se puede guardar después de autorizar el pago, ni siquiera cifrado, y eso incluye las grabaciones. Toda empresa que acepta tarjetas debe cumplirla. Hay tres formas de lograrlo:</p><ul><li><b>Pausar a mano</b> (<i>pause and resume</i>): el agente aprieta «pausar grabación» antes de pedir la tarjeta y «reanudar» después. Es simple, pero depende de que el agente no se olvide, y los olvidos pasan.</li><li><b>Pausar automáticamente</b>: el escritorio pausa la grabación solo cuando el agente abre la pantalla de pago y la reanuda al cerrarla. Elimina el olvido, pero el agente sigue oyendo los números.</li><li><b>Capturar por tonos con enmascaramiento</b> (<i>DTMF masking</i>): el cliente teclea los números en su teléfono en lugar de dictarlos. Un sistema intermedio captura los tonos (los mismos <b>DTMF</b>, <i>Dual-Tone Multi-Frequency</i>, tonos de doble frecuencia, que usa el IVR del <a href="04-ivr.html">capítulo 4</a>), se los manda directo al procesador de pagos y, hacia el agente y hacia el grabador, los reemplaza por un tono plano igual para todas las teclas. El agente ve en su pantalla «tarjeta recibida» y «pago aprobado», pero nunca oye ni ve los números. Es la opción más segura, porque saca al agente y a la grabación del alcance de los datos de la tarjeta.</li></ul><p>La llamada de Patricia es un buen ejemplo de lo contrario: para <b>bloquear</b> una tarjeta no hace falta el número completo. Gabriel ve en su ficha las tarjetas de Patricia y le confirma la que termina en 4417. Si algún día un agente le pidiera el número completo o el código de seguridad para «verificar», eso sería un error crítico, y una señal de alerta: es exactamente lo que piden los estafadores, como cuenta el <a href="13-seguridad-cumplimiento-y-continuidad.html">capítulo 13</a>.</p></div><figure class="fig fig-flujo" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 1040 500" style="min-width:760px" role="img" aria-label="Flujo de un pago por teléfono con enmascaramiento de tonos: el agente abre la pantalla de pago y el escritorio avisa al sistema de enmascaramiento; el cliente teclea los números de su tarjeta; el sistema manda los dígitos directo al procesador de pagos; hacia el agente y el grabador cada tecla suena como el mismo tono plano; el procesador aprueba el pago; el agente ve pago aprobado y se lo dice al cliente. En la grabación queda la conversación con tonos planos y sin ningún dígito de la tarjeta">
+  <defs>
+    <marker id="c75-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="c75-ft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="c75-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+  </defs>
+  <g class="t t-b" text-anchor="middle">
+    <rect x="20" y="14" width="120" height="50" rx="10" class="caja"/><text x="80" y="36">Cliente</text>
+    <rect x="175" y="14" width="150" height="50" rx="10" class="c-apl"/><text x="250" y="36">Enmascarador</text>
+    <rect x="360" y="14" width="120" height="50" rx="10" class="caja"/><text x="420" y="36">Agente</text>
+    <rect x="530" y="14" width="120" height="50" rx="10" class="caja"/><text x="590" y="36">Grabador</text>
+    <rect x="685" y="14" width="150" height="50" rx="10" class="c-enl"/><text x="760" y="36">Procesador</text>
+  </g>
+  <g class="t t-s t-m" text-anchor="middle">
+    <text x="80" y="54">su teclado</text><text x="250" y="54">captura los tonos</text><text x="420" y="54">escritorio</text><text x="590" y="54">la copia de audio</text><text x="760" y="54">de pagos</text>
+  </g>
+  <line x1="80" y1="64" x2="80" y2="440" class="vida"/>
+  <line x1="250" y1="64" x2="250" y2="440" class="vida"/>
+  <line x1="420" y1="64" x2="420" y2="440" class="vida"/>
+  <line x1="590" y1="64" x2="590" y2="440" class="vida"/>
+  <line x1="760" y1="64" x2="760" y2="440" class="vida"/>
+
+  <line x1="420" y1="104" x2="252" y2="106" class="ln s-apl" style="stroke-width:2" marker-end="url(#c75-fa)"/>
+  <text x="262" y="96" class="t t-s">① «abrí la pantalla de pago»</text>
+
+  <line x1="80" y1="150" x2="248" y2="152" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#c75-ft)"/>
+  <text x="90" y="142" class="t t-s">② teclea la tarjeta</text>
+  <text x="90" y="172" class="t t-s t-mono">tonos DTMF</text>
+
+  <line x1="250" y1="204" x2="758" y2="206" class="ln s-enl" style="stroke-width:2.4" marker-end="url(#c75-fg)"/>
+  <text x="440" y="196" class="t t-s t-b k-enl">③ los dígitos, solo al procesador</text>
+
+  <line x1="250" y1="252" x2="418" y2="254" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#c75-ft)"/>
+  <line x1="250" y1="276" x2="588" y2="278" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#c75-ft)"/>
+  <text x="262" y="244" class="t t-s">④ tono plano, igual para</text>
+  <text x="262" y="296" class="t t-s">todas las teclas</text>
+
+  <line x1="760" y1="330" x2="422" y2="332" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#c75-fg)"/>
+  <text x="440" y="322" class="t t-s">⑤ «pago aprobado» en la pantalla</text>
+
+  <line x1="420" y1="384" x2="82" y2="386" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#c75-ft)"/>
+  <text x="100" y="376" class="t t-s">⑥ «su pago fue aprobado, señor»</text>
+
+  <rect x="860" y="96" width="170" height="250" rx="10" class="caja"/>
+  <text x="945" y="122" text-anchor="middle" class="t t-xs t-b t-m">EN LA GRABACIÓN</text>
+  <text x="874" y="152" class="t t-s">la conversación</text>
+  <text x="874" y="176" class="t t-s">tonos planos</text>
+  <text x="874" y="200" class="t t-s">«pago aprobado»</text>
+  <line x1="874" y1="220" x2="1016" y2="220" class="ln" style="stroke:var(--line)"/>
+  <text x="945" y="250" text-anchor="middle" class="t t-b k-enl" style="font-size:22px">0</text>
+  <text x="945" y="272" text-anchor="middle" class="t t-s">dígitos de la tarjeta</text>
+  <text x="945" y="300" text-anchor="middle" class="t t-s t-m">el agente tampoco</text>
+  <text x="945" y="316" text-anchor="middle" class="t t-s t-m">los oyó ni los vio</text>
+
+  <text x="520" y="476" text-anchor="middle" class="t t-s t-m">Violeta: voz y tonos. Verde: datos de pago, que no pasan por el agente ni por el grabador.</text>
+</svg></div><figcaption><b>Un pago por teléfono con enmascaramiento de tonos.</b> Cinco participantes: el cliente, el sistema de enmascaramiento, el agente, el grabador y el procesador de pagos; el tiempo corre hacia abajo. ① El agente abre la pantalla de pago y el escritorio avisa al sistema de enmascaramiento. ② El cliente teclea los números de su tarjeta. ③ El sistema manda los dígitos directo al procesador de pagos. ④ Hacia el agente y el grabador, cada tecla suena como el mismo tono plano. ⑤ El procesador aprueba el pago. ⑥ El agente ve «pago aprobado» y sigue la conversación. A la derecha, qué quedó en la grabación: la conversación, con los tonos planos y sin un solo dígito de la tarjeta.</figcaption></figure><div class="prose"><p>Hay otros cuidados con las grabaciones que el capítulo 13 desarrolla: no dejar en la grabación las claves que el cliente dice en voz alta, ocultar datos sensibles en las transcripciones de la analítica (muchas plataformas reemplazan solas los números de tarjeta y de documento por asteriscos) y limitar quién puede descargar una grabación.</p></div><div class="caso"><b>Un caso real</b><p>Un centro de contacto de la región cobraba facturas por teléfono con pausa manual de la grabación. En una revisión de cumplimiento, el equipo de calidad usó la analítica de voz para buscar secuencias de dieciséis números dichos en voz alta en un mes de grabaciones. Encontró cientos: agentes que olvidaban pausar o que reanudaban antes de tiempo. El centro borró esos fragmentos, cambió a la captura por tonos con enmascaramiento y dejó la búsqueda de números como una alerta permanente de la analítica. Lo que una muestra de veinte llamadas por agente nunca habría encontrado, lo encontró escuchar todas.</p></div><div class="ml"><b>En la práctica</b><p>Cuando escuches tus propias llamadas en una retroalimentación, pide escuchar también una que te haya salido bien: se aprende tanto de lo que funciona como de lo que no. Si eres evaluador, antes de poner un error crítico, pregúntate si la pauta lo define así o si es tu criterio; si dudas, llévalo a la próxima calibración. Y si en una grabación oyes un número de tarjeta completo, avísalo: no es un problema del agente, es un agujero del proceso.</p></div><div class="prose"><p>Paula terminó la mañana con dos hallazgos. La llamada de Lucía con Héctor fue un buen ejemplo para mostrar en la próxima formación: usó la pantalla, confirmó con su supervisora lo que no sabía y no pidió reinicios inútiles. La de la vecina de la manzana 7 tuvo el error contrario, y la analítica mostró que no fue la única: ese lunes, decenas de llamadas de la zona incluyeron «apague y prenda el equipo» durante la falla masiva. El guion de fallas masivas ya está en revisión.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué conviene grabar en dos canales y no en uno mezclado?</summary><p>Porque con dos canales se sabe quién dijo qué: se mide cuánto habló cada uno, los silencios y las interrupciones, y la analítica clasifica mejor lo que dijo el cliente y lo que dijo el agente.</p></details><details><summary>¿Qué es un error crítico en una pauta de calidad?</summary><p>Una falta grave que deja la nota de la llamada en cero aunque el resto esté bien, como dar datos de la cuenta sin verificar la identidad o maltratar al cliente.</p></details><details><summary>¿Qué diferencia hay entre escuchar, susurrar e intervenir?</summary><p>Al escuchar, la supervisora oye a los dos y nadie la oye; al susurrar, solo el agente la oye; al intervenir, los tres se oyen.</p></details><details><summary>Dos evaluadores califican la misma llamada con 80 y 50 puntos. ¿Qué indica y qué se hace?</summary><p>Que la evaluación no está calibrada: cada uno aplica su propio criterio. Se hace una sesión de calibración, se discuten las diferencias punto por punto y se escriben los acuerdos en la guía de la pauta.</p></details><details><summary>¿Por qué la analítica de voz no reemplaza a la evaluación con pauta?</summary><p>Porque mide patrones en todas las llamadas, pero no da retroalimentación ni entiende el contexto como una persona; las dos se complementan: la analítica dice qué llamadas escuchar y qué crece, la evaluación acompaña al agente.</p></details><details><summary>¿Por qué la captura por tonos con enmascaramiento es más segura que pausar la grabación?</summary><p>Porque ni el agente ni la grabación reciben los números de la tarjeta: los tonos van directo al procesador de pagos. Con la pausa, el agente igual oye los datos y la pausa depende de que nadie se olvide.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la tasa de error de palabras (WER) y cómo se usa para comparar sistemas de reconocimiento del habla?<small>Pista: busca «word error rate WER reconocimiento de voz».</small></li><li>¿Qué es el kappa de Cohen y por qué es mejor que el porcentaje de acuerdo para medir si dos evaluadores coinciden?<small>Pista: busca «kappa de Cohen acuerdo entre evaluadores».</small></li><li>¿Cuántas llamadas hay que evaluar para que la nota de calidad de un agente sea confiable, y qué dice la estadística sobre el tamaño de muestra?<small>Pista: busca «tamaño de muestra proporción margen de error».</small></li><li>¿Qué son los códecs Opus y G.729, y por qué ocupan menos que G.711?<small>Pista: busca «códec de voz compresión Opus G.729 kbit/s».</small></li><li>¿Qué dice la ley de tu país sobre grabar llamadas: basta con avisar o hay que pedir consentimiento?<small>Pista: busca la ley de protección de datos de tu país y «grabación de llamadas».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.rfc-editor.org/rfc/rfc7866" target="_blank" rel="noopener">RFC 7866: SIPREC, el protocolo de grabación sobre SIP (inglés) <small>norma</small></a><a class="vid" href="https://www.pcisecuritystandards.org/" target="_blank" rel="noopener">PCI Security Standards Council: la norma PCI DSS y sus guías (inglés) <small>norma</small></a><a class="vid" href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/Dialplan_Applications/ChanSpy/" target="_blank" rel="noopener">ChanSpy en Asterisk: escuchar, susurrar e intervenir (inglés) <small>referencia</small></a><a class="vid" href="https://es.wikipedia.org/wiki/Reconocimiento_del_habla" target="_blank" rel="noopener">Reconocimiento del habla (Wikipedia) <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/proteccion-de-datos/temario.html" target="_blank" rel="noopener">Protección de datos: el curso completo <small>curso</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const TR=[
+    ['ag','Fibra Ejemplo, buenos días, ¿en qué le puedo ayudar?'],
+    ['cl','Hola, no tengo Internet desde hace un rato. Vivo en Las Acacias, en la manzana 7.'],
+    ['ag','Ya veo su ficha, señora. Veo también que tiene una factura vencida de este mes.'],
+    ['cl','¿Cómo? Yo la pagué el viernes…'],
+    ['ag','Puede ser que todavía no se haya acreditado. Volviendo a lo del Internet, ¿me hace el favor de apagar y prender el equipo?'],
+    ['cl','Ya lo hice dos veces. Sigue la luz roja.'],
+    ['ag','Entiendo. Entonces debe ser una falla en su zona; hay una cuadrilla trabajando.'],
+    ['cl','¿Y cuándo vuelve?'],
+    ['ag','Hoy mismo, seguramente.'],
+    ['cl','¿Seguramente? Trabajo desde casa…'],
+    ['ag','Lamento mucho la molestia, de verdad. Le dejo registrado el caso. ¿Algo más en que le pueda ayudar?'],
+    ['cl','No, gracias.'],
+    ['ag','Gracias por llamar a Fibra Ejemplo, que tenga buen día.']];
+  const PA=[
+    {n:'Saludo y presentación',d:'saluda, dice la empresa y su nombre',w:10},
+    {n:'Identificación y verificación',d:'verifica antes de dar o pedir datos de la cuenta',w:15},
+    {n:'Diagnóstico',d:'usa lo que muestra la pantalla; no pide pasos inútiles',w:20},
+    {n:'Solución y procedimiento',d:'resuelve o deriva; ofrece lo que corresponde',w:25},
+    {n:'Información clara',d:'qué pasa, el plazo y los próximos pasos',w:15},
+    {n:'Cierre',d:'resume, pregunta si hay algo más, se despide',w:10},
+    {n:'Tono y empatía',d:'amable, escucha, no interrumpe',w:5}];
+  const EV={Paula:{v:'PNNPNPC',c:true},'Mónica':{v:'CNPPNPC',c:false},Auditora:{v:'PNNCNCP',c:true}};
+  const F={C:1,P:0.5,N:0};
+  const yo={v:Array(7).fill(null),c:null};
+  $('#c7a-tr').innerHTML=TR.map((t,i)=>'<p class="'+t[0]+'"><span>'+(i+1)+'</span><b>'+(t[0]==='ag'?'Agente':'Clienta')+'</b><span>'+t[1]+'</span></p>').join('');
+  function nota(v,c){if(c)return 0;return v.reduce((a,x,i)=>a+(x?F[x]*PA[i].w:0),0);}
+  function pauta(){
+    let h='';
+    PA.forEach((p,i)=>{h+='<div class="c7a-it"><span>'+(i+1)+'. '+p.n+' ('+p.w+')<small>'+p.d+'</small></span><div class="btns" role="group" aria-label="'+p.n+'">'+
+      ['C','P','N'].map(k=>'<button type="button" data-i="'+i+'" data-k="'+k+'" aria-pressed="'+(yo.v[i]===k?'true':'false')+'">'+({C:'Cumple',P:'En parte',N:'No cumple'})[k]+'</button>').join('')+'</div></div>';});
+    h+='<div class="c7a-it"><span>¿Hubo un error crítico?<small>dar o pedir datos de la cuenta sin verificar, información falsa o maltrato</small></span><div class="btns" role="group" aria-label="Error crítico">'+
+      '<button type="button" data-crit="1" aria-pressed="'+(yo.c===true?'true':'false')+'">Sí, anula la nota</button><button type="button" data-crit="0" aria-pressed="'+(yo.c===false?'true':'false')+'">No</button></div></div>';
+    $('#c7a-pa').innerHTML=h;
+    $('#c7a-pa').querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{yo.v[+b.dataset.i]=b.dataset.k;pauta();parcial();}));
+    $('#c7a-pa').querySelectorAll('[data-crit]').forEach(b=>b.addEventListener('click',()=>{yo.c=b.dataset.crit==='1';pauta();parcial();}));
+  }
+  function faltan(){return yo.v.filter(x=>!x).length+(yo.c===null?1:0);}
+  function parcial(){
+    const f=faltan();
+    if(!$('#c7a-res').hidden&&f===0){comparar();return;}
+    $('#c7a-out').innerHTML='<span class="big">Tu nota: '+nota(yo.v,yo.c).toLocaleString('de-DE')+' de 100'+(yo.c?' (error crítico)':'')+'</span><span>'+(f?'Te faltan '+f+' puntos por marcar.':'Listo: compara con los demás evaluadores.')+'</span>';
+  }
+  function comparar(){
+    if(faltan()){$('#c7a-out').innerHTML='<span class="warn">Marca los siete puntos y el error crítico antes de comparar.</span>';return;}
+    $('#c7a-res').hidden=false;
+    const todos=[['Tú',yo.v.join(''),yo.c]].concat(Object.keys(EV).map(k=>[k,EV[k].v,EV[k].c]));
+    const notas=todos.map(t=>nota(t[1].split(''),t[2]));
+    let h='<line x1="110" y1="12" x2="110" y2="150" class="c7a-ej"/>';
+    todos.forEach((t,i)=>{const y=14+i*34,w=notas[i]/100*400;
+      h+='<text x="100" y="'+(y+17)+'" text-anchor="end" class="c7a-tx">'+t[0]+'</text>';
+      h+='<rect x="110" y="'+y+'" width="'+Math.max(w,2)+'" height="24" rx="4" class="c7a-bar'+(notas[i]===0?' cero':'')+'"/>';
+      h+='<text x="'+(116+Math.max(w,2))+'" y="'+(y+17)+'" class="c7a-tx">'+notas[i].toLocaleString('de-DE')+(t[2]?' · error crítico':'')+'</text>';});
+    h+='<text x="110" y="166" class="c7a-tm">0</text><text x="510" y="166" text-anchor="end" class="c7a-tm">100</text>';
+    $('#c7a-g').innerHTML=h;
+    let tb='',dif=0,acu=0;
+    PA.forEach((p,i)=>{const vs=todos.map(t=>t[1][i]);const igual=vs.every(x=>x===vs[0]);if(!igual)dif++;
+      const otros=vs.slice(1);acu+=otros.filter(x=>x===vs[0]).length;
+      tb+='<tr class="'+(igual?'':'dif')+'"><td>'+(i+1)+'. '+p.n+'</td>'+vs.map(x=>'<td>'+x+'</td>').join('')+'</tr>';});
+    const cs=todos.map(t=>t[2]);
+    tb+='<tr class="'+(cs.every(x=>x===cs[0])?'':'dif')+'"><td>Error crítico</td>'+cs.map(x=>'<td>'+(x?'sí':'no')+'</td>').join('')+'</tr>';
+    $('#c7a-tb').innerHTML=tb;
+    const prom=notas.slice(1).reduce((a,b)=>a+b,0)/3;
+    let o='<span class="big">Tu nota: '+notas[0].toLocaleString('de-DE')+' · Paula: '+notas[1].toLocaleString('de-DE')+' · Mónica: '+notas[2].toLocaleString('de-DE')+' · Auditora: '+notas[3].toLocaleString('de-DE')+'</span>';
+    o+='<span>Coincides con los demás en '+acu+' de 21 marcas ('+Math.round(acu/21*100)+' %). Puntos donde no hay acuerdo entre los cuatro: '+dif+' de 7 (en rojo).</span>';
+    o+='<span>La mayor diferencia no está en los puntos sino en el error crítico: el agente mencionó una factura vencida (línea 3) sin verificar a la clienta. Paula y la auditora lo cuentan como crítico; Mónica, no. Con o sin esa decisión, la nota pasa de 0 a más de 40.</span>';
+    o+='<span>Acuerdo de la calibración: mencionar datos de la cuenta antes de verificar es error crítico, y «seguramente hoy» no es un plazo. Se escribe en la guía de la pauta para que la próxima vez todos califiquen igual.</span>';
+    if(Math.abs(notas[0]-prom)>10&&!yo.c)o+='<span class="warn">Tu nota se separa más de 10 puntos del promedio de los otros tres ('+prom.toLocaleString('de-DE',{maximumFractionDigits:1})+').</span>';
+    $('#c7a-out').innerHTML=o;
+  }
+  $('#c7a-comp').addEventListener('click',comparar);
+  $('#c7a-limpiar').addEventListener('click',()=>{yo.v=Array(7).fill(null);yo.c=null;$('#c7a-res').hidden=true;pauta();parcial();});
+  pauta();parcial();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const box=document.getElementById('07-lab-2');
+  let seed=20261130;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+  const D=30, dow=d=>(d-1)%7; // 0 = lunes
+  const finde=d=>dow(d)>=5;
+  const llam=(q,d)=>q==='f'?(dow(d)===6?1800:dow(d)===5?2600:4215):(dow(d)===6?1100:dow(d)===5?1300:1500);
+  const W={
+    'sin servicio':{v:'«sin servicio», «no tengo Internet»',f:d=>60*(d===8?3:d===9?1.6:d===19?1.8:1),b:d=>0.5,
+      fr:[['f',8,'desde las ocho y cuarenta estoy <mark>sin servicio</mark>, la luz está roja'],['f',19,'otra vez <mark>sin servicio</mark>, ya es la segunda vez este mes'],['f',8,'mi vecina también está <mark>sin Internet</mark>, ¿es en toda la manzana?']],
+      lee:'Dos picos en la cola de Fibra Ejemplo: el día 8, el lunes de la falla de Las Acacias, y el 19, otra falla. En el banco casi no aparece.'},
+    'cancelar':{v:'«cancelar», «dar de baja», «me voy a cambiar»',f:d=>6*(d<=8?1:1+(d-8)/22),b:d=>2,
+      fr:[['f',12,'si esto sigue así voy a <mark>cancelar</mark> el servicio'],['f',27,'quiero <mark>dar de baja</mark> la fibra, ya me llamó otra empresa'],['b',15,'quisiera <mark>cancelar</mark> la tarjeta adicional']],
+      lee:'En Fibra Ejemplo crece desde el día 8 y casi se duplica a fin de mes: los clientes que sufrieron las fallas empiezan a hablar de irse. Es una alerta para el equipo de retención, aunque la falla ya se reparó.'},
+    'reclamo':{v:'«reclamo», «quiero quejarme»',f:d=>10*(d>=8&&d<=12?1.6:1),b:d=>8*(d>=23?2:1),
+      fr:[['f',9,'quiero poner un <mark>reclamo</mark> por los días sin servicio'],['b',25,'vengo a hacer un <mark>reclamo</mark> por una compra que no hice'],['b',27,'ya hice el <mark>reclamo</mark> en la app y nadie me contesta']],
+      lee:'Dos olas distintas: en Fibra Ejemplo, la semana de la falla; en el banco, desde el día 23, junto con las compras no reconocidas.'},
+    'factura':{v:'«factura», «estado de cuenta», «me cobraron»',f:d=>40*(d<=5?1.7:1),b:d=>10*(d<=5?1.5:1),
+      fr:[['f',2,'me llegó la <mark>factura</mark> y no entiendo el cobro'],['f',3,'¿por qué la <mark>factura</mark> vino más alta este mes?'],['b',4,'en el <mark>estado de cuenta</mark> aparece un cargo doble']],
+      lee:'Sube los primeros cinco días del mes en las dos colas: es el ciclo de facturación. Un patrón que se repite cada mes y que el planificador ya tiene en su pronóstico (capítulo 8).'},
+    'lento':{v:'«lento», «se cae el Wi-Fi»',f:d=>25*(1+d/120),b:d=>1,
+      fr:[['f',14,'el Internet anda muy <mark>lento</mark> de noche'],['f',22,'en el cuarto del fondo el Wi-Fi va <mark>lento</mark>'],['b',18,'la app del banco está <mark>lenta</mark> para entrar']],
+      lee:'Estable en Fibra Ejemplo, con una subida suave. Casi siempre es el Wi-Fi de la casa, no la fibra: material para el IVR y para la base de conocimiento.'},
+    'robo':{v:'«robo», «me robaron», «perdí la cartera»',f:d=>0.3,b:d=>8*(finde(d)?1.6:1),
+      fr:[['b',7,'me <mark>robaron</mark> la cartera al salir de un restaurante'],['b',14,'perdí la billetera y quiero bloquear todo'],['f',20,'me <mark>robaron</mark> el router de la casa']],
+      lee:'Propio del banco, con picos los fines de semana, cuando hay más salidas nocturnas. Por eso la cola del banco de noche no puede quedarse sin gente aunque tenga pocas llamadas.'},
+    'no reconozco':{v:'«no reconozco», «compra que no hice»',f:d=>0.5,b:d=>6*(d>=23?3:1),
+      fr:[['b',23,'tengo una compra en el exterior que <mark>no reconozco</mark>'],['b',24,'me llegó un mensaje de una <mark>compra que no hice</mark>'],['b',26,'<mark>no reconozco</mark> tres cargos de madrugada']],
+      lee:'Se triplica en el banco desde el día 23: parece una ola de fraude. La analítica lo ve antes que cualquier reporte mensual; el aviso va al equipo antifraude y al IVR, que puede ofrecer el bloqueo de entrada.'},
+    'bloqueo':{v:'«bloquear», «bloqueo»',f:d=>1,b:d=>20*(finde(d)?1.4:1)*(d>=23?1.8:1),
+      fr:[['b',7,'necesito el <mark>bloqueo</mark> de mi tarjeta de crédito'],['b',23,'quiero <mark>bloquear</mark> la tarjeta, hay compras raras'],['f',11,'el router me dice que está <mark>bloqueado</mark>']],
+      lee:'En el banco acompaña a los robos (fines de semana) y a la ola de compras no reconocidas desde el día 23. Muchos de estos bloqueos se podrían hacer en el IVR o en la app.'}};
+  const DATA={};
+  Object.keys(W).forEach(k=>{DATA[k]={f:[],b:[]};for(let d=1;d<=D;d++){['f','b'].forEach(q=>{const r=W[k][q](d)*(1+0.24*(rnd()-0.5));DATA[k][q].push(Math.round(r*llam(q,d)/1000));});}});
+  let pal='cancelar', modo='abs';
+  $('#c7b-pal').innerHTML=Object.keys(W).map(k=>'<button type="button" data-c7b="'+k+'" aria-pressed="'+(k===pal?'true':'false')+'">«'+k+'»</button>').join('');
+  const f=(x,d)=>x.toLocaleString('de-DE',{maximumFractionDigits:d||0});
+  function serie(q){return DATA[pal][q].map((v,i)=>modo==='abs'?v:v/llam(q,i+1)*1000);}
+  function calc(){
+    box.querySelectorAll('[data-c7b]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c7b===pal?'true':'false'));
+    box.querySelectorAll('[data-c7b-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c7bM===modo?'true':'false'));
+    const sf=serie('f'),sb=serie('b'),mx=Math.max(1,...sf,...sb);
+    const paso=[1,2,5,10,20,50,100,200,500].find(p=>mx/p<=5)||1000, top=Math.ceil(mx/paso)*paso;
+    const X0=50,X1=620,Y0=220,Y1=20,x=d=>X0+(d-1)/(D-1)*(X1-X0),y=v=>Y0-v/top*(Y0-Y1);
+    let h='';
+    h+='<rect x="'+x(16.5)+'" y="'+Y1+'" width="'+(x(30)-x(16.5)+6)+'" height="'+(Y0-Y1)+'" class="c7b-sem"/>';
+    for(let d=1;d<=D;d++)if(finde(d))h+='<rect x="'+(x(d)-8)+'" y="'+Y1+'" width="16" height="'+(Y0-Y1)+'" class="c7b-fin"/>';
+    for(let v=0;v<=top;v+=paso)h+='<line x1="'+X0+'" y1="'+y(v)+'" x2="'+X1+'" y2="'+y(v)+'" class="c7b-gr"/><text x="'+(X0-6)+'" y="'+(y(v)+4)+'" text-anchor="end" class="c7b-tx">'+f(v)+'</text>';
+    h+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+X1+'" y2="'+Y0+'" class="c7b-ej"/>';
+    [1,8,15,22,29].forEach(d=>{h+='<text x="'+x(d)+'" y="'+(Y0+16)+'" text-anchor="middle" class="c7b-tx">lun '+d+'</text>';});
+    h+='<text x="'+X0+'" y="12" class="c7b-tx">'+(modo==='abs'?'menciones por día':'menciones por cada 1.000 llamadas')+'</text>';
+    h+='<text x="'+((x(17)+x(30))/2)+'" y="'+(Y1+12)+'" text-anchor="middle" class="c7b-tx">semana anterior · última semana</text>';
+    const path=s=>s.map((v,i)=>(i?'L':'M')+x(i+1).toFixed(1)+' '+y(v).toFixed(1)).join('');
+    h+='<path d="'+path(sf)+'" class="c7b-f"/><path d="'+path(sb)+'" class="c7b-b"/>';
+    h+='<text x="'+((X0+X1)/2)+'" y="'+(Y0+34)+'" text-anchor="middle" class="c7b-tx">día del mes</text>';
+    $('#c7b-g').innerHTML=h;
+    const sum=(a,i,j)=>a.slice(i,j).reduce((s,v)=>s+v,0);
+    const Fa=DATA[pal].f,Ba=DATA[pal].b;
+    const cmp=a=>{const u=sum(a,23,30),p=sum(a,16,23);return p?Math.round((u-p)/p*100):0;};
+    const pico=a=>{let m=0;a.forEach((v,i)=>{if(v>a[m])m=i;});return m+1;};
+    const cf=cmp(Fa),cb=cmp(Ba), tf=sum(Fa,0,30), tb=sum(Ba,0,30);
+    const s=v=>(v>0?'+':'')+v+' %';
+    let o='<span class="big">«'+pal+'» en el mes: '+f(tf)+' menciones en Fibra Ejemplo y '+f(tb)+' en Banco Ejemplo.</span>';
+    o+='<span>Última semana contra la anterior: Fibra Ejemplo '+s(cf)+' · Banco Ejemplo '+s(cb)+'. Día con más menciones: '+(tf>=tb?'Fibra Ejemplo, día '+pico(Fa):'Banco Ejemplo, día '+pico(Ba))+'.</span>';
+    const crece=[cf>=25?'Fibra Ejemplo':null,cb>=25?'Banco Ejemplo':null].filter(Boolean);
+    if(crece.length)o+='<span class="warn">Crece más de 25 % en: '+crece.join(' y ')+'.</span>';
+    o+='<span>Se busca como: '+W[pal].v+'.</span>';
+    o+='<span>'+W[pal].lee+'</span>';
+    $('#c7b-out').innerHTML=o;
+    $('#c7b-fr').innerHTML=W[pal].fr.map(r=>'<p class="'+r[0]+'"><small>'+(r[0]==='f'?'Fibra Ejemplo':'Banco Ejemplo')+' · día '+r[1]+' · cliente</small>«…'+r[2]+'…»</p>').join('');
+  }
+  box.querySelectorAll('[data-c7b]').forEach(b=>b.addEventListener('click',()=>{pal=b.dataset.c7b;calc();}));
+  box.querySelectorAll('[data-c7b-m]').forEach(b=>b.addEventListener('click',()=>{modo=b.dataset.c7bM;calc();}));
+  calc();
+})();
+</script>
+</body>
+</html>

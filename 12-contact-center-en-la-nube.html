@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>En la nube · Cómo funciona un call center · Cómo funciona un call center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un centro de contacto por dentro, para operadores y para bancos: la llamada de punta a punta, la central y las troncales SIP, el IVR, la distribución de llamadas, la ficha del cliente, la grabación y la calidad, la gestión de la fuerza de trabajo, los marcadores, la omnicanalidad, las métricas y el contact center en la nube.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="contact-center-en-la-nube">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>call center</b></a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 13</span><h1>El contact center en la nube</h1><p class="lede">Hoy un centro de contacto puede alquilar toda su plataforma por agente y por mes: la central, el IVR, el ACD, la grabación y los reportes viven en el centro de datos de otro y los agentes entran desde el navegador. Este capítulo explica qué cambia, cuánto cuesta, cómo se conecta con los sistemas del negocio, qué pasa con la voz cuando el agente trabaja desde casa y cómo se migra sin dejar de atender.</p></header>
+<section><div class="prose"><p>Julián, el jefe de tecnología de Contacto Uno, tiene una reunión con la gerencia el viernes. El contrato de mantenimiento de la plataforma vence el año que viene, los servidores tienen seis años y Banco Ejemplo pidió algo nuevo: que veinte de sus agentes nocturnos puedan trabajar desde casa. Julián tiene que llevar una recomendación con tres caminos: renovar todo en la sala de servidores propia, llevar los mismos equipos a un centro de datos de terceros o alquilar la plataforma completa en la nube.</p><p>Para Lucía y para Gabriel, el cambio debería ser invisible: la llamada tiene que sonar, la ficha tiene que aparecer y la voz tiene que oírse clara. Para Héctor y para Patricia, también. Pero detrás de esa pantalla cambia quién compra los servidores, quién actualiza el software, cómo se paga, por dónde viaja la voz y qué pasa si se corta Internet. Este capítulo recorre esas decisiones.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en tener auto propio o usar un servicio de alquiler por días. Con el auto propio pagas mucho al principio, te ocupas del seguro, el mantenimiento y las reparaciones, y el auto está ahí aunque no lo uses. Con el alquiler pagas por día de uso, alguien más se ocupa del taller y puedes pedir una camioneta grande para las vacaciones. Pero en los dos casos <b>el que maneja eres tú</b>: el alquiler no elige la ruta ni llega a tiempo por ti. En un centro de contacto, la plataforma es el auto; las colas, los menús y las personas son el manejo.</p></div></section>
+<section><h2>Local, alojado o en la nube (CCaaS): quién opera qué</h2><div class="prose"><p>Hay tres formas de tener la plataforma de un centro de contacto, y la diferencia está en <b>quién es dueño y quién opera cada capa</b>.</p><p><b>Local</b> (<i>on-premises</i>): los servidores de la central, el <b>IVR</b> (<i>Interactive Voice Response</i>, respuesta de voz interactiva), el <b>ACD</b> (<i>Automatic Call Distributor</i>, distribuidor automático de llamadas), la grabación y los reportes están en una sala del propio centro. El centro compra el hardware y las licencias, contrata el mantenimiento, instala las actualizaciones, cuida la energía y el aire acondicionado, y tiene técnicos propios para todo eso. Es el modelo clásico, y el que permite controlar cada detalle.</p><p><b>Alojado</b> (<i>hosted</i>): el software es el mismo y sigue siendo del centro, pero los servidores están en un <b>centro de datos</b> (<i>data center</i>) de terceros, que pone el edificio, la energía, la refrigeración y la conectividad. Alguien más cuida los fierros; el centro de contacto sigue instalando y actualizando su software. Una variante es que un proveedor opere esa plataforma dedicada a un solo cliente y la cobre por mes.</p><p><b>En la nube</b> (<i>Contact Center as a Service</i>, CCaaS, centro de contacto como servicio): el centro de contacto no tiene servidores ni instala software. Alquila el servicio completo a un proveedor que lo opera para miles de clientes a la vez en su propia infraestructura, y los agentes entran con el navegador. El proveedor actualiza la plataforma todas las semanas, sin pedir permiso, y cobra por agente y por uso.</p><p>Lo que nunca se delega es lo que el patrón de este capítulo llama la operación: <b>los flujos del IVR, las colas, las habilidades, los guiones, los turnos y las personas</b>. En los tres modelos, alguien de Contacto Uno decide que Héctor oiga el aviso de falla masiva antes del menú y que Patricia pase directo a la cola de tarjetas robadas.</p></div><figure class="fig fig-comparacion" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 880 470" style="min-width:680px" role="img" aria-label="Quién opera cada capa en tres modelos. Local: el centro de contacto opera todo, desde el edificio y la energía hasta las personas. Alojado: el proveedor se ocupa del edificio, la energía, los servidores y la red; el centro, del resto. En la nube: el proveedor se ocupa del edificio, los servidores, el sistema operativo, el software de la plataforma y sus actualizaciones; el centro sigue a cargo de los flujos, las colas, las habilidades y las personas en los tres modelos.">
+<text x="20" y="28" class="t t-b">Quién opera qué</text>
+<text x="390.0" y="62" text-anchor="middle" class="t t-b">Local</text>
+<rect x="300" y="78" width="180" height="44" rx="6" class="c-apl"/>
+<text x="390.0" y="105" text-anchor="middle" class="t t-s k-apl t-b">centro de contacto</text>
+<rect x="300" y="130" width="180" height="44" rx="6" class="c-apl"/>
+<text x="390.0" y="157" text-anchor="middle" class="t t-s k-apl t-b">centro de contacto</text>
+<rect x="300" y="182" width="180" height="44" rx="6" class="c-apl"/>
+<text x="390.0" y="209" text-anchor="middle" class="t t-s k-apl t-b">centro de contacto</text>
+<rect x="300" y="234" width="180" height="44" rx="6" class="c-apl"/>
+<text x="390.0" y="261" text-anchor="middle" class="t t-s k-apl t-b">centro de contacto</text>
+<rect x="300" y="286" width="180" height="44" rx="6" class="c-apl"/>
+<text x="390.0" y="313" text-anchor="middle" class="t t-s k-apl t-b">centro de contacto</text>
+<rect x="300" y="338" width="180" height="44" rx="6" class="c-apl"/>
+<text x="390.0" y="365" text-anchor="middle" class="t t-s k-apl t-b">centro de contacto</text>
+<rect x="300" y="390" width="180" height="44" rx="6" class="c-apl"/>
+<text x="390.0" y="417" text-anchor="middle" class="t t-s k-apl t-b">centro de contacto</text>
+<text x="582.0" y="62" text-anchor="middle" class="t t-b">Alojado</text>
+<rect x="492" y="78" width="180" height="44" rx="6" class="c-apl"/>
+<text x="582.0" y="105" text-anchor="middle" class="t t-s k-apl t-b">centro de contacto</text>
+<rect x="492" y="130" width="180" height="44" rx="6" class="c-apl"/>
+<text x="582.0" y="157" text-anchor="middle" class="t t-s k-apl t-b">centro de contacto</text>
+<rect x="492" y="182" width="180" height="44" rx="6" class="c-apl"/>
+<text x="582.0" y="209" text-anchor="middle" class="t t-s k-apl t-b">centro de contacto</text>
+<rect x="492" y="234" width="180" height="44" rx="6" class="c-apl"/>
+<text x="582.0" y="261" text-anchor="middle" class="t t-s k-apl t-b">centro de contacto</text>
+<rect x="492" y="286" width="180" height="44" rx="6" class="c-apl"/>
+<text x="582.0" y="313" text-anchor="middle" class="t t-s k-apl t-b">centro de contacto</text>
+<rect x="492" y="338" width="180" height="44" rx="6" class="d-oper"/>
+<text x="582.0" y="365" text-anchor="middle" class="t t-s k-oper t-b">proveedor</text>
+<rect x="492" y="390" width="180" height="44" rx="6" class="d-oper"/>
+<text x="582.0" y="417" text-anchor="middle" class="t t-s k-oper t-b">proveedor</text>
+<text x="774.0" y="62" text-anchor="middle" class="t t-b">En la nube (CCaaS)</text>
+<rect x="684" y="78" width="180" height="44" rx="6" class="c-apl"/>
+<text x="774.0" y="105" text-anchor="middle" class="t t-s k-apl t-b">centro de contacto</text>
+<rect x="684" y="130" width="180" height="44" rx="6" class="c-apl"/>
+<text x="774.0" y="157" text-anchor="middle" class="t t-s k-apl t-b">centro de contacto</text>
+<rect x="684" y="182" width="180" height="44" rx="6" class="d-oper"/>
+<text x="774.0" y="209" text-anchor="middle" class="t t-s k-oper t-b">proveedor</text>
+<rect x="684" y="234" width="180" height="44" rx="6" class="d-oper"/>
+<text x="774.0" y="261" text-anchor="middle" class="t t-s k-oper t-b">proveedor</text>
+<rect x="684" y="286" width="180" height="44" rx="6" class="d-oper"/>
+<text x="774.0" y="313" text-anchor="middle" class="t t-s k-oper t-b">proveedor</text>
+<rect x="684" y="338" width="180" height="44" rx="6" class="d-oper"/>
+<text x="774.0" y="365" text-anchor="middle" class="t t-s k-oper t-b">proveedor</text>
+<rect x="684" y="390" width="180" height="44" rx="6" class="d-oper"/>
+<text x="774.0" y="417" text-anchor="middle" class="t t-s k-oper t-b">proveedor</text>
+<text x="286" y="105" text-anchor="end" class="t t-s">Personas y turnos</text>
+<text x="286" y="157" text-anchor="end" class="t t-s">Flujos, colas y habilidades</text>
+<text x="286" y="209" text-anchor="end" class="t t-s">Actualizaciones y seguridad</text>
+<text x="286" y="261" text-anchor="end" class="t t-s">Software: central, IVR, ACD, grabación</text>
+<text x="286" y="313" text-anchor="end" class="t t-s">Sistema operativo y base de datos</text>
+<text x="286" y="365" text-anchor="end" class="t t-s">Servidores y red</text>
+<text x="286" y="417" text-anchor="end" class="t t-s">Edificio, energía y clima</text>
+<path d="M20 74 h860" class="ln ln-d" style="opacity:.0"/>
+<path d="M296 178 h572" class="ln ln-d"/>
+<text x="20" y="172" class="t t-xs t-b t-m">SIEMPRE DEL CENTRO ↑</text>
+<rect x="300" y="446" width="14" height="14" rx="3" class="c-apl"/><text x="320" y="458" class="t t-s">lo opera el centro de contacto</text>
+<rect x="560" y="446" width="14" height="14" rx="3" class="d-oper"/><text x="580" y="458" class="t t-s">lo opera el proveedor</text>
+</svg></div><figcaption><b>Quién opera qué en cada modelo.</b> Tres columnas: local, alojado y en la nube. Siete filas, de abajo hacia arriba: edificio y energía, servidores y red, sistema operativo y base de datos, software de la plataforma (central, IVR, ACD, grabación), actualizaciones y seguridad de la plataforma, flujos y colas, y personas. Cada celda tiene el color de quién se ocupa: el centro de contacto o el proveedor. En la columna local, todo es del centro. En la alojada, el proveedor toma las dos filas de abajo. En la nube, el proveedor toma las cinco filas de abajo, y las dos de arriba siguen siendo del centro en los tres casos.</figcaption></figure></section>
+<section><h2>Pago por agente y por minuto: el costo frente a la central propia</h2><div class="prose"><p>La forma de pagar es la diferencia que más se nota en finanzas. Con la central propia, el gasto grande viene al principio: servidores, licencias, instalación. Se llama <b>inversión de capital</b> (<i>Capital Expenditure</i>, CAPEX) y se amortiza en varios años. Después vienen el mantenimiento anual (que suele rondar una quinta parte del valor de las licencias), los técnicos y, cada cinco a siete años, la renovación del hardware.</p><p>En la nube casi todo es <b>gasto operativo</b> (<i>Operating Expenditure</i>, OPEX), que se paga mes a mes. Los modelos de cobro más comunes del mercado son:</p><ul><li><b>Por agente nombrado</b> (<i>named user</i>): un precio mensual por cada persona que tiene usuario, se conecte o no.</li><li><b>Por agente concurrente</b> (<i>concurrent user</i>): por el máximo de agentes conectados a la vez.</li><li><b>Por uso</b>: por minuto de llamada, por mensaje o por hora conectada.</li><li><b>Por paquete de funciones</b>: el precio sube si se agregan la grabación de pantalla, la gestión de la fuerza de trabajo (WFM), la analítica de voz o las funciones de IA.</li></ul><p>En los dos modelos se paga aparte el <b>transporte de la voz</b>: las troncales y los minutos hacia la red telefónica (capítulo 3), que a veces vende el propio proveedor de la nube y a veces un operador.</p><p>¿Qué conviene? Depende de tres cosas:</p><ol class="steps"><li><span><b>El tamaño y la estabilidad.</b> Un centro grande y estable, con técnicos que ya tiene, puede amortizar su central y pagar menos en cinco años. Un centro chico, o uno que crece rápido, suele pagar menos en la nube.</span></li><li><span><b>Los picos.</b> Si Contacto Uno toma una campaña de tres meses con 50 agentes extra, con la central propia tiene que comprar licencias para el pico y pagarlas todo el año; en la nube, las paga los tres meses.</span></li><li><span><b>El horizonte.</b> En un año, la nube casi siempre es más barata, porque no hay inversión inicial. En siete, la central propia se recupera, salvo que haya que renovarla en el camino.</span></li></ol><p>Lo que la cuenta suele olvidar es lo que no se va con la nube: alguien sigue diseñando flujos, administrando usuarios, mirando reportes y hablando con el proveedor. Julián puede necesitar menos técnicos de servidores, pero necesita más gente que sepa configurar la plataforma y conectarla con los sistemas de cada cliente.</p></div><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Central propia o nube</h3></div><p class="hint">Mueve los puestos, los años, el crecimiento anual y el precio mensual por agente en la nube, y activa o no un pico de temporada. Mira el costo acumulado de cada opción año por año, en qué año se cruzan las curvas y cuánto cuesta cada puesto por mes. Prueba con 30 puestos y con 300.</p><style>
+[id="12-lab-1"] .n12a-svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="12-lab-1"] .n12a-svg .eje{stroke:var(--line);stroke-width:1}
+[id="12-lab-1"] .n12a-svg .tx{fill:var(--muted);font-size:12px}
+[id="12-lab-1"] .n12a-svg .tv{font:700 12px var(--f-mono)}
+[id="12-lab-1"] .n12a-svg .loc{stroke:var(--warm);stroke-width:3;fill:none}
+[id="12-lab-1"] .n12a-svg .nub{stroke:var(--accent);stroke-width:3;fill:none}
+[id="12-lab-1"] .n12a-svg .ploc{fill:var(--warm)}
+[id="12-lab-1"] .n12a-svg .pnub{fill:var(--accent)}
+[id="12-lab-1"] .n12a-svg .cruce{fill:none;stroke:var(--ink);stroke-width:2}
+[id="12-lab-1"] .n12a-chk{display:flex;gap:8px;align-items:center;font:500 .88rem var(--f-display)}
+</style>
+<div class="ctls">
+  <label class="ctl">Puestos al inicio <output id="n12a-pv">180</output><input type="range" id="n12a-p" min="20" max="400" step="10" value="180" aria-label="Puestos al inicio"></label>
+  <label class="ctl">Años <output id="n12a-av">5</output><input type="range" id="n12a-a" min="1" max="7" step="1" value="5" aria-label="Años de la comparación"></label>
+  <label class="ctl">Crecimiento anual <output id="n12a-gv">5 %</output><input type="range" id="n12a-g" min="0" max="30" step="1" value="5" aria-label="Crecimiento anual de los puestos"></label>
+  <label class="ctl">Nube: precio por agente al mes <output id="n12a-cv">110</output><input type="range" id="n12a-c" min="50" max="200" step="5" value="110" aria-label="Precio mensual por agente en la nube"></label>
+</div>
+<label class="n12a-chk"><input type="checkbox" id="n12a-pico"> Pico de temporada: 30 % más agentes durante 3 meses cada año</label>
+<div class="lab-desliza" style="overflow-x:auto"><svg class="n12a-svg" id="n12a-g2" viewBox="0 0 640 260" role="img" aria-label="Costo acumulado de la central propia y de la nube, año por año"></svg></div>
+<div class="legend"><span><i style="background:var(--warm)"></i>central propia</span><span><i style="background:var(--accent)"></i>nube (CCaaS)</span></div>
+<div class="readout texto" id="n12a-out" aria-live="polite"></div>
+<p class="hint">Números de ejemplo, en miles de una moneda cualquiera. Central propia: 80 de equipos fijos, 1,2 de licencias por puesto, 20 % anual de mantenimiento, 2 técnicos de 36 al año y renovación del hardware al quinto año. Nube: 30 de implementación, el precio mensual por agente y 1 administrador de 36 al año. Las troncales y los minutos se pagan igual en las dos y no están en la cuenta.</p></div></section>
+<section><h2>Plataformas del mercado como ejemplos públicos (Genesys Cloud, Amazon Connect, Twilio Flex y similares)</h2><div class="prose"><p>Las plataformas CCaaS se parecen en lo que hacen y se diferencian en cómo se arman. Como ejemplos públicos del mercado, sin que ninguno sea «el que usa» Contacto Uno ni ningún cliente del curso:</p><ul><li><b>Suites completas</b>, como Genesys Cloud o NICE CXone: traen voz, canales escritos, IVR, ACD, grabación, calidad, WFM y analítica en un mismo producto, con una consola donde se arman los flujos arrastrando bloques.</li><li><b>Plataformas de una nube pública</b>, como Amazon Connect, que vive dentro de Amazon Web Services: se cobra por minuto y por función, y se integra con los otros servicios de esa nube (bases de datos, funciones que corren código, reconocimiento de voz).</li><li><b>Plataformas programables</b>, como Twilio Flex: dan las piezas (números, llamadas, mensajes) por medio de interfaces de programación, y el escritorio del agente se puede modificar con código. Exigen más desarrollo y dan más libertad.</li><li><b>Plataformas de código abierto</b> que un centro puede montar en su propia nube, como las construidas sobre Asterisk o FreeSWITCH (capítulo 3), que no se alquilan pero se pueden operar como servicio interno.</li></ul><p>Todas tienen algo en común: el agente trabaja en el navegador, y la voz llega a ese navegador con <b>WebRTC</b> (<i>Web Real-Time Communication</i>, comunicación web en tiempo real), un conjunto de normas del <b>W3C</b> (<i>World Wide Web Consortium</i>, el consorcio que publica las normas de la web) y del <b>IETF</b> (<i>Internet Engineering Task Force</i>, el grupo que publica las normas de Internet) que permite que una página web envíe y reciba audio y video sin instalar nada. Por dentro, la voz sigue viajando en paquetes <b>RTP</b> (<i>Real-time Transport Protocol</i>, protocolo de transporte en tiempo real), como en cualquier llamada por Internet; la señalización y el transporte de la voz están explicados en <a href="https://aaramirez.github.io/telco/22-voz-sobre-ip.html" target="_blank" rel="noopener">Cómo funciona un telco, cap. 22</a>.</p><p>Al elegir, Julián compara cosas que no salen en la publicidad: en qué región del mundo está el centro de datos (por la latencia y por las leyes de datos de cada país), si la plataforma puede conectarse con las troncales del operador local, cuánto tiempo guarda las grabaciones y en qué formato las devuelve si se van, y qué tan fácil es sacar los datos para los reportes propios.</p></div></section>
+<section><h2>Integrar con el CRM y los sistemas del negocio por APIs</h2><div class="prose"><p>La plataforma sola no sabe quién es Héctor ni si su barrio tiene una falla. Esa información está en los sistemas de Fibra Ejemplo: el <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente), el sistema que vigila la red y el que guarda el estado de cada <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica, el equipo de fibra de la casa). Para que el IVR avise de la falla y la ficha aparezca en la pantalla de Lucía (capítulos 4 y 6), la plataforma tiene que <b>preguntarle</b> a esos sistemas.</p><p>En la nube eso se hace con <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones): puertas que un sistema publica para que otros le hagan preguntas o le pidan acciones con un formato fijo. Casi siempre son <b>API REST</b>: pedidos por HTTPS a una dirección, con la respuesta en <b>JSON</b> (<i>JavaScript Object Notation</i>), un formato de texto con pares de nombre y valor que leen igual una persona y un programa.</p><p>Hay dos direcciones de integración:</p><ul><li><b>La plataforma pregunta</b> (<i>pull</i>): cuando entra la llamada de Héctor, un paso del flujo del IVR llama a la API de Fibra Ejemplo con el número que llama y recibe, por ejemplo, <code>{"cliente":"Héctor Salinas","casa":118,"zona":"Las Acacias manzana 8","falla_masiva":true}</code>.</li><li><b>La plataforma avisa</b> (<i>push</i>): cuando la llamada termina o cambia de estado, la plataforma manda un <b>webhook</b>, un mensaje automático a una dirección del otro sistema, para que el CRM registre la interacción y abra o actualice el ticket.</li></ul></div><figure class="fig fig-flujo" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 980 540" style="min-width:780px" role="img" aria-label="Flujo de la llamada de Héctor en una plataforma en la nube. Uno: Héctor llama al 0800-555-0100 y la llamada entra a la plataforma. Dos: el flujo del IVR pide por HTTPS a la API de Fibra Ejemplo los datos del número que llama. Tres: la API responde en JSON con el cliente, la casa 118 y la falla masiva de su zona. Cuatro: el IVR le avisa a Héctor de la falla; él pide un agente. Cinco: el ACD asigna la llamada a Lucía y su escritorio abre la ficha con los mismos datos. Seis: al cortar, la plataforma manda un webhook al CRM con la tipificación y el CRM actualiza el ticket.">
+  <defs>
+    <marker id="m12b-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="m12b-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+    <marker id="m12b-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-casa)"/></marker>
+  </defs>
+  <rect x="20" y="14" width="140" height="52" rx="10" class="d-casa"/><text x="90" y="37" text-anchor="middle" class="t t-b">Héctor</text><text x="90" y="54" text-anchor="middle" class="t t-s">casa 118</text>
+  <rect x="190" y="14" width="140" height="52" rx="10" class="d-oper"/><text x="260" y="37" text-anchor="middle" class="t t-b">Plataforma</text><text x="260" y="54" text-anchor="middle" class="t t-s">IVR y ACD en la nube</text>
+  <rect x="360" y="14" width="140" height="52" rx="10" class="d-sis"/><text x="430" y="37" text-anchor="middle" class="t t-b">API</text><text x="430" y="54" text-anchor="middle" class="t t-s">de Fibra Ejemplo</text>
+  <rect x="530" y="14" width="140" height="52" rx="10" class="d-sis"/><text x="600" y="37" text-anchor="middle" class="t t-b">CRM</text><text x="600" y="54" text-anchor="middle" class="t t-s">de Fibra Ejemplo</text>
+  <rect x="700" y="14" width="140" height="52" rx="10" class="caja"/><text x="770" y="37" text-anchor="middle" class="t t-b">Escritorio</text><text x="770" y="54" text-anchor="middle" class="t t-s t-m">de Lucía (navegador)</text>
+  <line x1="90" y1="66" x2="90" y2="500" class="vida"/>
+  <line x1="260" y1="66" x2="260" y2="500" class="vida"/>
+  <line x1="430" y1="66" x2="430" y2="500" class="vida"/>
+  <line x1="600" y1="66" x2="600" y2="500" class="vida"/>
+  <line x1="770" y1="66" x2="770" y2="500" class="vida"/>
+
+  <text x="98" y="104" class="t t-s">① llama al <tspan class="t-mono">0800-555-0100</tspan></text>
+  <line x1="90" y1="114" x2="258" y2="114" class="ln" style="stroke:var(--d-casa);stroke-width:2.2" marker-end="url(#m12b-fis)"/>
+
+  <text x="268" y="152" class="t t-s">② <tspan class="t-mono">GET /clientes?numero=…</tspan></text>
+  <line x1="260" y1="162" x2="428" y2="162" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#m12b-sis)"/>
+  <text x="268" y="200" class="t t-s">③ JSON: Héctor Salinas, casa 118,</text>
+  <text x="268" y="215" class="t t-s"><tspan class="t-mono">"falla_masiva": true</tspan></text>
+  <line x1="430" y1="225" x2="262" y2="225" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#m12b-sis)"/>
+
+  <text x="98" y="266" class="t t-s">④ «Hay una falla en su zona…»</text>
+  <line x1="260" y1="276" x2="92" y2="276" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#m12b-apl)"/>
+  <text x="98" y="306" class="t t-s">pide hablar con un agente</text>
+  <line x1="90" y1="316" x2="258" y2="316" class="ln" style="stroke:var(--d-casa);stroke-width:2.2" marker-end="url(#m12b-fis)"/>
+
+  <text x="438" y="356" class="t t-s">⑤ el ACD elige a Lucía: suena y se abre la ficha</text>
+  <line x1="260" y1="366" x2="768" y2="366" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#m12b-apl)"/>
+  <text x="268" y="398" class="t t-s">voz por WebRTC entre Héctor y Lucía, a través de la plataforma</text>
+  <line x1="92" y1="408" x2="768" y2="408" class="ln s-apl ln-d" style="stroke-width:1.6" marker-start="url(#m12b-apl)" marker-end="url(#m12b-apl)"/>
+
+  <text x="268" y="450" class="t t-s">⑥ webhook al cortar: motivo «falla masiva»</text>
+  <line x1="260" y1="460" x2="598" y2="460" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#m12b-sis)"/>
+  <text x="608" y="476" class="t t-s t-m">actualiza el ticket</text>
+
+  <g class="t t-xs t-b">
+    <path d="M870 96v140" class="ln" style="stroke:var(--d-sis);stroke-width:3"/><text x="882" y="150" class="k-sis">IDENTIFICAR</text><text x="882" y="166" class="t-m">cientos de ms</text>
+    <path d="M870 256v164" class="ln s-apl" style="stroke-width:3"/><text x="882" y="330" class="k-apl">ATENDER</text><text x="882" y="346" class="t-m">minutos</text>
+    <path d="M870 440v40" class="ln" style="stroke:var(--d-sis);stroke-width:3"/><text x="882" y="458" class="k-sis">REGISTRAR</text><text x="882" y="474" class="t-m">segundos</text>
+  </g>
+  <text x="440" y="528" text-anchor="middle" class="t t-s t-m">La plataforma no guarda los datos del cliente: se los pregunta a Fibra Ejemplo en cada llamada.</text>
+</svg></div><figcaption><b>La llamada de Héctor en una plataforma en la nube, con sus API.</b> Cinco participantes: Héctor, la plataforma en la nube (IVR y ACD), la API de Fibra Ejemplo, el CRM y el escritorio de Lucía. ① Entra la llamada al 0800-555-0100. ② El flujo del IVR pide a la API los datos del número que llama. ③ La API responde con el cliente y la falla masiva de su zona. ④ El IVR le avisa a Héctor; él pide un agente. ⑤ El ACD asigna la llamada a Lucía y su escritorio abre la ficha con los mismos datos. ⑥ Al cortar, la plataforma manda un webhook al CRM con la tipificación. A la derecha, las fases: identificar (cientos de milisegundos), atender (minutos) y registrar (segundos).</figcaption></figure><div class="prose"><p>En Banco Ejemplo pasa lo mismo, con más cuidado. Cuando Patricia llama, la plataforma consulta la API del banco para saber si su número está registrado; la autenticación y el bloqueo de la tarjeta los hace el sistema del banco, no la plataforma, y las respuestas no traen el número completo de la tarjeta, solo los últimos cuatro dígitos (4417). Las integraciones de Banco Ejemplo pasan por una <b>puerta de enlace de API</b> (<i>API gateway</i>) que controla quién pregunta, cuántas veces y qué datos devuelve. El capítulo 13 explica por qué.</p><p>Las integraciones son el trabajo que más se subestima al pasar a la nube. La plataforma trae conectores listos para los CRM más comunes del mercado; lo que nunca trae listo es la conexión con el sistema propio de cada cliente. El curso <a href="https://aaramirez.github.io/sistemas-crm/temario.html" target="_blank" rel="noopener">Sistemas CRM</a> explica el CRM por dentro.</p></div></section>
+<section><h2>Agentes desde casa: calidad de la voz, conexión y supervisión remota</h2><div class="prose"><p>La nube hizo fácil algo que antes era difícil: que un agente trabaje desde su casa. Solo necesita una computadora, un navegador, una diadema y una conexión a Internet. Gabriel podría atender la cola nocturna de Banco Ejemplo desde su sala. Pero ahora la voz de Patricia viaja por la red del operador de Patricia, por Internet, por la plataforma en la nube, otra vez por Internet y por la red de la casa de Gabriel, incluido su Wi-Fi. Tres cosas de ese camino deciden si la llamada se oye bien.</p><p><b>Latencia</b> (<i>latency</i>): cuánto tarda la voz en llegar de una boca a un oído. La recomendación <b>UIT-T G.114</b> de la Unión Internacional de Telecomunicaciones dice que, para la mayoría de las conversaciones, el retardo en una sola dirección debería quedar por debajo de <b>150 milisegundos</b>; por encima de unos 400 ms, la conversación se vuelve difícil para casi cualquier uso. Con mucha latencia no se oye mal, pero la gente se pisa: los dos empiezan a hablar a la vez, se callan, vuelven a empezar.</p><p><b>Variación del retardo</b> (<i>jitter</i>): la voz viaja en paquetes de 20 ms, y no todos tardan lo mismo. Si uno llega antes y otro después, el teléfono tiene que esperar a los rezagados con un <b>búfer de compensación</b> (<i>jitter buffer</i>), que agrega retardo. Si un paquete llega después de que el búfer lo dio por perdido, se descarta. Guías públicas de proveedores del mercado recomiendan mantener el jitter por debajo de <b>30 ms</b>.</p><p><b>Pérdida de paquetes</b> (<i>packet loss</i>): paquetes que nunca llegan, por un Wi-Fi saturado, una red congestionada o un cable en mal estado. Cada paquete perdido es un trocito de voz que falta. Los teléfonos rellenan los huecos chicos con un <b>ocultamiento de pérdida</b> (<i>Packet Loss Concealment</i>, PLC), que repite o estira el sonido anterior, pero por encima del <b>1 %</b> de pérdida la voz se empieza a oír entrecortada o «robótica».</p><p>¿Cómo se juntan los tres en una sola nota? Con el <b>modelo E</b> de la recomendación <b>UIT-T G.107</b>, que calcula un <b>factor R</b> de 0 a 100 a partir del retardo, la pérdida y el códec, y lo traduce a la <b>nota media de opinión</b> (<i>Mean Opinion Score</i>, MOS), la escala de 1 a 5 que usarían personas reales para calificar la llamada. Una llamada con MOS de 4 o más se oye muy bien; por debajo de 3,6, muchos usuarios ya están insatisfechos.</p></div><figure class="fig fig-arquitectura" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:740px" role="img" aria-label="Camino de la voz de un agente que trabaja desde casa: Gabriel con su diadema y el navegador, el Wi-Fi y el router de su casa, la red de su operador, Internet, la plataforma en la nube, la red telefónica y el celular de Patricia. Debajo, dónde aparecen los problemas: el Wi-Fi compartido agrega jitter y pérdida; el router lleno cuando alguien descarga agrega latencia bajo carga; la distancia hasta la región de la nube agrega latencia. Abajo, los valores de referencia: menos de 150 milisegundos de latencia en una dirección según UIT-T G.114, menos de 30 milisegundos de jitter y menos de 1 por ciento de pérdida.">
+<text x="20" y="28" class="t t-b">Por dónde viaja la voz de un agente en casa</text>
+<rect x="20" y="50" width="100" height="58" rx="10" class="d-casa"/>
+<text x="70.0" y="75" text-anchor="middle" class="t t-s t-b">Gabriel</text>
+<text x="70.0" y="92" text-anchor="middle" class="t t-s">y su navegador</text>
+<rect x="160" y="50" width="100" height="58" rx="10" class="d-casa"/>
+<text x="210.0" y="75" text-anchor="middle" class="t t-s t-b">Wi-Fi y router</text>
+<text x="210.0" y="92" text-anchor="middle" class="t t-s">de su casa</text>
+<rect x="300" y="50" width="100" height="58" rx="10" class="d-oper"/>
+<text x="350.0" y="75" text-anchor="middle" class="t t-s t-b">Red de su</text>
+<text x="350.0" y="92" text-anchor="middle" class="t t-s">operador</text>
+<rect x="440" y="50" width="100" height="58" rx="10" class="d-inet"/>
+<text x="490.0" y="84" text-anchor="middle" class="t t-s t-b">Internet</text>
+<rect x="580" y="50" width="100" height="58" rx="10" class="c-apl"/>
+<text x="630.0" y="75" text-anchor="middle" class="t t-s t-b">Plataforma</text>
+<text x="630.0" y="92" text-anchor="middle" class="t t-s">en la nube</text>
+<rect x="720" y="50" width="100" height="58" rx="10" class="d-oper"/>
+<text x="770.0" y="75" text-anchor="middle" class="t t-s t-b">Red</text>
+<text x="770.0" y="92" text-anchor="middle" class="t t-s">telefónica</text>
+<rect x="840" y="50" width="100" height="58" rx="10" class="d-casa"/>
+<text x="890.0" y="75" text-anchor="middle" class="t t-s t-b">Patricia</text>
+<text x="890.0" y="92" text-anchor="middle" class="t t-s">su celular</text>
+<line x1="120" y1="79" x2="160" y2="79" class="ln ln-d" style="stroke-width:2"/>
+<line x1="260" y1="79" x2="300" y2="79" class="ln" style="stroke-width:2"/>
+<line x1="400" y1="79" x2="440" y2="79" class="ln" style="stroke-width:2"/>
+<line x1="540" y1="79" x2="580" y2="79" class="ln" style="stroke-width:2"/>
+<line x1="680" y1="79" x2="720" y2="79" class="ln" style="stroke-width:2"/>
+<line x1="820" y1="79" x2="840" y2="79" class="ln" style="stroke-width:2"/>
+<text x="130" y="124" class="t t-xs t-m">radio</text>
+<text x="20" y="142" class="t t-xs t-b t-m">PAQUETES DE 20 ms CON WEBRTC (RTP)</text><path d="M20 148 h680" class="ln s-apl" style="stroke-width:3"/>
+<text x="720" y="142" class="t t-xs t-b t-m">RED TELEFÓNICA</text><path d="M720 148 h220" class="ln" style="stroke-width:3"/>
+<line x1="210" y1="108" x2="210" y2="170" class="ln ln-d"/>
+<rect x="150" y="170" width="130" height="64" rx="8" class="caja"/>
+<text x="215" y="190" text-anchor="middle" class="t t-s t-b k-apl">jitter y pérdida</text><text x="215" y="206" text-anchor="middle" class="t t-s t-m">Wi-Fi compartido,</text><text x="215" y="222" text-anchor="middle" class="t t-s t-m">paredes, microondas</text>
+<line x1="350" y1="108" x2="350" y2="170" class="ln ln-d"/>
+<rect x="290" y="170" width="130" height="64" rx="8" class="caja"/>
+<text x="355" y="190" text-anchor="middle" class="t t-s t-b k-apl">latencia bajo carga</text><text x="355" y="206" text-anchor="middle" class="t t-s t-m">alguien descarga:</text><text x="355" y="222" text-anchor="middle" class="t t-s t-m">el router se llena</text>
+<line x1="630" y1="108" x2="630" y2="170" class="ln ln-d"/>
+<rect x="570" y="170" width="130" height="64" rx="8" class="caja"/>
+<text x="635" y="190" text-anchor="middle" class="t t-s t-b k-apl">latencia</text><text x="635" y="206" text-anchor="middle" class="t t-s t-m">distancia hasta la</text><text x="635" y="222" text-anchor="middle" class="t t-s t-m">región de la nube</text>
+<text x="20" y="276" class="t t-b">Valores de referencia para la voz</text>
+<rect x="20" y="290" width="290" height="70" rx="10" class="c-enl"/>
+<text x="34" y="314" class="t t-s">Latencia en una dirección</text><text x="34" y="336" class="t t-b">menos de 150 ms</text><text x="34" y="352" class="t t-s t-m">UIT-T G.114</text>
+<rect x="330" y="290" width="290" height="70" rx="10" class="c-enl"/>
+<text x="344" y="314" class="t t-s">Jitter</text><text x="344" y="336" class="t t-b">menos de 30 ms</text><text x="344" y="352" class="t t-s t-m">guías públicas del mercado</text>
+<rect x="640" y="290" width="290" height="70" rx="10" class="c-enl"/>
+<text x="654" y="314" class="t t-s">Pérdida de paquetes</text><text x="654" y="336" class="t t-b">menos de 1 %</text><text x="654" y="352" class="t t-s t-m">guías públicas del mercado</text>
+<text x="480" y="390" text-anchor="middle" class="t t-s t-m">El problema casi nunca es la velocidad: una llamada G.711 usa cerca de 90 kbit/s por sentido.</text></svg></div><figcaption><b>Por dónde viaja la voz de un agente en casa.</b> De izquierda a derecha: la diadema y la computadora de Gabriel con el navegador, el Wi-Fi y el router de su casa, la red de su operador, Internet, la plataforma en la nube y, al otro lado, la red telefónica hasta el celular de Patricia. Debajo de cada tramo, qué problema suele aparecer ahí: el Wi-Fi compartido con otros aparatos agrega jitter y pérdida, el router se llena cuando alguien descarga algo (latencia bajo carga), la distancia hasta la región de la nube agrega latencia. Abajo, una regla con los valores de referencia: menos de 150 ms de latencia en una dirección (UIT-T G.114), menos de 30 ms de jitter y menos de 1 % de pérdida.</figcaption></figure><div class="prose"><p>En la práctica, los centros que trabajan con agentes en casa ponen reglas: cable de red en lugar de Wi-Fi siempre que se pueda, una velocidad mínima de subida y no solo de bajada, la plataforma en la región más cercana, la computadora sin otras descargas pesadas mientras atiende y una prueba de conexión antes de cada turno. La voz por <b>G.711</b>, el códec clásico de 64 kbit/s, ocupa cerca de 90 kbit/s por sentido con las cabeceras de los paquetes; cualquier conexión de fibra lo aguanta de sobra. El problema casi nunca es la velocidad, sino la estabilidad.</p><p><b>La supervisión</b> también cambia. Mónica ya no puede caminar por la sala y ver quién levanta la mano. La reemplazan las herramientas de la plataforma: el tablero con el estado de cada agente, la escucha y el susurro remotos (capítulo 7), el chat interno con el equipo y, sobre todo, los datos de calidad de cada llamada, que la plataforma guarda por agente: latencia, jitter y pérdida. Cuando un cliente se queja de que «no se oía», Julián puede ver si el problema estaba en la casa del agente, en la nube o en la red del cliente.</p></div><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Agente en casa</h3></div><p class="hint">Mueve la latencia, el jitter y la pérdida de la conexión del agente y elige el códec. Mira cómo llegan los paquetes de un segundo de voz (a tiempo, tarde o perdidos), el factor R y la nota MOS que calcula el modelo E, y cuánto tarda en llegar la respuesta del cliente. Aprieta «Escuchar» para oír una voz sintética con los cortes que produce esa conexión.</p><style>
+[id="12-lab-2"] .n12b-svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="12-lab-2"] .n12b-svg .tx{fill:var(--muted);font-size:12px}
+[id="12-lab-2"] .n12b-svg .tv{fill:var(--ink);font:700 13px var(--f-mono)}
+[id="12-lab-2"] .n12b-svg .ok{fill:var(--good)}
+[id="12-lab-2"] .n12b-svg .tarde{fill:var(--accent)}
+[id="12-lab-2"] .n12b-svg .perd{fill:none;stroke:var(--warm);stroke-width:2}
+[id="12-lab-2"] .n12b-svg .zona{opacity:.18}
+[id="12-lab-2"] .n12b-svg .z1{fill:var(--warm)} [id="12-lab-2"] .n12b-svg .z2{fill:var(--accent)} [id="12-lab-2"] .n12b-svg .z3{fill:var(--good)}
+[id="12-lab-2"] .n12b-svg .aguja{fill:var(--ink)}
+[id="12-lab-2"] .n12b-svg .habla{fill:var(--c-apl)}
+[id="12-lab-2"] .n12b-svg .habla2{fill:var(--d-casa)}
+[id="12-lab-2"] .n12b-svg .gap{fill:var(--warm);opacity:.35}
+</style>
+<div class="ctls">
+  <label class="ctl">Latencia en una dirección <output id="n12b-lv">60 ms</output><input type="range" id="n12b-l" min="10" max="600" step="10" value="60" aria-label="Latencia en una dirección en milisegundos"></label>
+  <label class="ctl">Jitter <output id="n12b-jv">10 ms</output><input type="range" id="n12b-j" min="0" max="120" step="5" value="10" aria-label="Jitter en milisegundos"></label>
+  <label class="ctl">Pérdida de paquetes <output id="n12b-pv">0,5 %</output><input type="range" id="n12b-p" min="0" max="15" step="0.5" value="0.5" aria-label="Pérdida de paquetes en porcentaje"></label>
+</div>
+<div class="opciones">
+  <label>Códec
+    <select id="n12b-c" aria-label="Códec">
+      <option value="g711">G.711 (64 kbit/s, con PLC)</option>
+      <option value="g729">G.729 (8 kbit/s)</option>
+    </select>
+  </label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg class="n12b-svg" id="n12b-g" viewBox="0 0 640 250" role="img" aria-label="Paquetes de un segundo de voz, nota MOS y tiempo hasta la respuesta del cliente"></svg></div>
+<div class="legend"><span><i style="background:var(--good)"></i>a tiempo</span><span><i style="background:var(--accent)"></i>tarde (el búfer lo descarta)</span><span><i style="border:2px solid var(--warm);box-sizing:border-box"></i>perdido en la red</span></div>
+<div class="btns"><button type="button" id="n12b-oir">Escuchar 3 segundos</button><button type="button" id="n12b-otra">Otro segundo de paquetes</button></div>
+<div class="readout texto" id="n12b-out" aria-live="polite"></div>
+<p class="hint">El cálculo usa una versión simplificada del modelo E (UIT-T G.107): el retardo efectivo suma la latencia, un búfer de compensación del doble del jitter y el retardo del códec, y la pérdida usa los valores de G.113 para cada códec. La voz es sintética (no es una grabación) y se arma con paquetes de 20 ms.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mide la latencia y el jitter de tu conexión</h3></div><p>Vas a mandar 30 mensajes de prueba a un servidor público de Cloudflare (<code>1.1.1.1</code>) y medir cuánto tardan en ir y volver y cuánto varía ese tiempo. Es una prueba liviana y de solo lectura. Hazla dos veces: una con tu computadora conectada por cable o cerca del router, y otra lejos del router, por Wi-Fi.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>ping -n 30 1.1.1.1</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$t = Test-Connection 1.1.1.1 -Count 30 | ForEach-Object { if ($_.Latency) { $_.Latency } else { $_.ResponseTime } }</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d = for ($i = 1; $i -lt $t.Count; $i++) { [math]::Abs($t[$i] - $t[$i-1]) }; "latencia media: {0:N1} ms, jitter medio: {1:N1} ms" -f ($t | Measure-Object -Average).Average, ($d | Measure-Object -Average).Average</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>ping -c 30 1.1.1.1</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Anota el tiempo mínimo, el promedio y el máximo de ida y vuelta, y si se perdió algún paquete (la última línea del resultado).</span></li><li><span>En Windows, la tercera línea calcula el jitter como el promedio de la diferencia entre una respuesta y la siguiente. En macOS y Linux, mira el último número de la línea final (<code>mdev</code> o <code>stddev</code>), que mide cuánto se alejan los tiempos del promedio.</span></li><li><span>Repite lejos del router y, si puedes, mientras alguien de la casa mira un video.</span></li></ol><p><b>Qué observar:</b> <code>ping</code> mide ida y vuelta, así que la latencia de una sola dirección es más o menos la mitad del promedio. Con fibra y cable, lo normal es ver pocos milisegundos de jitter y cero pérdidas; lejos del router o con la red cargada, el jitter y el máximo suben, y puede aparecer algún paquete perdido. El servidor de la plataforma de un centro de contacto puede estar más lejos que <code>1.1.1.1</code>, que responde desde un punto cercano a ti, así que la latencia hacia la nube real será mayor.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>La prueba de un agente antes de su turno</h3></div><p>Abre la prueba de velocidad pública de Cloudflare en <code>https://speed.cloudflare.com/</code>, que no pide registro. Déjala terminar.</p><ol class="steps"><li><span>Anota la velocidad de bajada y de subida, la latencia y el jitter.</span></li><li><span>Busca la latencia medida durante la descarga y la subida (<i>loaded latency</i>) y compárala con la latencia en reposo.</span></li><li><span>Si la página muestra la medición de pérdida de paquetes, anótala.</span></li></ol><p><b>Qué observar:</b> para la voz importan más la latencia, el jitter y la pérdida que la velocidad. Si la latencia sube mucho cuando la conexión está ocupada, el router está acumulando paquetes en sus colas: una llamada de un agente en casa sufrirá cada vez que alguien de la familia descargue algo. Los resultados cambian según la hora, la red y el país.</p></div></section>
+<section><h2>Migrar sin dejar de atender: números, flujos, grabaciones e historiales</h2><div class="prose"><p>Cambiar de plataforma es como cambiar el motor de un avión en vuelo: el centro de contacto no puede cerrar una semana. Héctor y Patricia van a seguir llamando al mismo número. Por eso una migración bien hecha avanza por etapas.</p><ol class="steps"><li><span><b>Inventario.</b> Antes de mover nada, Julián lista todo lo que la plataforma actual hace, también lo que nadie recuerda: cada número y a qué cola llega, cada menú del IVR con sus horarios y feriados, cada habilidad y regla del ACD, cada integración, cada reporte que alguien mira cada lunes.</span></li><li><span><b>Rehacer los flujos.</b> Los flujos no se copian de una plataforma a otra: cada una tiene su forma de armarlos. Se reconstruyen y se prueban con llamadas de prueba, incluidos los casos raros (la llamada de las 23:59 de un feriado, el cliente sin número registrado).</span></li><li><span><b>Piloto.</b> Se pasa una cola chica primero, por ejemplo un grupo de agentes de la cola nocturna del banco, mientras el resto sigue en la plataforma vieja. Los dos sistemas conviven unas semanas.</span></li><li><span><b>Mover los números.</b> Los números gratuitos se apuntan a la plataforma nueva con el operador que los presta, o se <b>portan</b> al nuevo proveedor. Se planifica para una hora de poco tráfico y con un plan para volver atrás. Durante el cambio, el desborde entre las dos plataformas evita que una llamada caiga en el vacío.</span></li><li><span><b>Las grabaciones y los historiales.</b> Las grabaciones viejas no desaparecen con la plataforma: hay que guardarlas el tiempo que pide cada regla (de calidad, del cliente o de la ley), en un archivo donde se puedan buscar, con sus datos (fecha, agente, cliente, cola). Lo mismo con los registros de las llamadas, que alimentan los reportes históricos del capítulo 11: si no se migran, el reporte de «este mes contra el mismo mes del año pasado» queda roto.</span></li><li><span><b>Apagar.</b> La plataforma vieja se apaga solo cuando nada depende de ella, y después de comprobar que el archivo de grabaciones responde.</span></li></ol></div><figure class="fig fig-esquema" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 380" style="min-width:700px" role="img" aria-label="Migración por etapas en una línea de tiempo: inventario de todo, flujos rehechos y probados, piloto con una cola chica, convivencia de las dos plataformas, cambio de los números y apagado de la plataforma vieja. Debajo, la parte de las llamadas que atiende cada plataforma: la vieja empieza con el cien por ciento y termina en cero; la nueva crece desde el piloto hasta el cien por ciento. Una franja marca la convivencia con desborde entre las dos. Al final queda el archivo de grabaciones y registros.">
+<text x="20" y="28" class="t t-b">Migrar sin dejar de atender</text>
+<circle cx="90" cy="66" r="13" class="c-apl"/><text x="90" y="71" text-anchor="middle" class="t t-s t-b">1</text>
+<text x="90" y="100" text-anchor="middle" class="t t-s t-b">Inventario</text><text x="90" y="115" text-anchor="middle" class="t t-s t-m">de todo</text>
+<circle cx="230" cy="66" r="13" class="c-apl"/><text x="230" y="71" text-anchor="middle" class="t t-s t-b">2</text>
+<text x="230" y="100" text-anchor="middle" class="t t-s t-b">Flujos rehechos</text><text x="230" y="115" text-anchor="middle" class="t t-s t-m">y probados</text>
+<circle cx="370" cy="66" r="13" class="c-apl"/><text x="370" y="71" text-anchor="middle" class="t t-s t-b">3</text>
+<text x="370" y="100" text-anchor="middle" class="t t-s t-b">Piloto</text><text x="370" y="115" text-anchor="middle" class="t t-s t-m">una cola chica</text>
+<circle cx="510" cy="66" r="13" class="c-apl"/><text x="510" y="71" text-anchor="middle" class="t t-s t-b">4</text>
+<text x="510" y="100" text-anchor="middle" class="t t-s t-b">Convivencia</text><text x="510" y="115" text-anchor="middle" class="t t-s t-m">las dos a la vez</text>
+<circle cx="650" cy="66" r="13" class="c-apl"/><text x="650" y="71" text-anchor="middle" class="t t-s t-b">5</text>
+<text x="650" y="100" text-anchor="middle" class="t t-s t-b">Cambio de</text><text x="650" y="115" text-anchor="middle" class="t t-s t-m">los números</text>
+<circle cx="790" cy="66" r="13" class="c-apl"/><text x="790" y="71" text-anchor="middle" class="t t-s t-b">6</text>
+<text x="790" y="100" text-anchor="middle" class="t t-s t-b">Apagado</text><text x="790" y="115" text-anchor="middle" class="t t-s t-m">de la vieja</text>
+<line x1="103" y1="66" x2="777" y2="66" class="ln" style="opacity:.6"/>
+<rect x="340" y="132" width="340" height="170" rx="6" class="d-inet" style="opacity:.55"/>
+<text x="510.0" y="148" text-anchor="middle" class="t t-xs t-b k-inet">CONVIVENCIA CON DESBORDE ENTRE LAS DOS</text>
+<text x="20" y="174" class="t t-s t-b">Plataforma vieja</text>
+<rect x="50" y="180" width="80" height="40" rx="4" class="caja"/>
+<rect x="50" y="180" width="80.0" height="40" rx="4" class="c-tra"/>
+<text x="90.0" y="205" text-anchor="middle" class="t t-s t-b">100 %</text>
+<rect x="190" y="180" width="80" height="40" rx="4" class="caja"/>
+<rect x="190" y="180" width="80.0" height="40" rx="4" class="c-tra"/>
+<text x="230.0" y="205" text-anchor="middle" class="t t-s t-b">100 %</text>
+<rect x="330" y="180" width="80" height="40" rx="4" class="caja"/>
+<rect x="330" y="180" width="73.6" height="40" rx="4" class="c-tra"/>
+<text x="370.0" y="205" text-anchor="middle" class="t t-s t-b">92 %</text>
+<rect x="470" y="180" width="80" height="40" rx="4" class="caja"/>
+<rect x="470" y="180" width="48.0" height="40" rx="4" class="c-tra"/>
+<text x="510.0" y="205" text-anchor="middle" class="t t-s t-b">60 %</text>
+<rect x="610" y="180" width="80" height="40" rx="4" class="caja"/>
+<rect x="610" y="180" width="6.4" height="40" rx="4" class="c-tra"/>
+<text x="650.0" y="205" text-anchor="middle" class="t t-s t-b">8 %</text>
+<rect x="750" y="180" width="80" height="40" rx="4" class="caja"/>
+<text x="790.0" y="205" text-anchor="middle" class="t t-s t-b">0 %</text>
+<text x="20" y="246" class="t t-s t-b">Plataforma nueva</text>
+<rect x="50" y="252" width="80" height="40" rx="4" class="caja"/>
+<text x="90.0" y="277" text-anchor="middle" class="t t-s t-b">0 %</text>
+<rect x="190" y="252" width="80" height="40" rx="4" class="caja"/>
+<text x="230.0" y="277" text-anchor="middle" class="t t-s t-b">0 %</text>
+<rect x="330" y="252" width="80" height="40" rx="4" class="caja"/>
+<rect x="330" y="252" width="6.4" height="40" rx="4" class="c-enl"/>
+<text x="370.0" y="277" text-anchor="middle" class="t t-s t-b">8 %</text>
+<rect x="470" y="252" width="80" height="40" rx="4" class="caja"/>
+<rect x="470" y="252" width="32.0" height="40" rx="4" class="c-enl"/>
+<text x="510.0" y="277" text-anchor="middle" class="t t-s t-b">40 %</text>
+<rect x="610" y="252" width="80" height="40" rx="4" class="caja"/>
+<rect x="610" y="252" width="73.6" height="40" rx="4" class="c-enl"/>
+<text x="650.0" y="277" text-anchor="middle" class="t t-s t-b">92 %</text>
+<rect x="750" y="252" width="80" height="40" rx="4" class="caja"/>
+<rect x="750" y="252" width="80.0" height="40" rx="4" class="c-enl"/>
+<text x="790.0" y="277" text-anchor="middle" class="t t-s t-b">100 %</text>
+<rect x="730" y="318" width="160" height="44" rx="8" class="d-sis"/><text x="810" y="336" text-anchor="middle" class="t t-s t-b">Archivo</text><text x="810" y="352" text-anchor="middle" class="t t-s">grabaciones y registros</text>
+<text x="20" y="344" class="t t-s t-m">Parte de las llamadas que atiende cada plataforma en cada etapa (números de ejemplo).</text>
+</svg></div><figcaption><b>La migración por etapas.</b> Una línea de tiempo de izquierda a derecha con seis etapas: inventario, flujos rehechos y probados, piloto con una cola chica, convivencia de las dos plataformas, cambio de los números y apagado de la plataforma vieja. Debajo, dos barras que muestran qué parte de las llamadas atiende cada plataforma: la vieja empieza con todo y termina en cero; la nueva crece desde el piloto. Una franja marca los días en que las dos funcionan a la vez, con el desborde entre ellas. Al final, el archivo de grabaciones y registros que queda después del apagado.</figcaption></figure><div class="caso"><b>Un caso real</b><p>Un centro de contacto de la región que atendía a un operador de fibra y a una empresa de servicios migró a una plataforma en la nube en tres meses. El piloto salió bien y el día del cambio de números también. El problema apareció dos semanas después: el operador cliente pidió el reporte mensual de nivel de servicio y no cuadraba con los meses anteriores. La plataforma nueva contaba los abandonos con otra regla (desde el primer segundo, sin descontar los abandonos cortos), y nadie lo había anotado en el inventario. La lección: la migración incluye las definiciones de las métricas, no solo los flujos. Se escribió una hoja con la fórmula de cada indicador en las dos plataformas, y el contrato pasó a citarla.</p></div></section>
+<section><h2>Dónde entra la IA: asistencia al agente, resúmenes y bots</h2><div class="prose"><p>Las plataformas en la nube traen cada vez más funciones de <b>inteligencia artificial</b> (<i>Artificial Intelligence</i>, IA), y conviene saber dónde encajan sin confundirlas con magia. En una línea cada una: la <b>asistencia al agente</b> transcribe la llamada en vivo y le sugiere a Lucía el artículo de la base de conocimiento que corresponde; el <b>resumen automático</b> escribe la nota del trabajo posterior, lo que puede bajar esos 60 segundos del <b>AHT</b> (<i>Average Handling Time</i>, tiempo medio de atención); la <b>analítica</b> clasifica los motivos de todas las llamadas (capítulo 7), y los <b>bots de voz y de chat</b> atienden solos los casos simples, como el aviso de falla masiva o el bloqueo de una tarjeta. Todo eso usa los mismos datos y APIs de este capítulo. El diseño de esos bots y sus límites están a fondo en <a href="https://aaramirez.github.io/chatbots-empresariales/temario.html" target="_blank" rel="noopener">Chatbots empresariales</a>.</p></div><div class="ml"><b>En la práctica</b><p>Si te toca participar en una decisión de nube, lleva cuatro preguntas. ¿Quién hará las integraciones con nuestros sistemas y cuánto cuestan? ¿En qué región están los datos y qué dice la ley del país sobre eso? ¿Cómo sacamos las grabaciones y los registros si mañana cambiamos de proveedor? ¿Qué conexión mínima pediremos a cada agente en casa y cómo la vamos a medir? Si nadie tiene la respuesta, el precio por agente todavía no dice cuánto va a costar.</p></div><div class="prose"><p>Julián llegó el viernes con una recomendación mixta: pasar a la nube la cola nocturna del banco primero, con sus veinte agentes en casa, medir seis meses la calidad de la voz y el costo real, y decidir después el resto. La plataforma se puede alquilar; el criterio para elegirla, no.</p><p><b>Lo que te llevas:</b> en la nube se alquila la plataforma, no la operación: los flujos, las colas y las personas siguen siendo trabajo propio.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre una plataforma alojada y una en la nube (CCaaS)?</summary><p>En la alojada el centro sigue siendo dueño del software y lo actualiza, pero los servidores están en un centro de datos de terceros. En la nube el centro no tiene servidores ni software propio: alquila el servicio completo, que el proveedor opera y actualiza para muchos clientes.</p></details><details><summary>¿Qué sigue siendo trabajo del centro de contacto aunque la plataforma esté en la nube?</summary><p>Los flujos del IVR, las colas, las habilidades, los guiones, los turnos, las integraciones con los sistemas de cada cliente y las personas.</p></details><details><summary>¿Por qué una campaña de tres meses con 50 agentes extra suele favorecer a la nube?</summary><p>Porque en la nube se pagan esos agentes solo los meses de la campaña; con la central propia hay que comprar las licencias para el pico y mantenerlas todo el año.</p></details><details><summary>¿Qué valor de latencia en una dirección recomienda la UIT-T G.114 para la mayoría de las conversaciones?</summary><p>Menos de 150 ms. Por encima de unos 400 ms la conversación se vuelve difícil.</p></details><details><summary>¿Qué diferencia hay entre pedir datos a una API y recibir un webhook?</summary><p>Con la API, la plataforma pregunta cuando necesita algo (por ejemplo, quién llama). Con el webhook, la plataforma avisa sola a otro sistema cuando pasa algo (por ejemplo, que la llamada terminó).</p></details><details><summary>¿Por qué hay que migrar los registros de las llamadas y no solo las grabaciones?</summary><p>Porque alimentan los reportes históricos: sin ellos no se puede comparar un mes con el mismo mes del año anterior ni responder reclamos viejos.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la portabilidad numérica y cómo funciona en tu país para los números gratuitos?<small>Pista: busca el nombre de tu regulador y «portabilidad numérica números 0800».</small></li><li>¿Qué es el «bufferbloat» y cómo se mide en un router doméstico?<small>Pista: busca «bufferbloat test».</small></li><li>¿Qué es una arquitectura multiinquilino (<i>multi-tenant</i>) y cómo separa los datos de cada cliente en una misma plataforma?<small>Pista: busca «multi-tenant SaaS data isolation».</small></li><li>¿Qué es el códec Opus y por qué lo usan los navegadores en WebRTC en lugar de G.711?<small>Pista: busca «Opus codec <a href="https://www.rfc-editor.org/rfc/rfc6716" target="_blank" rel="noopener">RFC 6716</a>».</small></li><li>¿Qué es la residencia de datos y por qué algunos países exigen que ciertos datos se guarden dentro de sus fronteras?<small>Pista: busca «data residency» y la ley de protección de datos de tu país.</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.itu.int/rec/T-REC-G.114" target="_blank" rel="noopener">UIT-T G.114: tiempo de transmisión en un sentido (inglés) <small>norma</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.107" target="_blank" rel="noopener">UIT-T G.107: el modelo E (inglés) <small>norma</small></a><a class="vid" href="https://webrtc.org/" target="_blank" rel="noopener">WebRTC: el proyecto y sus normas (inglés) <small>referencia</small></a><a class="vid" href="https://docs.aws.amazon.com/connect/latest/adminguide/ccp-networking.html" target="_blank" rel="noopener">Requisitos de red para agentes remotos de Amazon Connect, un ejemplo del mercado (inglés) <small>referencia</small></a><a class="vid" href="https://aaramirez.github.io/telco/22-voz-sobre-ip.html" target="_blank" rel="noopener">Voz sobre IP, capítulo 22 de Cómo funciona un telco <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const f=(x,d)=>x.toLocaleString('es',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+  function serie(p0,anos,g,precio,pico){
+    const loc=[0],nub=[0];let L=0,N=0,lic=0;
+    for(let a=1;a<=anos;a++){
+      const p=Math.round(p0*Math.pow(1+g,a-1)), pk=pico?Math.round(p*1.3):p;
+      // central propia: licencias para el máximo (pico incluido), compradas una vez
+      if(a===1){L+=80;}
+      if(pk>lic){L+=(pk-lic)*1.2;lic=pk;}
+      L+=0.2*(80+lic*1.2)+72; if(a===5)L+=40;
+      // nube: paga los agentes de cada mes
+      if(a===1)N+=30;
+      N+=(pico?(p*9+pk*3):p*12)*precio/1000+36;
+      loc.push(L);nub.push(N);
+    }
+    return {loc,nub};
+  }
+  function calc(){
+    const p0=+$('#n12a-p').value, anos=+$('#n12a-a').value, g=+$('#n12a-g').value/100, precio=+$('#n12a-c').value, pico=$('#n12a-pico').checked;
+    $('#n12a-pv').textContent=p0;$('#n12a-av').textContent=anos;$('#n12a-gv').textContent=f(g*100)+' %';$('#n12a-cv').textContent=precio;
+    const s=serie(p0,anos,g,precio,pico), mx=Math.max(...s.loc,...s.nub)*1.1;
+    const X=a=>60+a/anos*550, Y=v=>220-v/mx*190;
+    let h='<line x1="60" y1="220" x2="620" y2="220" class="eje"/><line x1="60" y1="20" x2="60" y2="220" class="eje"/>';
+    for(let a=0;a<=anos;a++)h+='<text x="'+X(a)+'" y="238" text-anchor="middle" class="tx">'+(a?'año '+a:'inicio')+'</text>';
+    [0.5,1].forEach(k=>{h+='<text x="54" y="'+(Y(mx/1.1*k)+4)+'" text-anchor="end" class="tx">'+f(mx/1.1*k)+'</text>';});
+    h+='<path d="'+s.loc.map((v,a)=>(a?'L':'M')+X(a)+' '+Y(v)).join(' ')+'" class="loc"/>';
+    h+='<path d="'+s.nub.map((v,a)=>(a?'L':'M')+X(a)+' '+Y(v)).join(' ')+'" class="nub"/>';
+    s.loc.forEach((v,a)=>{if(a)h+='<circle cx="'+X(a)+'" cy="'+Y(v)+'" r="3.5" class="ploc"/>';});
+    s.nub.forEach((v,a)=>{if(a)h+='<circle cx="'+X(a)+'" cy="'+Y(v)+'" r="3.5" class="pnub"/>';});
+    let cruce=null;for(let a=2;a<=anos;a++){if((s.loc[a]-s.nub[a])*(s.loc[a-1]-s.nub[a-1])<0){cruce=a;break;}}
+    const dl=s.loc[anos], dn=s.nub[anos];
+    h+='<text x="'+(X(anos)-6)+'" y="'+(Y(dl)+(dl>dn?-8:16))+'" text-anchor="end" class="tv" style="fill:var(--warm)">'+f(dl)+'</text>';
+    h+='<text x="'+(X(anos)-6)+'" y="'+(Y(dn)+(dn>dl?-8:16))+'" text-anchor="end" class="tv" style="fill:var(--accent)">'+f(dn)+'</text>';
+    if(cruce){const a=cruce,d0=s.loc[a-1]-s.nub[a-1],d1=s.loc[a]-s.nub[a],t=d0/(d0-d1),v=s.loc[a-1]+t*(s.loc[a]-s.loc[a-1]);h+='<circle cx="'+X(a-1+t)+'" cy="'+Y(v)+'" r="9" class="cruce"/>';}
+    h+='<text x="66" y="16" class="tx">costo acumulado (miles)</text>';
+    $('#n12a-g2').innerHTML=h;
+    const pf=Math.round(p0*Math.pow(1+g,anos-1)), meses=anos*12, pm=(p0+pf)/2;
+    const gana=dl<dn?'la central propia':'la nube';
+    let txt;
+    if(!cruce) txt=(dl<dn?'La central propia es más barata desde el primer año con estos números.':'La nube es más barata durante todo el periodo: la central propia no llega a recuperar su inversión inicial.');
+    else txt='Las curvas se cruzan durante el año '+cruce+': antes conviene '+(s.nub[1]<s.loc[1]?'la nube':'la central propia')+'; después, '+(s.nub[1]<s.loc[1]?'la central propia':'la nube')+'.';
+    $('#n12a-out').innerHTML='<span class="big">A '+anos+' año'+(anos>1?'s':'')+': central propia '+f(dl)+' · nube '+f(dn)+' (miles). Sale más barata '+gana+', por '+f(Math.abs(dl-dn))+'.</span>'+
+      '<span>'+txt+'</span>'+
+      '<span>Costo por puesto al mes, en promedio: central propia '+f(dl*1000/meses/pm)+' · nube '+f(dn*1000/meses/pm)+'. Puestos: de '+p0+' a '+pf+(pico?' (con picos de '+Math.round(pf*1.3)+')':'')+'.</span>'+
+      '<span>'+(pico?'Con el pico, la central propia compra licencias para el máximo y las mantiene todo el año; la nube paga los agentes extra solo tres meses.':'Activa el pico de temporada y mira a quién perjudica más.')+'</span>';
+  }
+  ['#n12a-p','#n12a-a','#n12a-g','#n12a-c'].forEach(q=>$(q).addEventListener('input',calc));
+  $('#n12a-pico').addEventListener('change',calc);
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const f=(x,d)=>x.toLocaleString('es',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+  const COD={g711:{ie:0,bpl:25.1,dc:25,nom:'G.711'},g729:{ie:11,bpl:19,dc:35,nom:'G.729'}};
+  let semilla=7;const rnd=()=>{semilla=(semilla*16807)%2147483647;return semilla/2147483647;};
+  function modelo(){
+    const lat=+$('#n12b-l').value, jit=+$('#n12b-j').value, per=+$('#n12b-p').value, c=COD[$('#n12b-c').value];
+    const buf=Math.min(2*jit,160), tarde=Math.max(0,jit-40)/10; // % de paquetes que llegan tarde
+    const ppl=Math.min(60,per+tarde), d=lat+buf+c.dc;
+    const id=0.024*d+(d>177.3?0.11*(d-177.3):0);
+    const ie=c.ie+(95-c.ie)*ppl/(ppl+c.bpl);
+    const R=Math.max(0,Math.min(100,93.2-id-ie));
+    const mos=R<=0?1:R>=100?4.5:1+0.035*R+7e-6*R*(R-60)*(100-R);
+    return {lat,jit,per,c,buf,tarde,ppl,d,id,ie,R,mos};
+  }
+  let paquetes=[];
+  function sortear(m){paquetes=[];for(let i=0;i<50;i++){const u=rnd();paquetes.push(u<m.per/100?2:u<(m.per+m.tarde)/100?1:0);}}
+  let ultimo='';
+  function calc(nuevo){
+    const m=modelo();
+    $('#n12b-lv').textContent=m.lat+' ms';$('#n12b-jv').textContent=m.jit+' ms';$('#n12b-pv').textContent=f(m.per,1)+' %';
+    const clave=[m.per,m.jit].join();if(nuevo||clave!==ultimo){sortear(m);ultimo=clave;}
+    let h='<text x="10" y="18" class="tx">un segundo de voz: 50 paquetes de 20 ms</text>';
+    paquetes.forEach((p,i)=>{const x=10+i*12.4;h+=p===2?'<rect x="'+(x+1)+'" y="29" width="8" height="20" rx="2" class="perd"/>':'<rect x="'+x+'" y="28" width="10" height="22" rx="2" class="'+(p?'tarde':'ok')+'"/>';});
+    // medidor MOS
+    const X=v=>40+(v-1)/3.5*400;
+    h+='<text x="10" y="84" class="tx">nota MOS (1 a 4,5)</text>';
+    h+='<rect x="'+X(1)+'" y="92" width="'+(X(3.1)-X(1))+'" height="22" class="zona z1"/><rect x="'+X(3.1)+'" y="92" width="'+(X(4)-X(3.1))+'" height="22" class="zona z2"/><rect x="'+X(4)+'" y="92" width="'+(X(4.5)-X(4))+'" height="22" class="zona z3"/>';
+    [1,2,3,4,4.5].forEach(v=>{h+='<text x="'+X(v)+'" y="130" text-anchor="middle" class="tx">'+f(v,v%1?1:0)+'</text>';});
+    h+='<path d="M'+X(m.mos)+' 90 l-7 -10 h14z" class="aguja"/><rect x="'+(X(m.mos)-1.5)+'" y="90" width="3" height="26" class="aguja"/>';
+    h+='<text x="460" y="102" class="tv">MOS '+f(m.mos,2)+'</text><text x="460" y="120" class="tx">factor R '+f(m.R)+'</text>';
+    // turnos de habla
+    const rt=2*m.d, esc=400/2000;
+    h+='<text x="10" y="160" class="tx">Gabriel termina de hablar y espera la respuesta de Patricia (escala: 2 s)</text>';
+    h+='<rect x="40" y="172" width="120" height="16" rx="3" class="habla"/><text x="44" y="184" class="tx" style="fill:var(--card)">Gabriel</text>';
+    const gx=160, gw=Math.min(rt*esc,420);
+    h+='<rect x="'+gx+'" y="172" width="'+gw+'" height="16" class="gap"/>';
+    h+='<rect x="'+(gx+gw)+'" y="196" width="'+Math.max(10,Math.min(120,600-gx-gw))+'" height="16" rx="3" class="habla2"/><text x="'+(gx+gw+4)+'" y="208" class="tx" style="fill:var(--card)">'+(600-gx-gw>60?'Patricia':'')+'</text>';
+    h+='<text x="'+(gx+4)+'" y="232" class="tx">silencio extra: '+f(rt)+' ms ida y vuelta</text>';
+    $('#n12b-g').innerHTML=h;
+    const nivel=m.mos>=4?['ok','Se oye muy bien.']:m.mos>=3.6?['big','Se oye bien; algunos usuarios notarían algo.']:m.mos>=3.1?['warn','Muchos usuarios estarían insatisfechos.']:['warn','La llamada es difícil de sostener.'];
+    const causas=[];
+    if(m.lat>150)causas.push('la latencia pasa los 150 ms de la UIT-T G.114: Gabriel y Patricia empezarán a pisarse');
+    if(m.jit>30)causas.push('el jitter pasa de 30 ms: el búfer agrega '+f(m.buf)+' ms de espera'+(m.tarde>0?' y aun así descarta paquetes tardíos':''));
+    if(m.per>1)causas.push('la pérdida pasa del 1 %: la voz se oye entrecortada');
+    $('#n12b-out').innerHTML='<span class="'+nivel[0]+'">MOS '+f(m.mos,2)+' (factor R '+f(m.R)+'). '+nivel[1]+'</span>'+
+      '<span>Retardo efectivo en una dirección: '+f(m.d)+' ms = '+m.lat+' de red + '+f(m.buf)+' de búfer + '+m.c.dc+' del códec '+m.c.nom+'.</span>'+
+      '<span>Paquetes que faltan al oído: '+f(m.ppl,1)+' % ('+f(m.per,1)+' perdidos en la red + '+f(m.tarde,1)+' llegados tarde).</span>'+
+      '<span>'+(causas.length?'Qué pasa: '+causas.join('; ')+'.':'Todo dentro de los valores de referencia: menos de 150 ms, menos de 30 ms de jitter y menos de 1 % de pérdida.')+'</span>';
+  }
+  // voz sintética de 3 s con cortes por paquete
+  let ctx=null;
+  function oir(){
+    const m=modelo();
+    try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
+    const sr=ctx.sampleRate, n=Math.floor(sr*3), buf=ctx.createBuffer(1,n,sr), d=buf.getChannelData(0);
+    let fase=0;
+    for(let i=0;i<n;i++){const t=i/sr;const f0=130+35*Math.sin(2*Math.PI*0.6*t)+15*Math.sin(2*Math.PI*2.1*t);fase+=2*Math.PI*f0/sr;
+      let env=Math.pow(Math.max(0,Math.sin(2*Math.PI*3.2*t)),0.7); if((t>0.95&&t<1.2)||(t>2.05&&t<2.3))env=0;
+      let v=0;for(let k=1;k<=14;k++){const fk=k*f0;const w=Math.exp(-Math.pow((fk-650)/260,2))+0.6*Math.exp(-Math.pow((fk-1150)/320,2))+0.25*Math.exp(-Math.pow((fk-2400)/500,2));v+=w*Math.sin(k*fase)/k;}
+      d[i]=0.35*env*v;}
+    const fr=Math.floor(sr*0.02), plc=m.c.ie===0; let prevLost=false;
+    for(let s=0;s<n;s+=fr){const u=Math.random();const lost=u<m.ppl/100;
+      if(lost){for(let i=s;i<Math.min(n,s+fr);i++){d[i]=(plc&&!prevLost&&i-fr>=0)?0.5*d[i-fr]:0;}}
+      prevLost=lost;}
+    const src=ctx.createBufferSource();src.buffer=buf;
+    const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1000;bp.Q.value=0.5;
+    src.connect(bp);bp.connect(ctx.destination);src.start();
+  }
+  ['#n12b-l','#n12b-j','#n12b-p'].forEach(q=>$(q).addEventListener('input',()=>calc(false)));
+  $('#n12b-c').addEventListener('change',()=>calc(false));
+  $('#n12b-otra').addEventListener('click',()=>calc(true));
+  $('#n12b-oir').addEventListener('click',oir);
+  calc(true);
+})();
+</script>
+</body>
+</html>

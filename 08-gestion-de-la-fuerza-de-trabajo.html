@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fuerza de trabajo (WFM) · Cómo funciona un call center · Cómo funciona un call center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un centro de contacto por dentro, para operadores y para bancos: la llamada de punta a punta, la central y las troncales SIP, el IVR, la distribución de llamadas, la ficha del cliente, la grabación y la calidad, la gestión de la fuerza de trabajo, los marcadores, la omnicanalidad, las métricas y el contact center en la nube.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="gestion-de-la-fuerza-de-trabajo">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>call center</b></a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 13</span><h1>Gestión de la fuerza de trabajo: cuántas personas y a qué hora</h1><p class="lede">Los 43 agentes que atendieron a Héctor el lunes a las 9:00 no estaban ahí por casualidad: alguien los calculó una semana antes, media hora por media hora. Este capítulo cuenta cómo se pronostican las llamadas, cómo Erlang C las convierte en agentes, por qué hay que contratar más personas de las que la fórmula pide y qué se hace cuando el día no sigue al plan.</p></header>
+<section><div class="prose"><p>Martes de la semana anterior, cuatro de la tarde. Sergio, el analista de fuerza de trabajo de Contacto Uno, tiene abierta una planilla con 28 filas: una por cada media hora del lunes siguiente, de 7:00 a 21:00, para la cola de Fibra Ejemplo. En la fila de las 9:00 dice «210 llamadas». Al lado, «43 agentes». Y más al lado, «62 personas con turno». Con esos números va a publicar el horario de la semana para casi doscientos agentes, que van a organizar su vida alrededor de él.</p><p>Seis días después, a las 9:00, Héctor Salinas llama porque se quedó sin Internet. Lo atiende Lucía después de 16 segundos en la cola, como contaron los capítulos 2 y 5. Que Lucía estuviera conectada y libre en ese momento no fue suerte: fue el resultado de esa planilla. Este capítulo cuenta cómo se arma, de dónde salen esos tres números y qué hace Sergio cuando, a las 11:00 de ese mismo lunes, la realidad deja de parecerse al plan.</p></div></section>
+<section><h2>La analogía del restaurante que decide cuántos meseros poner cada media hora</h2><div class="prose"><p>Piensa en el dueño de un restaurante. Sabe que los lunes al mediodía se llena, que a las cuatro de la tarde casi no entra nadie y que los viernes a la noche hay fila. Si pone diez meseros todo el día, a las cuatro le sobran ocho y les paga por mirar la puerta; si pone cuatro todo el día, al mediodía los clientes esperan veinte minutos para pedir y algunos se van. Lo que hace un buen dueño es otra cosa: mira cuántos clientes tuvo los lunes anteriores, hora por hora, decide cuánto puede esperar un cliente antes de enojarse, calcula cuántos meseros hacen falta en cada franja y arma los turnos para que entren y salgan siguiendo esa curva. Y como sabe que alguno se enferma y que todos almuerzan, contrata un poco más de los que la cuenta pide.</p></div><div class="analogia"><b>Imagínalo así</b><p>El restaurante tiene clientes que llegan, meseros que atienden y un dueño que planifica. El centro de contacto tiene llamadas que llegan, agentes que atienden y un analista de fuerza de trabajo que planifica. La diferencia es de escala y de precisión: el restaurante piensa por horas y con intuición; el centro de contacto piensa por medias horas, con fórmulas, y con cientos de personas. Pero las preguntas son las mismas: ¿cuántos clientes van a venir?, ¿cuánto pueden esperar?, ¿cuántas personas necesito?, ¿quién entra a qué hora?</p></div><div class="prose"><p>A ese trabajo se le llama <b>gestión de la fuerza de trabajo</b>, o <b>WFM</b> (<i>Workforce Management</i>). Es a la vez un proceso, un puesto (el de Sergio) y un tipo de sistema. El proceso es un ciclo que se repite cada semana y cada día, y que se alimenta de lo que pasó: lo que la cola hizo el lunes pasado es el dato principal para planificar el próximo.</p></div><figure class="fig fig-flujo" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 500" style="min-width:720px" role="img" aria-label="Ciclo de la gestión de la fuerza de trabajo en seis pasos: 1, el histórico del ACD con llamadas y duración por media hora; 2, el pronóstico; 3, Erlang C calcula los agentes en línea; 4, los reductores los convierten en personas con turno; 5, se arman y publican los turnos; 6, se vigila el día con adherencia y nivel de servicio. Lo que pasó vuelve al histórico. Los pasos 2 a 5 los hace el analista con el sistema WFM, el 6 la supervisora y los agentes, y el 1 lo registra el ACD.">
+  <defs>
+    <marker id="w81-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+  <text x="450" y="30" text-anchor="middle" class="t t-b">El ciclo de la gestión de la fuerza de trabajo (WFM)</text>
+
+  
+  <rect x="60" y="70" width="210" height="80" rx="10" class="c-tra"/>
+  <text x="76" y="96" class="t t-b">① Histórico del ACD</text>
+  <text x="76" y="116" class="t t-s">llamadas y AHT por media hora</text>
+  <text x="76" y="134" class="t t-s">de cada día anterior</text>
+
+  <rect x="345" y="70" width="210" height="80" rx="10" class="c-apl"/>
+  <text x="361" y="96" class="t t-b">② Pronóstico</text>
+  <text x="361" y="116" class="t t-s">lunes 9:00: 210 llamadas</text>
+  <text x="361" y="134" class="t t-s">en la media hora, AHT 320 s</text>
+
+  <rect x="630" y="70" width="210" height="80" rx="10" class="c-apl"/>
+  <text x="646" y="96" class="t t-b">③ Erlang C</text>
+  <text x="646" y="116" class="t t-s">37,3 erlangs y 80/20</text>
+  <text x="646" y="134" class="t t-s">→ 43 agentes en línea</text>
+
+  
+  <rect x="630" y="320" width="210" height="80" rx="10" class="c-apl"/>
+  <text x="646" y="346" class="t t-b">④ Reductores</text>
+  <text x="646" y="366" class="t t-s">30 %: 43 ÷ 0,70</text>
+  <text x="646" y="384" class="t t-s">→ 62 personas con turno</text>
+
+  <rect x="345" y="320" width="210" height="80" rx="10" class="c-apl"/>
+  <text x="361" y="346" class="t t-b">⑤ Turnos y horario</text>
+  <text x="361" y="366" class="t t-s">quién entra y sale a qué hora,</text>
+  <text x="361" y="384" class="t t-s">publicado con una semana</text>
+
+  <rect x="60" y="320" width="210" height="80" rx="10" class="c-red"/>
+  <text x="76" y="346" class="t t-b">⑥ Gestión del día</text>
+  <text x="76" y="366" class="t t-s">adherencia, nivel de servicio</text>
+  <text x="76" y="384" class="t t-s">y ajustes cada media hora</text>
+
+  
+  <line x1="272" y1="110" x2="341" y2="110" class="ln" style="stroke-width:2" marker-end="url(#w81-fl)"/>
+  <line x1="557" y1="110" x2="626" y2="110" class="ln" style="stroke-width:2" marker-end="url(#w81-fl)"/>
+  <line x1="735" y1="152" x2="735" y2="316" class="ln" style="stroke-width:2" marker-end="url(#w81-fl)"/>
+  <line x1="628" y1="360" x2="559" y2="360" class="ln" style="stroke-width:2" marker-end="url(#w81-fl)"/>
+  <line x1="343" y1="360" x2="274" y2="360" class="ln" style="stroke-width:2" marker-end="url(#w81-fl)"/>
+  <line x1="165" y1="318" x2="165" y2="154" class="ln" style="stroke-width:2" marker-end="url(#w81-fl)"/>
+  <text x="177" y="230" class="t t-s t-m">lo que pasó</text>
+  <text x="177" y="246" class="t t-s t-m">vuelve al histórico</text>
+  <text x="747" y="230" class="t t-s t-m">media hora</text>
+  <text x="747" y="246" class="t t-s t-m">por media hora</text>
+
+  <text x="450" y="226" text-anchor="middle" class="t t-b">cada semana se planifica,</text>
+  <text x="450" y="246" text-anchor="middle" class="t t-b">cada día se corrige</text>
+
+  
+  <rect x="60" y="440" width="16" height="16" rx="3" class="c-tra"/><text x="84" y="453" class="t t-s">lo registra el ACD</text>
+  <rect x="270" y="440" width="16" height="16" rx="3" class="c-apl"/><text x="294" y="453" class="t t-s">Sergio con el sistema WFM</text>
+  <rect x="520" y="440" width="16" height="16" rx="3" class="c-red"/><text x="544" y="453" class="t t-s">Mónica, Sergio y los agentes, en vivo</text>
+</svg></div><figcaption><b>El ciclo de la gestión de la fuerza de trabajo.</b> Seis pasos en círculo, en el sentido de las agujas del reloj. ① El histórico del ACD (llamadas y duración por media hora) alimenta el ② pronóstico. El pronóstico pasa por ③ Erlang C, que devuelve los agentes en línea que pide cada media hora. ④ Los reductores convierten esos agentes en personas con turno. ⑤ Los turnos se publican a los agentes. ⑥ El día se vigila en tiempo real: adherencia, nivel de servicio y ajustes. Lo que realmente pasó vuelve al histórico y cierra el ciclo. El color dice quién hace cada paso: el ACD registra (1), Sergio trabaja con el sistema WFM (2 a 5) y Mónica, Sergio y los agentes corrigen en vivo (6).</figcaption></figure></section>
+<section><h2>Pronosticar: patrones por hora, día, mes, campañas y fallas masivas</h2><div class="prose"><p>El <b>pronóstico</b> (<i>forecast</i>) responde dos preguntas para cada media hora: cuántos contactos van a llegar y cuánto va a durar cada uno. La segunda se mide con el <b>AHT</b> (<i>Average Handle Time</i>, tiempo medio de atención): la conversación, más el tiempo en espera durante la llamada, más el <b>trabajo posterior</b> (<i>after-call work</i>), los segundos que el agente usa después de colgar para tipificar y anotar. En la cola de Fibra Ejemplo, el AHT de un lunes por la mañana es de 320 segundos: 240 de conversación, 20 de espera y 60 de trabajo posterior.</p><p>¿De dónde sale el número de llamadas? Del <b>histórico</b> (<i>historical data</i>) que guarda el ACD, el distribuidor de llamadas del capítulo 5: cuántas llamadas entraron en cada media hora de cada día. Al mirarlo aparecen patrones que se repiten, como capas que se suman:</p><ul><li><b>Por hora del día.</b> En la cola de soporte de un operador, las llamadas suben desde las 7:00, llegan al máximo a media mañana, bajan al mediodía, tienen un segundo repunte después de almorzar y caen de noche. La curva tiene forma de dos jorobas.</li><li><b>Por día de la semana.</b> El lunes es el día más pesado: llama la gente que tuvo problemas el fin de semana y esperó. El sábado y el domingo tienen menos llamadas y una curva más plana.</li><li><b>Por día del mes.</b> Los días en que llegan las facturas y los días de vencimiento traen llamadas de facturación y de pagos. En el banco, los días de pago de sueldos mueven las consultas de saldo.</li><li><b>Por mes y temporada.</b> Diciembre, el inicio de clases o el verano cambian el volumen de todo el mes.</li><li><b>Por eventos planificados.</b> Una campaña de ventas, un cambio de precios, una migración de sistemas o un correo masivo del cliente. Son los que más se olvidan: la cola se entera cuando ya está llena. Por eso Sergio le pide a Fibra Ejemplo el calendario de sus campañas.</li></ul><p>El método más sencillo, y todavía muy usado, es el <b>promedio de semanas comparables</b>: para el lunes que viene, se toman los últimos seis u ocho lunes normales (sin feriados ni fallas grandes), se promedia cada media hora y se ajusta por la tendencia (si la base de clientes crece, crecen las llamadas) y por los eventos conocidos. Los sistemas de planificación hacen lo mismo con métodos estadísticos más finos, como el suavizado exponencial o los modelos de series de tiempo, y hoy también con aprendizaje automático, pero la lógica es la misma: el pasado, separado en capas, más lo que se sabe del futuro.</p></div><figure class="fig fig-comparacion" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:760px" role="img" aria-label="Llamadas por hora pronosticadas para cada media hora de un lunes en la cola de Fibra Ejemplo, de 7:00 a 21:00, con dos picos, el mayor de 420 llamadas por hora a las 9:00, y los agentes que pide Erlang C debajo de cada barra, de 14 a 43. Una línea punteada marca el promedio del día, unas 301 llamadas por hora, que pide 32 agentes; las barras de 8:30 a 11:30 quedan en rojo porque con 32 agentes la cola no se vacía.">
+<text x="70" y="24" class="t t-b">Llamadas por hora pronosticadas, lunes, cola de Fibra Ejemplo</text>
+<line x1="70" y1="360.0" x2="910" y2="360.0" class="ln ln-d" style="stroke-width:.6"/><text x="62" y="364.0" text-anchor="end" class="t t-s t-m">0</text>
+<line x1="70" y1="297.0" x2="910" y2="297.0" class="ln ln-d" style="stroke-width:.6"/><text x="62" y="301.0" text-anchor="end" class="t t-s t-m">100</text>
+<line x1="70" y1="233.9" x2="910" y2="233.9" class="ln ln-d" style="stroke-width:.6"/><text x="62" y="237.9" text-anchor="end" class="t t-s t-m">200</text>
+<line x1="70" y1="170.9" x2="910" y2="170.9" class="ln ln-d" style="stroke-width:.6"/><text x="62" y="174.9" text-anchor="end" class="t t-s t-m">300</text>
+<line x1="70" y1="107.8" x2="910" y2="107.8" class="ln ln-d" style="stroke-width:.6"/><text x="62" y="111.8" text-anchor="end" class="t t-s t-m">400</text>
+<rect x="73" y="290.7" width="24" height="69.3" rx="2" class="caja"/>
+<text x="85.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">14</text>
+<text x="85.0" y="400" text-anchor="middle" class="t t-s t-m">7:00</text>
+<rect x="103" y="259.1" width="24" height="100.9" rx="2" class="caja"/>
+<text x="115.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">19</text>
+<rect x="133" y="208.7" width="24" height="151.3" rx="2" class="caja"/>
+<text x="145.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">26</text>
+<text x="145.0" y="400" text-anchor="middle" class="t t-s t-m">8:00</text>
+<rect x="163" y="152.0" width="24" height="208.0" rx="2" class="caja"/>
+<text x="175.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">35</text>
+<rect x="193" y="95.2" width="24" height="264.8" rx="2" class="k-warm"/>
+<text x="205.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">43</text>
+<text x="205.0" y="400" text-anchor="middle" class="t t-s t-m">9:00</text>
+<rect x="223" y="101.5" width="24" height="258.5" rx="2" class="k-warm"/>
+<text x="235.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">42</text>
+<rect x="253" y="107.8" width="24" height="252.2" rx="2" class="k-warm"/>
+<text x="265.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">42</text>
+<text x="265.0" y="400" text-anchor="middle" class="t t-s t-m">10:00</text>
+<rect x="283" y="114.1" width="24" height="245.9" rx="2" class="k-warm"/>
+<text x="295.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">41</text>
+<rect x="313" y="120.4" width="24" height="239.6" rx="2" class="k-warm"/>
+<text x="325.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">40</text>
+<text x="325.0" y="400" text-anchor="middle" class="t t-s t-m">11:00</text>
+<rect x="343" y="133.0" width="24" height="227.0" rx="2" class="k-warm"/>
+<text x="355.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">38</text>
+<rect x="373" y="152.0" width="24" height="208.0" rx="2" class="caja"/>
+<text x="385.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">35</text>
+<text x="385.0" y="400" text-anchor="middle" class="t t-s t-m">12:00</text>
+<rect x="403" y="164.6" width="24" height="195.4" rx="2" class="caja"/>
+<text x="415.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">33</text>
+<rect x="433" y="158.3" width="24" height="201.7" rx="2" class="caja"/>
+<text x="445.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">34</text>
+<text x="445.0" y="400" text-anchor="middle" class="t t-s t-m">13:00</text>
+<rect x="463" y="145.7" width="24" height="214.3" rx="2" class="caja"/>
+<text x="475.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">36</text>
+<rect x="493" y="139.3" width="24" height="220.7" rx="2" class="caja"/>
+<text x="505.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">37</text>
+<text x="505.0" y="400" text-anchor="middle" class="t t-s t-m">14:00</text>
+<rect x="523" y="139.3" width="24" height="220.7" rx="2" class="caja"/>
+<text x="535.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">37</text>
+<rect x="553" y="145.7" width="24" height="214.3" rx="2" class="caja"/>
+<text x="565.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">36</text>
+<text x="565.0" y="400" text-anchor="middle" class="t t-s t-m">15:00</text>
+<rect x="583" y="152.0" width="24" height="208.0" rx="2" class="caja"/>
+<text x="595.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">35</text>
+<rect x="613" y="158.3" width="24" height="201.7" rx="2" class="caja"/>
+<text x="625.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">34</text>
+<text x="625.0" y="400" text-anchor="middle" class="t t-s t-m">16:00</text>
+<rect x="643" y="164.6" width="24" height="195.4" rx="2" class="caja"/>
+<text x="655.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">33</text>
+<rect x="673" y="170.9" width="24" height="189.1" rx="2" class="caja"/>
+<text x="685.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">32</text>
+<text x="685.0" y="400" text-anchor="middle" class="t t-s t-m">17:00</text>
+<rect x="703" y="177.2" width="24" height="182.8" rx="2" class="caja"/>
+<text x="715.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">31</text>
+<rect x="733" y="183.5" width="24" height="176.5" rx="2" class="caja"/>
+<text x="745.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">30</text>
+<text x="745.0" y="400" text-anchor="middle" class="t t-s t-m">18:00</text>
+<rect x="763" y="189.8" width="24" height="170.2" rx="2" class="caja"/>
+<text x="775.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">29</text>
+<rect x="793" y="202.4" width="24" height="157.6" rx="2" class="caja"/>
+<text x="805.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">27</text>
+<text x="805.0" y="400" text-anchor="middle" class="t t-s t-m">19:00</text>
+<rect x="823" y="221.3" width="24" height="138.7" rx="2" class="caja"/>
+<text x="835.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">24</text>
+<rect x="853" y="246.5" width="24" height="113.5" rx="2" class="caja"/>
+<text x="865.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">20</text>
+<text x="865.0" y="400" text-anchor="middle" class="t t-s t-m">20:00</text>
+<rect x="883" y="271.7" width="24" height="88.3" rx="2" class="caja"/>
+<text x="895.0" y="378" text-anchor="middle" class="t t-mono" style="font-size:12px">17</text>
+<text x="62" y="378" text-anchor="end" class="t t-s t-b">agentes</text>
+<text x="62" y="400" text-anchor="end" class="t t-s t-m">hora</text>
+<line x1="70" y1="170.2" x2="910" y2="170.2" class="ln s-tra" style="stroke-width:2;stroke-dasharray:7 5"/>
+<text x="74" y="162.2" class="t t-s k-tra t-b">promedio del día: 301 llamadas/h → 32 agentes</text>
+<text x="205.0" y="87.2" text-anchor="middle" class="t t-s t-b">420</text>
+<text x="205.0" y="71.2" text-anchor="middle" class="t t-s">9:00 · Héctor</text>
+<rect x="70" y="428" width="14" height="14" rx="2" class="caja"/><text x="92" y="440" class="t t-s">32 agentes alcanzarían (con más o menos espera)</text>
+<rect x="430" y="428" width="14" height="14" rx="2" class="k-warm"/><text x="452" y="440" class="t t-s">con 32 agentes la cola no se vacía nunca (8:30 a 11:30)</text>
+</svg></div><figcaption><b>Un lunes de la cola de Fibra Ejemplo, media hora por media hora.</b> Barras: llamadas por hora pronosticadas en cada media hora, de 7:00 a 21:00, con las dos jorobas de la mañana y de la tarde; el máximo, 420 llamadas por hora, cae a las 9:00. Debajo de cada barra, los agentes que pide Erlang C para el 80/20 (de 14 a las 7:00 a 43 a las 9:00). La línea punteada es el promedio del día, unas 301 llamadas por hora, que pide 32 agentes. Las barras rojas son las medias horas en que esos 32 agentes no alcanzan ni para que la cola se vacíe: de 8:30 a 11:30.</figcaption></figure><div class="prose"><p>El lunes de Héctor, el pronóstico decía 420 llamadas por hora para la media hora de las 9:00: 210 llamadas en esos treinta minutos, con 320 segundos de AHT. Lo que el pronóstico no sabía es que a las 8:40 una cuadrilla de una obra municipal iba a cortar un cable en Las Acacias. Ese corte afectó a dos manzanas y sumó unas pocas llamadas, que además el IVR atendió en parte con el aviso de falla del capítulo 4. Ningún pronóstico adivina las <b>fallas masivas</b> (<i>mass outages</i>); lo que sí se puede planificar es qué hacer cuando ocurren, como se verá al final del capítulo.</p><p>¿Qué tan bueno es un pronóstico? Se mide comparándolo con lo que pasó. Una medida común es el error porcentual de cada media hora: si se pronosticaron 210 llamadas y llegaron 231, el error fue del 10 %. Un pronóstico diario suele quedar a menos del 5 % del real; uno por media hora, a menos del 10 % o 15 %. Errores más grandes casi siempre tienen una causa que se puede anotar (una campaña que nadie avisó, un feriado mal cargado) y que mejora el pronóstico siguiente.</p></div></section>
+<section><h2>Del pronóstico a los agentes: Erlang C y el nivel de servicio buscado</h2><div class="prose"><p>Con las llamadas y el AHT de una media hora, la primera cuenta es el <b>tráfico</b> (<i>traffic load</i>): cuántos agentes estarían ocupados todo el tiempo si las llamadas llegaran perfectamente parejas. Se mide en <b>erlangs</b>, la unidad que lleva el nombre del ingeniero danés Agner Krarup Erlang, que estudió las centrales telefónicas de Copenhague a principios del siglo XX:</p><blockquote><p>tráfico = llamadas por hora × AHT en segundos ÷ 3.600 = 420 × 320 ÷ 3.600 = 37,3 erlangs</p></blockquote><p>Pero con 37 o 38 agentes la cola no funciona, porque las llamadas llegan al azar y los ratos tranquilos no se pueden guardar para los picos. El capítulo 5 lo explicó con la curva del palo de hockey. La fórmula que dice cuántos agentes hacen falta, sabiendo que las llamadas llegan al azar y que el cliente espera en la cola, es <b>Erlang C</b>. Le das el tráfico, el AHT y un número de agentes, y te devuelve la probabilidad de que una llamada tenga que esperar y cuánto espera en promedio.</p><p>Falta decidir cuánto se acepta que espere el cliente. Eso es el <b>nivel de servicio</b> (<i>service level</i>): el porcentaje de llamadas que se atienden antes de cierto número de segundos. Contacto Uno y Fibra Ejemplo pactaron el <b>80/20</b>: el 80 % de las llamadas, atendidas en menos de 20 segundos. Es un valor muy común en la industria, pero no una ley; el banco podría pedir 90/15 para la línea de robo de tarjetas y 70/60 para las consultas generales. Con Erlang C, el nivel de servicio se calcula así:</p><blockquote><p>nivel de servicio = 1 − C × e^(−(N − A) × T ÷ AHT)</p></blockquote><p>donde C es la probabilidad de esperar que da Erlang C, N los agentes, A el tráfico y T el objetivo en segundos (20). Sergio no hace esta cuenta a mano: prueba con 38 agentes, 39, 40… hasta que el resultado pasa del 80 %. Para la media hora de las 9:00 el primer número que cumple es <b>43 agentes</b>, con un 80,7 % de llamadas atendidas en 20 segundos, una espera media de 15,6 segundos y una <b>ocupación</b> (<i>occupancy</i>, la parte del tiempo en que los agentes están atendiendo) del 87 %. Con 42 agentes, el nivel de servicio cae a 73,4 % y la espera media sube a 24,4 segundos.</p><p>Esa cuenta se repite para cada una de las 28 medias horas del lunes. El resultado es una fila de números que sube de 14 agentes a las 7:00 a 43 a las 9:00, baja a 33 al mediodía, vuelve a 37 a las 14:00 y termina en 17 a las 20:30. Ese es el <b>requerimiento</b> (<i>requirement</i>): los agentes que tienen que estar conectados y atendiendo, minuto a minuto, para cumplir el 80/20.</p><p>Aquí aparece la razón del patrón de este capítulo. El lunes tiene 4.215 llamadas pronosticadas: unas 301 por hora en promedio. Con ese promedio, Erlang C pide 32 agentes. Si Sergio pusiera 32 agentes de 7:00 a 21:00, a las 7:00 sobrarían 18 y entre las 9:00 y las 11:00 la cola no se vaciaría nunca: con 32 agentes y 37 erlangs, entran más llamadas de las que se pueden atender. <b>El promedio del día no existe para el cliente que llama a las 9:00.</b></p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Calcula el requerimiento de un lunes con Python</h3></div><p>Vas a calcular con Erlang C los agentes que pide cada media hora del lunes de la cola de Fibra Ejemplo y las personas con turno que hacen falta con un 30 % de reductores. Necesitas Python 3 instalado. Guarda este programa como <code>erlang_lunes.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import math</span>
+<span class="ln"></span>
+<span class="ln">def erlang_c(n, a):</span>
+<span class="ln">    """Probabilidad de que una llamada espere, con n agentes y a erlangs."""</span>
+<span class="ln">    termino, suma = 1.0, 1.0</span>
+<span class="ln">    for k in range(1, n):</span>
+<span class="ln">        termino *= a / k</span>
+<span class="ln">        suma += termino</span>
+<span class="ln">    termino *= a / n</span>
+<span class="ln">    cola = termino * n / (n - a)</span>
+<span class="ln">    return cola / (suma + cola)</span>
+<span class="ln"></span>
+<span class="ln">def nivel_servicio(n, a, objetivo, aht):</span>
+<span class="ln">    if n &lt;= a:</span>
+<span class="ln">        return 0.0</span>
+<span class="ln">    return 1 - erlang_c(n, a) * math.exp(-(n - a) * objetivo / aht)</span>
+<span class="ln"></span>
+<span class="ln">AHT, OBJETIVO, META, REDUCTORES = 320, 20, 0.80, 0.30</span>
+<span class="ln">llamadas_por_hora = [110, 160, 240, 330, 420, 410, 400, 390, 380, 360, 330, 310, 320, 340,</span>
+<span class="ln">                     350, 350, 340, 330, 320, 310, 300, 290, 280, 270, 250, 220, 180, 140]</span>
+<span class="ln"></span>
+<span class="ln">for i, llamadas in enumerate(llamadas_por_hora):</span>
+<span class="ln">    a = llamadas * AHT / 3600</span>
+<span class="ln">    n = math.floor(a) + 1</span>
+<span class="ln">    while nivel_servicio(n, a, OBJETIVO, AHT) &lt; META:</span>
+<span class="ln">        n += 1</span>
+<span class="ln">    personas = math.ceil(n / (1 - REDUCTORES))</span>
+<span class="ln">    hora = f"{7 + i // 2:02d}:{30 * (i % 2):02d}"</span>
+<span class="ln">    print(f"{hora}  {llamadas:4d} llamadas/h  {a:5.1f} erlangs  {n:3d} agentes  {personas:3d} con turno")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 29 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python erlang_lunes.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 erlang_lunes.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Busca la fila de las 09:00 y compárala con la del capítulo: 37,3 erlangs, 43 agentes y 62 personas con turno.</span></li><li><span>Cambia <code>META</code> a <code>0.90</code> y vuelve a correrlo: anota cuántos agentes pide ahora la media hora de las 9:00.</span></li><li><span>Cambia <code>REDUCTORES</code> a <code>0.35</code> y mira cuánto crece la columna de personas.</span></li></ol><p><b>Qué observar:</b> el requerimiento sigue la curva de las llamadas, pero no en proporción: a las 7:00 hay 9,8 erlangs y hacen falta 14 agentes (un 43 % más que el tráfico), mientras que a las 9:00 hay 37,3 erlangs y bastan 43 (un 15 % más). Las colas chicas necesitan mucho más margen, que es la economía de escala del capítulo 5. Subir el objetivo del 80 % al 90 % cuesta unos cuantos agentes en cada media hora, y los reductores multiplican todo lo demás.</p></div></section>
+<section><h2>Reductores: descansos, formación, ausentismo y rotación</h2><div class="prose"><p>Los 43 agentes que pide Erlang C tienen que estar <b>en línea</b>: conectados, disponibles o atendiendo. Pero una persona con turno de 8:00 a 16:00 no está en línea las ocho horas. Almuerza, toma sus descansos, tiene media hora de retroalimentación con Paula, la analista de calidad, una reunión de equipo, y a veces se enferma o no llega. Todo el tiempo pagado en que una persona no puede atender se llama <b>reductores</b> (<i>shrinkage</i>), y se expresa como un porcentaje del tiempo programado.</p><p>En Contacto Uno, los reductores de la cola de Fibra Ejemplo suman un 30 %, repartidos más o menos así:</p><div class="tbl"><table><thead><tr><th>Reductor</th><th>Qué es</th><th>Parte del tiempo programado</th></tr></thead><tbody><tr><td>Descansos y almuerzo</td><td>Las pausas que fija la ley y el contrato</td><td>11 %</td></tr><tr><td>Formación y retroalimentación</td><td>Cursos de producto, sesiones de calidad, prácticas de sistemas nuevos</td><td>8 %</td></tr><tr><td>Ausentismo</td><td>Enfermedades, permisos, llegadas tarde y faltas</td><td>8 %</td></tr><tr><td>Reuniones y otros</td><td>Reuniones de equipo, problemas técnicos del puesto</td><td>3 %</td></tr></tbody></table></div><p>Si el 30 % del tiempo se pierde, para tener 43 agentes en línea hace falta programar más gente. La cuenta no es sumar el 30 % (43 × 1,3 = 56), sino dividir por la parte que queda:</p><blockquote><p>personas con turno = agentes en línea ÷ (1 − reductores) = 43 ÷ 0,70 = 61,4 → <b>62 personas</b></p></blockquote><p>La diferencia importa. Sumar el 30 % daría 56 personas, que con un 30 % de reductores dejan 39 agentes en línea, y con 39 agentes la cola de las 9:00 atiende a tiempo apenas el 36 % de las llamadas, con más de dos minutos de espera media.</p></div><figure class="fig fig-comparacion" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:700px" role="img" aria-label="Cascada de 62 personas con turno a 43 agentes en línea a las 9:00: se restan unas 7 personas en descanso o almuerzo, 5 en formación o retroalimentación, 5 ausentes y 2 en reuniones u otros. 43 dividido por 0,70 da 61,4, que se redondea a 62.">
+<text x="60" y="26" class="t t-b">Lunes 9:00, cola de Fibra Ejemplo: de personas con turno a agentes en línea</text>
+<line x1="60" y1="340.0" x2="870" y2="340.0" class="ln ln-d" style="stroke-width:.6"/><text x="52" y="344.0" text-anchor="end" class="t t-s t-m">0</text>
+<line x1="60" y1="262.9" x2="870" y2="262.9" class="ln ln-d" style="stroke-width:.6"/><text x="52" y="266.9" text-anchor="end" class="t t-s t-m">20</text>
+<line x1="60" y1="185.7" x2="870" y2="185.7" class="ln ln-d" style="stroke-width:.6"/><text x="52" y="189.7" text-anchor="end" class="t t-s t-m">40</text>
+<line x1="60" y1="108.6" x2="870" y2="108.6" class="ln ln-d" style="stroke-width:.6"/><text x="52" y="112.6" text-anchor="end" class="t t-s t-m">60</text>
+<rect x="80" y="100.9" width="110" height="239.1" rx="3" class="c-apl"/>
+<text x="135.0" y="92.9" text-anchor="middle" class="t t-b">62</text>
+<text x="135.0" y="360" text-anchor="middle" class="t t-s">Con turno</text>
+<rect x="215" y="100.9" width="110" height="27.0" rx="3" class="k-warm"/>
+<text x="270.0" y="92.9" text-anchor="middle" class="t t-b">−7</text>
+<text x="270.0" y="360" text-anchor="middle" class="t t-s">Descansos y</text>
+<text x="270.0" y="375" text-anchor="middle" class="t t-s">almuerzo</text>
+<text x="270.0" y="390" text-anchor="middle" class="t t-s">11 % del turno</text>
+<line x1="190" y1="100.9" x2="215" y2="100.9" class="ln ln-d"/>
+<rect x="350" y="127.9" width="110" height="19.3" rx="3" class="k-warm"/>
+<text x="405.0" y="119.9" text-anchor="middle" class="t t-b">−5</text>
+<text x="405.0" y="360" text-anchor="middle" class="t t-s">Formación y</text>
+<text x="405.0" y="375" text-anchor="middle" class="t t-s">retroalimentación</text>
+<text x="405.0" y="390" text-anchor="middle" class="t t-s">8 % del turno</text>
+<line x1="325" y1="127.9" x2="350" y2="127.9" class="ln ln-d"/>
+<rect x="485" y="147.1" width="110" height="19.3" rx="3" class="k-warm"/>
+<text x="540.0" y="139.1" text-anchor="middle" class="t t-b">−5</text>
+<text x="540.0" y="360" text-anchor="middle" class="t t-s">Ausentes</text>
+<text x="540.0" y="375" text-anchor="middle" class="t t-s">8 % del turno</text>
+<line x1="460" y1="147.1" x2="485" y2="147.1" class="ln ln-d"/>
+<rect x="620" y="166.4" width="110" height="7.7" rx="3" class="k-warm"/>
+<text x="675.0" y="158.4" text-anchor="middle" class="t t-b">−2</text>
+<text x="675.0" y="360" text-anchor="middle" class="t t-s">Reuniones y</text>
+<text x="675.0" y="375" text-anchor="middle" class="t t-s">otros</text>
+<text x="675.0" y="390" text-anchor="middle" class="t t-s">3 % del turno</text>
+<line x1="595" y1="166.4" x2="620" y2="166.4" class="ln ln-d"/>
+<rect x="755" y="174.1" width="110" height="165.9" rx="3" class="c-tra"/>
+<text x="810.0" y="166.1" text-anchor="middle" class="t t-b">43</text>
+<text x="810.0" y="360" text-anchor="middle" class="t t-s">En línea</text>
+<line x1="730" y1="174.1" x2="755" y2="174.1" class="ln ln-d"/>
+<text x="450" y="416" text-anchor="middle" class="t t-s t-m">Personas con turno = agentes en línea ÷ (1 − reductores) = 43 ÷ 0,70 = 61,4 → 62. Sumar el 30 % (43 × 1,3 = 56) no alcanza.</text>
+</svg></div><figcaption><b>De 62 personas con turno a 43 agentes en línea.</b> Una cascada de izquierda a derecha. La primera barra, 62 personas programadas para la media hora de las 9:00. Cada escalón resta un reductor: unas 7 personas en descanso o almuerzo, 5 en formación o retroalimentación, 5 ausentes y 2 en reuniones u otros. La última barra, 43 agentes en línea, coincide con lo que pide Erlang C para el 80/20. Debajo, la cuenta: 43 ÷ (1 − 0,30) = 61,4, que se redondea hacia arriba.</figcaption></figure><div class="prose"><p>Los reductores no son un número fijo. Sergio separa los <b>planificados</b>, que conoce de antemano y puede mover (los cursos, las sesiones de calidad, las reuniones), de los <b>no planificados</b>, que solo puede estimar con el histórico (el ausentismo, los problemas técnicos). Los planificados se acomodan donde molestan menos: nadie programa un curso el lunes a las 9:00; se programa el miércoles a las 15:00, cuando la curva baja y sobra gente. En la práctica, el porcentaje de reductores cambia a lo largo del día y de la semana, y los sistemas de planificación lo manejan media hora por media hora.</p><p>La <b>rotación</b> (<i>attrition</i>) es otra clase de reductor, más lenta: los agentes que renuncian o dejan la empresa. En los centros de contacto es alta; no es raro que un tercio de los agentes cambie en un año. Su efecto no se ve en el turno de mañana sino en el de dentro de dos meses, porque un agente nuevo necesita varias semanas de formación antes de atender solo. Por eso la planificación tiene dos horizontes: el de <b>largo plazo</b> (<i>capacity planning</i>), que decide a cuántas personas contratar y formar cada mes contando con la rotación, y el de <b>corto plazo</b>, que decide quién trabaja qué turno la semana que viene. Si el largo plazo falla, el corto plazo no tiene con quién armar los turnos.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Reproduce los 43 agentes y los 62 turnos en una calculadora pública</h3></div><p>Vas a usar una calculadora de Erlang gratuita, sin registro, para comprobar los números de la media hora de las 9:00 y ver qué cambia al agregar los reductores.</p><ol class="steps"><li><span>Abre la <a href="https://www.callcentretools.com/tools/erlang-calculator/" target="_blank" rel="noopener">calculadora de Erlang de Call Centre Tools</a>.</span></li><li><span>Carga 210 contactos en un período de 30 minutos, un AHT de 320 segundos y un objetivo del 80 % en 20 segundos. En las opciones avanzadas, pon la ocupación máxima en 100 % y los reductores (<i>shrinkage</i>) en 0 %.</span></li><li><span>Anota los agentes, el nivel de servicio y la espera media que devuelve.</span></li><li><span>Cambia los reductores a 30 % y vuelve a calcular. Después prueba con una ocupación máxima de 85 %.</span></li></ol><p><b>Qué observar:</b> sin reductores, la calculadora debe pedir 43 agentes, con un nivel de servicio cercano al 80,7 %. Con 30 % de reductores, el personal sube a unas 62 personas: la calculadora hace la misma división que Sergio. Al limitar la ocupación al 85 %, pide más agentes aunque el 80/20 ya se cumpla, porque algunos centros prefieren no tener a sus agentes ocupados más de ese porcentaje para evitar el desgaste. Esta calculadora también estima el abandono con Erlang A, el modelo que tiene en cuenta a los clientes que cuelgan (capítulo 5); si sus números difieren un poco de los del libro, es por esa razón o por cómo redondea.</p></div></section>
+<section><h2>Turnos y horarios: cubrir la curva con personas reales</h2><div class="prose"><p>Con el requerimiento en personas para cada media hora, falta lo más difícil: convertirlo en <b>turnos</b> (<i>shifts</i>), es decir, en personas concretas que entran a una hora y salen a otra. Aquí la curva choca con la realidad:</p><ul><li><b>Los turnos tienen largos fijos.</b> En Contacto Uno hay turnos de 8 horas (con el almuerzo y los descansos dentro, ya contados en los reductores) y algunos de 6 o de 4 horas para estudiantes. Nadie trabaja solo de 9:00 a 10:30 porque ahí está el pico.</li><li><b>La gente tiene reglas.</b> Las leyes laborales, el contrato colectivo, las horas de descanso entre un turno y el siguiente, los días libres, las preferencias de cada agente.</li><li><b>Las habilidades no son intercambiables.</b> Un agente de la cola del banco no puede atender soporte técnico de Fibra Ejemplo sin formación, y viceversa (capítulo 5, enrutamiento por habilidades).</li></ul><p>El <b>horario</b> (<i>schedule</i>) es la asignación de esos turnos a personas con nombre. El trabajo de Sergio es elegir cuántas personas empiezan a cada hora para que la escalera de turnos siga la curva del requerimiento. Si empiezan pocas a las 8:00, falta gente a las 9:00; si empiezan muchas a las 7:00, sobran a las 7:00 y, peor, se van a las 15:00, justo cuando la tarde todavía tiene llamadas. Todo exceso de una media hora es dinero pagado por mirar la pantalla; todo faltante es una media hora en que la cola no cumple.</p><p>Los sistemas de planificación resuelven esto con <b>optimización matemática</b> (<i>optimization</i>): buscan, entre millones de combinaciones de turnos, la que cubre el requerimiento con el menor costo, respetando todas las reglas. Es un problema clásico de la investigación de operaciones; su teoría está en el curso <a href="https://aaramirez.github.io/investigacion-de-operaciones/temario.html" target="_blank" rel="noopener">Investigación de operaciones</a>. Los descansos también se acomodan: el sistema no manda a almorzar a todos los del turno de 8:00 a la misma hora, sino que reparte los almuerzos entre las 11:30 y las 14:00, cuando la curva baja.</p><p>Después se publica el horario, normalmente con una o dos semanas de anticipación, y los agentes pueden pedir cambios: intercambiar un turno con un compañero, pedir un día libre o anotarse para horas extra. El sistema acepta un cambio solo si la cobertura de la media hora no queda por debajo del requerimiento.</p><p>Arma tú los turnos del lunes de Héctor.</p></div><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Del pronóstico al turno</h3></div><p class="hint">La curva del lunes ya está cargada. Las barras muestran cuántas personas con turno pide cada media hora, según Erlang C y los reductores. Mueve cuántas personas toman cada turno (de 8 horas, y algunos de 4 y 6) y mira cómo la escalera de turnos (la línea) cubre o no la curva. Las medias horas en rojo no llegan al 80/20. Prueba la propuesta automática y después mueve los reductores.</p><style>
+[id="08-lab-1"] .w8a-svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="08-lab-1"] .w8a-svg .eje{stroke:var(--line);stroke-width:1}
+[id="08-lab-1"] .w8a-svg .tx{fill:var(--muted);font-size:12px}
+[id="08-lab-1"] .w8a-svg .tv{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="08-lab-1"] .w8a-svg .req{fill:var(--grid)}
+[id="08-lab-1"] .w8a-svg .req.falta{fill:var(--warm)}
+[id="08-lab-1"] .w8a-svg .cob{fill:none;stroke:var(--accent);stroke-width:3}
+[id="08-lab-1"] .w8a-svg .prom{stroke:var(--c-tra);stroke-width:2;stroke-dasharray:6 4}
+[id="08-lab-1"] .w8a-svg .promt{fill:var(--c-tra);font-size:12px;font-weight:600}
+[id="08-lab-1"] .w8a-turnos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px 16px}
+</style>
+<div class="ctls w8a-turnos" id="w8a-turnos"></div>
+<div class="ctls">
+  <label class="ctl">Reductores <output id="w8a-rv">30 %</output><input type="range" id="w8a-r" min="10" max="45" step="1" value="30" aria-label="Reductores en porcentaje"></label>
+</div>
+<div class="btns">
+  <button type="button" id="w8a-auto">Propuesta automática</button>
+  <button type="button" id="w8a-cero">Empezar de cero</button>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg class="w8a-svg" id="w8a-g" viewBox="0 0 640 270" role="img" aria-label="Personas con turno que pide cada media hora del lunes (barras) y personas programadas por los turnos elegidos (línea)"></svg></div>
+<div class="legend"><span><i style="background:var(--grid)"></i>personas que pide la media hora</span><span><i style="background:var(--warm)"></i>media hora bajo el 80/20</span><span><i style="background:var(--accent)"></i>personas con turno</span><span><i style="background:var(--c-tra)"></i>personas si se planifica con el promedio</span></div>
+<div class="readout texto" id="w8a-out" aria-live="polite"></div>
+<p class="hint">Turnos de 8 horas y algunos de 4 y 6 horas; el almuerzo y los descansos van dentro de los reductores. Erlang C con 320 s de AHT y objetivo 80 % en 20 s. Las personas en línea de cada media hora son las programadas × (1 − reductores), redondeadas hacia abajo.</p></div></section>
+<section><h2>Adherencia y gestión del día: mover gente cuando la realidad no sigue al plan</h2><div class="prose"><p>El horario publicado es una promesa. El día real se mide con dos números que el sistema WFM calcula comparando el horario con lo que registra el ACD:</p><ul><li>La <b>adherencia</b> (<i>schedule adherence</i>): qué parte del tiempo cada agente hizo lo que el horario decía en ese momento. Si el horario dice «en línea de 9:00 a 11:00» y la agente se conectó a las 9:07, esos siete minutos cuentan en contra, aunque después compense quedándose más tarde. Muchos centros buscan una adherencia de alrededor del 90 % o más.</li><li>La <b>conformidad</b> (<i>conformance</i>): si el agente trabajó, en total, las horas que le tocaban, sin importar a qué hora. Se puede tener buena conformidad y mala adherencia: trabajar las ocho horas, pero corridas.</li></ul><p>Para la cola, lo que importa es la adherencia. Los siete minutos que faltó una agente a las 9:00 no se compensan con siete minutos de más a las 16:00, porque a las 9:00 era cuando la cola los necesitaba. Con 43 agentes y 37,3 erlangs, dos agentes en pausa no planificada bastan para bajar del 80 % al 64 %, como mostró el capítulo 5. Por eso el sistema WFM tiene un tablero de <b>adherencia en tiempo real</b> (<i>real-time adherence</i>, RTA): una lista de los agentes que en este momento no están en el estado que dice su horario, con cuántos minutos llevan así.</p><p>La <b>gestión intradía</b> (<i>intraday management</i>) es lo que se hace durante el día para corregir el plan. Sergio y Mónica, la supervisora de la cola de Fibra Ejemplo, miran juntos cada media hora: llamadas reales contra pronosticadas, AHT real contra planificado, agentes en línea contra requeridos. Si una mañana las llamadas vienen un 5 % por encima del pronóstico, no hace falta nada. Si vienen un 30 % arriba, hay que actuar. Las palancas, de la más barata a la más cara:</p><ol class="steps"><li><span><b>Recuperar los reductores planificados.</b> Postergar la formación y las sesiones de calidad de esa hora, mover los descansos un poco más tarde, cancelar la reunión de equipo.</span></li><li><span><b>Pedir ayuda a otras colas del mismo cliente.</b> Los agentes de facturación y ventas de Fibra Ejemplo que tienen soporte como segunda habilidad pueden pasar a la cola de soporte; es el desborde que Mónica ya tiene configurado en el ACD (capítulo 5). Lo que no se puede es tomar agentes del banco: es otro cliente, con otro contrato, otra formación y otras reglas de seguridad.</span></li><li><span><b>Bajar la cantidad de llamadas que llegan a la cola.</b> Activar el aviso de falla en el IVR (capítulo 4) y ofrecer la devolución de la llamada cuando la espera estimada es larga, que mueve una parte de la carga a horas más tranquilas.</span></li><li><span><b>Sumar horas.</b> Pedir horas extra a los que ya están, adelantar la entrada del turno de la tarde o llamar a agentes de su día libre. Es lo más caro y lo más lento.</span></li></ol></div><figure class="fig fig-flujo" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 1000 580" style="min-width:800px" role="img" aria-label="Flujo de la gestión intradía ante una falla masiva. 1: el ACD avisa al sistema WFM que las llamadas se duplican y la espera pasa de un minuto. 2: el sistema WFM alerta a Sergio y Mónica que la media hora queda muy lejos del 80/20. 3: el NOC de Fibra Ejemplo confirma una falla masiva en varios barrios. 4: Sergio y Mónica piden activar el aviso en el IVR y la devolución de la llamada. 5: suspenden la formación y pasan agentes de facturación y ventas a soporte. 6: los agentes cambian de estado y de cola en el ACD. 7: el ACD muestra que la espera baja. 8: el sistema WFM propone horas extra desde las 12:00. Fases: detectar, decidir y actuar, medir y ajustar.">
+  <defs>
+    <marker id="w84-fl-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="w84-fl-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker>
+    <marker id="w84-fl-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+  </defs>
+
+  
+  <rect x="20" y="20" width="140" height="56" rx="10" class="caja"/>
+  <text x="90" y="44" text-anchor="middle" class="t t-b">NOC</text><text x="90" y="62" text-anchor="middle" class="t t-s t-m">de Fibra Ejemplo</text>
+  <rect x="190" y="20" width="140" height="56" rx="10" class="c-tra"/>
+  <text x="260" y="44" text-anchor="middle" class="t t-b">ACD e IVR</text><text x="260" y="62" text-anchor="middle" class="t t-s">colas y menú</text>
+  <rect x="360" y="20" width="140" height="56" rx="10" class="c-apl"/>
+  <text x="430" y="44" text-anchor="middle" class="t t-b">Sistema WFM</text><text x="430" y="62" text-anchor="middle" class="t t-s">plan contra real</text>
+  <rect x="530" y="20" width="140" height="56" rx="10" class="c-red"/>
+  <text x="600" y="44" text-anchor="middle" class="t t-b">Sergio y Mónica</text><text x="600" y="62" text-anchor="middle" class="t t-s">WFM y supervisión</text>
+  <rect x="700" y="20" width="140" height="56" rx="10" class="caja"/>
+  <text x="770" y="44" text-anchor="middle" class="t t-b">Agentes</text><text x="770" y="62" text-anchor="middle" class="t t-s t-m">soporte y otras colas</text>
+
+  <line x1="90" y1="76" x2="90" y2="540" class="vida"/>
+  <line x1="260" y1="76" x2="260" y2="540" class="vida"/>
+  <line x1="430" y1="76" x2="430" y2="540" class="vida"/>
+  <line x1="600" y1="76" x2="600" y2="540" class="vida"/>
+  <line x1="770" y1="76" x2="770" y2="540" class="vida"/>
+
+  
+  <line x1="260" y1="130" x2="427" y2="130" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#w84-fl-tra)"/>
+  <text x="268" y="122" class="t t-s">① llamadas ×2, espera &gt; 60 s</text>
+  
+  <line x1="430" y1="180" x2="597" y2="180" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#w84-fl-apl)"/>
+  <text x="438" y="172" class="t t-s">② alerta: lejos del 80/20</text>
+  
+  <line x1="90" y1="230" x2="597" y2="230" class="ln s-red ln-d" style="stroke-width:2" marker-end="url(#w84-fl-red)"/>
+  <text x="98" y="222" class="t t-s">③ falla masiva confirmada en varios barrios</text>
+  
+  <line x1="600" y1="290" x2="263" y2="290" class="ln s-red" style="stroke-width:2.2" marker-end="url(#w84-fl-red)"/>
+  <text x="592" y="282" text-anchor="end" class="t t-s">④ activar aviso de falla y devolución (con Julián)</text>
+  
+  <line x1="600" y1="340" x2="767" y2="340" class="ln s-red" style="stroke-width:2.2" marker-end="url(#w84-fl-red)"/>
+  <text x="608" y="332" class="t t-s">⑤ suspender formación;</text>
+  <text x="608" y="358" class="t t-s">facturación y ventas a soporte</text>
+  
+  <line x1="770" y1="400" x2="263" y2="400" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#w84-fl-tra)"/>
+  <text x="762" y="392" text-anchor="end" class="t t-s">⑥ cambian de estado y de cola</text>
+  
+  <line x1="260" y1="450" x2="427" y2="450" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#w84-fl-tra)"/>
+  <text x="268" y="442" class="t t-s">⑦ la espera baja</text>
+  
+  <line x1="430" y1="500" x2="597" y2="500" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#w84-fl-apl)"/>
+  <text x="438" y="492" class="t t-s">⑧ propone horas extra</text>
+  <text x="438" y="518" class="t t-s">desde las 12:00</text>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M870 110v130" class="ln s-tra" style="stroke-width:3"/><text x="882" y="160" class="k-tra">DETECTAR</text><text x="882" y="176" class="t-m">①–③</text><text x="882" y="192" class="t-m">unos minutos</text>
+    <path d="M870 270v140" class="ln s-red" style="stroke-width:3"/><text x="882" y="326" class="k-red">DECIDIR</text><text x="882" y="340" class="k-red">Y ACTUAR</text><text x="882" y="356" class="t-m">④–⑥</text><text x="882" y="372" class="t-m">10 a 20 min</text>
+    <path d="M870 432v96" class="ln s-apl" style="stroke-width:3"/><text x="882" y="466" class="k-apl">MEDIR</text><text x="882" y="480" class="k-apl">Y AJUSTAR</text><text x="882" y="496" class="t-m">⑦–⑧, cada</text><text x="882" y="510" class="t-m">media hora</text>
+  </g>
+  <text x="440" y="566" text-anchor="middle" class="t t-s t-m">Las palancas más baratas van primero: formación y desborde suman agentes en minutos; las horas extra llegan más tarde.</text>
+</svg></div><figcaption><b>La gestión intradía cuando llega una falla masiva.</b> Cinco participantes con su línea de vida: el NOC de Fibra Ejemplo, el ACD con el IVR, el sistema WFM, Sergio y Mónica, y los agentes; el tiempo corre hacia abajo. ① El ACD registra que las llamadas se duplican y la espera pasa de un minuto. ② El sistema WFM compara con el plan y alerta. ③ El NOC confirma que hay una falla masiva en varios barrios. ④ Sergio y Mónica piden a Julián activar el aviso en el IVR y la devolución de la llamada. ⑤ Suspenden la formación y pasan agentes de facturación y ventas a soporte. ⑥ Los agentes cambian de estado y de cola. ⑦ El ACD muestra que la espera baja. ⑧ El sistema WFM propone horas extra para la tarde. A la derecha, las fases: detectar, decidir y actuar, medir y ajustar, con lo que suele tomar cada una.</figcaption></figure><div class="prose"><p>El lunes de Héctor tuvo su prueba a las 11:00. Además del corte de las 8:40 en Las Acacias, que fue chico, a media mañana una falla mayor dejó sin servicio a varios barrios de la ciudad. El pronóstico de las 11:00 decía 380 llamadas por hora y el plan tenía 40 agentes en línea. Llegaron 900. Con 900 llamadas por hora y 320 segundos de AHT, el tráfico es de 80 erlangs: para el 80/20 harían falta <b>88 agentes</b>, más del doble. Con los 40 del plan, la cola no se vacía nunca: entran el doble de llamadas de las que se pueden atender.</p><p>Ningún centro de contacto tiene 48 agentes de sobra esperando una falla. Lo que se hace es combinar las palancas: el aviso en el IVR hace que una parte de los clientes cuelgue informada; la devolución de la llamada saca otra parte de la hora pico; el desborde y la formación suspendida suman agentes en minutos; las horas extra llegan más tarde. Ninguna alcanza sola. Con todas juntas, las medias horas de las 11:00 y de las 11:30 se pierden igual, pero la de las 12:00 ya puede cumplir. Pruébalo.</p></div><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El día que no sigue al plan</h3></div><p class="hint">Es lunes y el plan cubre bien el día. Provoca la falla masiva de las 11:00 y mira cómo cae el nivel de servicio de cada media hora hasta las 14:00. Después usa las palancas: activa el aviso en el IVR y la devolución de la llamada, mueve agentes desde facturación y ventas, suspende la formación y pide horas extra. Mira en qué media hora vuelves a cumplir el 80/20.</p><style>
+[id="08-lab-2"] .w8b-svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="08-lab-2"] .w8b-svg .eje{stroke:var(--line);stroke-width:1}
+[id="08-lab-2"] .w8b-svg .tx{fill:var(--muted);font-size:12px}
+[id="08-lab-2"] .w8b-svg .tv{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="08-lab-2"] .w8b-svg .ok{fill:var(--good)}
+[id="08-lab-2"] .w8b-svg .mal{fill:var(--warm)}
+[id="08-lab-2"] .w8b-svg .tvi{fill:var(--card);font:700 12px var(--f-mono)}
+[id="08-lab-2"] .w8b-svg .meta{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4}
+[id="08-lab-2"] .w8b-chk{display:flex;flex-wrap:wrap;gap:8px 18px;font:500 .9rem var(--f-display)}
+[id="08-lab-2"] .w8b-chk label{display:flex;align-items:center;gap:6px}
+[id="08-lab-2"] .w8b-chk input{width:18px;height:18px;accent-color:var(--accent)}
+[id="08-lab-2"] .w8b-nota{border-left:4px solid var(--warm);background:var(--warm-soft);padding:8px 12px;border-radius:0 8px 8px 0;font-size:.92rem}
+[id="08-lab-2"] .w8b-nota[hidden]{display:none}
+</style>
+<div class="btns">
+  <button type="button" id="w8b-falla" aria-pressed="false">Provocar la falla masiva de las 11:00</button>
+  <button type="button" id="w8b-banco">Pedir agentes a la cola del banco</button>
+</div>
+<p class="w8b-nota" id="w8b-nota" hidden>No se puede: la cola del banco es de otro cliente de Contacto Uno, con otro contrato, otra formación y otras reglas de seguridad (sus agentes ven datos de tarjetas). Además, su domingo y su lunes tienen su propio 80/20 que cumplir. Las ayudas posibles vienen de otras colas del mismo cliente.</p>
+<div class="w8b-chk">
+  <label><input type="checkbox" id="w8b-ivr"> Aviso de falla en el IVR</label>
+  <label><input type="checkbox" id="w8b-dev"> Ofrecer devolución de la llamada</label>
+</div>
+<div class="ctls">
+  <label class="ctl">Agentes de facturación y ventas con soporte <output id="w8b-dv">0</output><input type="range" id="w8b-d" min="0" max="15" step="1" value="0" aria-label="Agentes que pasan desde facturación y ventas de Fibra Ejemplo"></label>
+  <label class="ctl">Formación suspendida (agentes) <output id="w8b-fv">0</output><input type="range" id="w8b-f" min="0" max="5" step="1" value="0" aria-label="Agentes que vuelven a la línea al suspender la formación"></label>
+  <label class="ctl">Horas extra desde las 12:00 <output id="w8b-hv">0</output><input type="range" id="w8b-h" min="0" max="12" step="1" value="0" aria-label="Agentes que suman horas extra desde las 12:00"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg class="w8b-svg" id="w8b-g" viewBox="0 0 680 250" role="img" aria-label="Nivel de servicio de cada media hora de 11:00 a 14:00 frente al objetivo del 80 por ciento"></svg></div>
+<div class="tbl"><table id="w8b-t"></table></div>
+<div class="readout texto" id="w8b-out" aria-live="polite"></div>
+<p class="hint">Modelo de ejemplo: AHT de 320 s; el aviso en el IVR hace que un 35 % de las llamadas extra por la falla cuelguen informadas; la devolución saca un 15 % de las llamadas de 11:00 a 12:00 y las devuelve entre 13:00 y 14:00. El plan base tiene los agentes justos para el pronóstico normal.</p></div><div class="caso"><b>Un caso real</b><p>Un centro de contacto de la región que atiende a un operador de fibra planificaba bien sus días normales, pero cada falla masiva era una improvisación: los supervisores corrían por la sala, nadie sabía a quién se podía mover y el aviso en el IVR tardaba una hora en salir. Después de una mañana especialmente mala escribieron un procedimiento de contingencia de una página, con disparadores claros (si la espera pasa de dos minutos y el centro de operaciones confirma una falla, se activa el plan), una lista de agentes de otras colas del mismo cliente ya formados en soporte básico, un mensaje de IVR preparado de antemano y una regla para suspender la formación sin pedir permiso. En la falla siguiente, el nivel de servicio se recuperó en menos de una hora en lugar de en toda la mañana.</p></div></section>
+<section><h2>Herramientas de gestión de la fuerza de trabajo (WFM) como ejemplos del mercado</h2><div class="prose"><p>En un centro chico, todo esto cabe en una hoja de cálculo con una fórmula de Erlang C. En un centro de 180 puestos con varias colas, habilidades cruzadas y reglas laborales, se usa un <b>sistema WFM</b>, que hace cinco cosas:</p><ol class="steps"><li><span><b>Recoge los datos del ACD</b>: llamadas, duraciones y estados de cada agente, media hora por media hora, normalmente por una integración directa con la plataforma de contacto o por archivos que se cargan cada noche.</span></li><li><span><b>Pronostica</b> con varios métodos estadísticos y deja que el analista ajuste por eventos.</span></li><li><span><b>Calcula el requerimiento</b> con Erlang C, con Erlang A o con <b>simulación</b> (<i>simulation</i>), que reproduce la cola llamada por llamada y sirve cuando hay muchas colas y habilidades mezcladas, donde las fórmulas dejan de ser exactas.</span></li><li><span><b>Arma y publica los horarios</b> con optimización, y gestiona los cambios que piden los agentes desde una aplicación en el celular.</span></li><li><span><b>Vigila el día</b>: adherencia en tiempo real, alertas cuando una media hora se aleja del plan y propuestas de reprogramación.</span></li></ol><p>Como ejemplos públicos del mercado están los módulos WFM de NICE, Verint y Calabrio, los de las plataformas de contacto en la nube como Genesys Cloud o Amazon Connect, y herramientas más chicas para centros medianos. Todos usan las mismas ideas de este capítulo; cambian la interfaz, los métodos de pronóstico, la integración con cada plataforma y el precio.</p><p>Desde 2020 se agregó un desafío: los agentes que trabajan desde su casa (capítulo 12). El horario es el mismo, pero la adherencia se mide con el estado del teléfono por software, y los problemas técnicos del puesto, que antes resolvía alguien de la sala, ahora son un reductor más.</p></div><div class="ml"><b>En la práctica</b><p>Cuando un agente pide cambiar su descanso «solo diez minutos» o salir media hora antes, lo que el supervisor ve en el sistema WFM es la cobertura de esa media hora: si sobran personas sobre el requerimiento, el cambio no afecta; si la media hora está justa, ese agente es la diferencia entre cumplir el 80/20 y no. Por eso muchos centros dejan que el propio sistema apruebe los cambios automáticamente cuando hay margen y los rechace cuando no lo hay. Y para el resto del operador o del banco, el aprendizaje es otro: una campaña, un cambio de precios o un correo masivo a los clientes tienen que llegar al calendario del planificador con semanas de anticipación, porque los agentes que van a atender esas llamadas se contratan y se forman antes.</p></div><div class="prose"><p>Lucía atendió a Héctor después de 16 segundos en la cola porque, una semana antes, alguien pronosticó 210 llamadas para esa media hora, las convirtió en 43 agentes con Erlang C, las llevó a 62 personas con los reductores y armó una escalera de turnos que ponía a 62 personas en la sala a las 9:00 y no a las 10:00.</p><p>Lo que te llevas de este capítulo cabe en una frase: <b>se planifica para cada media hora, no para el día</b>. El promedio esconde las horas en que la cola explota. El requerimiento sale de la curva de llamadas con Erlang C, crece con los reductores y se cubre con turnos que siguen esa curva; el resto es vigilar el día y tener listas las palancas para cuando la realidad no sigue al plan.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dos cosas pronostica un analista de fuerza de trabajo para cada media hora?</summary><p>Cuántos contactos van a llegar y cuánto va a durar cada uno (el AHT, que suma conversación, espera y trabajo posterior).</p></details><details><summary>Con 420 llamadas por hora y un AHT de 320 segundos, ¿cuánto tráfico hay y por qué no alcanza con 38 agentes?</summary><p>37,3 erlangs. Con 38 agentes la ocupación sería del 98 %: como las llamadas llegan al azar, la cola casi nunca se vacía y la espera se dispara; para el 80/20 hacen falta 43.</p></details><details><summary>Si Erlang C pide 43 agentes y los reductores son del 30 %, ¿cuántas personas hay que programar y por qué no 56?</summary><p>43 ÷ 0,70 = 61,4, es decir, 62 personas. Sumar el 30 % (43 × 1,3 = 56) deja solo 39 agentes en línea, porque el 30 % se pierde sobre el total programado.</p></details><details><summary>¿Por qué planificar con el promedio del día deja a la cola sin control a media mañana?</summary><p>Porque el promedio (unas 301 llamadas por hora, 32 agentes) queda muy por debajo del pico de las 9:00 (420 llamadas, 37,3 erlangs): con 32 agentes entran más llamadas de las que se pueden atender y la cola no se vacía.</p></details><details><summary>¿Qué diferencia hay entre adherencia y conformidad?</summary><p>La adherencia mide si el agente hizo lo que decía el horario en cada momento; la conformidad, si trabajó las horas totales que le tocaban, sin importar cuándo.</p></details><details><summary>Ante una falla masiva, ¿qué palancas tiene la gestión intradía, de la más barata a la más cara?</summary><p>Recuperar los reductores planificados (formación, reuniones), pasar agentes de otras colas del mismo cliente con la habilidad, bajar la carga con el aviso en el IVR y la devolución de la llamada, y sumar horas extra o adelantar turnos.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el suavizado exponencial de Holt-Winters y por qué sirve para series con estacionalidad diaria y semanal?<small>Pista: busca «Holt-Winters estacionalidad pronóstico».</small></li><li>¿Qué es un proceso de Poisson y por qué se usa para modelar la llegada de llamadas al azar?<small>Pista: busca «proceso de Poisson llegadas teoría de colas».</small></li><li>¿Qué es la programación lineal entera y por qué armar turnos es un problema difícil de resolver de forma exacta?<small>Pista: busca «problema de programación de turnos programación entera».</small></li><li>¿Qué se mide con el error porcentual absoluto medio (MAPE) y qué limitaciones tiene cuando los volúmenes son chicos?<small>Pista: busca «MAPE limitaciones valores pequeños».</small></li><li>¿Qué regulan las leyes laborales de tu país sobre descansos mínimos entre turnos y pausas en trabajos frente a una pantalla?</li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.callcentretools.com/tools/erlang-calculator/" target="_blank" rel="noopener">Calculadora de Erlang de Call Centre Tools (inglés) <small>herramienta</small></a><a class="vid" href="https://www.erlang.com/calculator/erlc/" target="_blank" rel="noopener">Calculadora de Erlang C de Erlang.com (inglés) <small>herramienta</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Workforce_management" target="_blank" rel="noopener">Workforce management, en Wikipedia (inglés) <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/35-atencion-al-cliente.html" target="_blank" rel="noopener">Atención al cliente, capítulo 35 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/investigacion-de-operaciones/temario.html" target="_blank" rel="noopener">Investigación de operaciones: tabla de contenido <small>curso</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const C=[110,160,240,330,420,410,400,390,380,360,330,310,320,340,350,350,340,330,320,310,300,290,280,270,250,220,180,140];
+  const AHT=320,T=20,META=0.8;
+  const SH=[[7,8],[8,8],[9,8],[10,8],[11,8],[12,8],[13,8],[7,4],[9,4],[15,6]];
+  let turnos=[20,20,10,0,0,0,0,0,0,40];
+  function ec(n,a){let t=1,s=1;for(let k=1;k<n;k++){t*=a/k;s+=t;}t*=a/n;const q=t*n/(n-a);return q/(s+q);}
+  function sl(n,a){if(n<=a)return 0;return 1-ec(n,a)*Math.exp(-(n-a)*T/AHT);}
+  function need(c){const a=c*AHT/3600;let n=Math.floor(a)+1;while(sl(n,a)<META)n++;return n;}
+  const NEED=C.map(need);
+  const PROM=C.reduce((x,y)=>x+y,0)/C.length, NPROM=need(PROM);
+  const hora=i=>String(7+Math.floor(i/2)).padStart(2,'0')+':'+(i%2?'30':'00');
+  const f=(x,d)=>x.toLocaleString('es',{maximumFractionDigits:d||0,minimumFractionDigits:d||0});
+  // controles de turnos
+  $('#w8a-turnos').innerHTML=SH.map(([h,d],k)=>'<label class="ctl">'+d+' h, de '+h+':00 a '+(h+d)+':00 <output id="w8a-tv'+k+'">0</output><input type="range" id="w8a-t'+k+'" min="0" max="60" step="1" value="'+turnos[k]+'" aria-label="Personas con turno de '+d+' horas de '+h+':00 a '+(h+d)+':00"></label>').join('');
+  function cobertura(t){t=t||turnos;const c=new Array(28).fill(0);SH.forEach(([h,d],k)=>{const s=(h-7)*2;for(let i=s;i<Math.min(28,s+2*d);i++)c[i]+=t[k];});return c;}
+  function propuesta(r){
+    const req=NEED.map(n=>Math.ceil(n/(1-r)));
+    const t=SH.map(()=>0);
+    const costo=t=>{const c=cobertura(t);let x=0;SH.forEach(([h,d],k)=>x+=t[k]*d);c.forEach((v,i)=>x+=100*Math.max(0,req[i]-v));return x;};
+    // 1) voraz: cada faltante va al turno que lo cubre y termina más tarde
+    for(let i=0;i<28;i++){const d=req[i]-cobertura(t)[i];
+      if(d>0){let mk=-1,mf=-1,md=99;SH.forEach(([h,dd],k)=>{const s=(h-7)*2,e=Math.min(28,s+2*dd);if(s<=i&&i<e&&(e>mf||(e===mf&&dd<md))){mk=k;mf=e;md=dd;}});t[mk]+=d;}}
+    // 2) mejora local: quitar una persona o pasarla a otro turno si baja el costo
+    let best=costo(t),mejora=true;
+    while(mejora){mejora=false;
+      for(let k=0;k<SH.length;k++)for(let j=-1;j<SH.length;j++){if(j===k||t[k]===0)continue;
+        t[k]--;if(j>=0)t[j]++;const c2=costo(t);
+        if(c2<best){best=c2;mejora=true;}else{t[k]++;if(j>=0)t[j]--;}}}
+    SH.forEach((x,k)=>{turnos[k]=Math.min(60,t[k]);$('#w8a-t'+k).value=turnos[k];});
+  }
+  function calc(){
+    const r=+$('#w8a-r').value/100;$('#w8a-rv').textContent=f(r*100)+' %';
+    SH.forEach((x,k)=>{turnos[k]=+$('#w8a-t'+k).value;$('#w8a-tv'+k).textContent=turnos[k];});
+    const req=NEED.map(n=>Math.ceil(n/(1-r)));
+    const cob=cobertura();
+    const linea=cob.map(p=>Math.floor(p*(1-r)+1e-9));
+    const sls=C.map((c,i)=>sl(linea[i],c*AHT/3600));
+    // gráfica
+    const X0=44,W=588,bw=W/28,Y0=230,max=Math.max(80,...req,...cob)*1.08,y=v=>Y0-v/max*200;
+    let h='<line x1="'+X0+'" y1="'+Y0+'" x2="'+(X0+W)+'" y2="'+Y0+'" class="eje"/>';
+    for(let v=0;v<=max;v+=20)h+='<line x1="'+X0+'" y1="'+y(v)+'" x2="'+(X0+W)+'" y2="'+y(v)+'" class="eje" style="stroke-dasharray:2 4"/><text x="'+(X0-6)+'" y="'+(y(v)+4)+'" text-anchor="end" class="tx">'+v+'</text>';
+    req.forEach((v,i)=>{const x=X0+i*bw;h+='<rect x="'+(x+2)+'" y="'+y(v)+'" width="'+(bw-4)+'" height="'+(Y0-y(v))+'" rx="2" class="req'+(sls[i]<META?' falta':'')+'"><title>'+hora(i)+': piden '+v+', hay '+cob[i]+'</title></rect>';
+      if(i%4===0)h+='<text x="'+(x+bw/2)+'" y="'+(Y0+16)+'" text-anchor="middle" class="tx">'+hora(i)+'</text>';});
+    let d='';cob.forEach((v,i)=>{const x=X0+i*bw;d+=(i?'L':'M')+x+' '+y(v)+'L'+(x+bw)+' '+y(v);});
+    h+='<path d="'+d+'" class="cob"/>';
+    const pp=Math.ceil(NPROM/(1-r));
+    h+='<line x1="'+X0+'" y1="'+y(pp)+'" x2="'+(X0+W)+'" y2="'+y(pp)+'" class="prom"/><text x="'+(X0+W-4)+'" y="'+(y(pp)-6)+'" text-anchor="end" class="promt">promedio del día: '+pp+'</text>';
+    h+='<text x="'+X0+'" y="14" class="tx">personas con turno</text><text x="'+(X0+W)+'" y="'+(Y0+34)+'" text-anchor="end" class="tx">hora del lunes</text>';
+    $('#w8a-g').innerHTML=h;
+    // lectura
+    const malas=sls.map((s,i)=>s<META?i:-1).filter(i=>i>=0);
+    let peor=0;sls.forEach((s,i)=>{if(s<sls[peor])peor=i;});
+    let horasProg=0;SH.forEach(([h,d],k)=>horasProg+=turnos[k]*d);const horasMin=req.reduce((a,b)=>a+b,0)/2;
+    const s9=sls[4], promMalas=C.filter(c=>sl(NPROM,c*AHT/3600)<META).length;
+    $('#w8a-out').innerHTML=
+      '<span class="'+(malas.length?'warn':'ok')+'">'+(malas.length?malas.length+' de 28 medias horas no llegan al 80/20':'Las 28 medias horas cumplen el 80/20')+'</span>'+
+      '<span>La peor: '+hora(peor)+', con '+linea[peor]+' en línea para '+NEED[peor]+' que pide Erlang C → '+(sls[peor]===0?'la cola no se vacía':f(sls[peor]*100,1)+' % en 20 s')+'. A las 09:00: '+linea[4]+' en línea → '+(s9===0?'cola sin control':f(s9*100,1)+' %')+'.</span>'+
+      '<span>Personas: '+turnos.reduce((a,b)=>a+b,0)+' con turno y '+f(horasProg)+' horas pagadas; la curva pide como mínimo '+f(horasMin)+' horas-persona. '+(horasProg<horasMin?'Faltan horas: ningún arreglo de turnos alcanza así.':'Sobran '+f(horasProg-horasMin)+' ('+f((horasProg-horasMin)/horasMin*100)+' %): es el precio de que los turnos tengan largos fijos y no sigan la curva al minuto.')+'</span>'+
+      '<span>Con el promedio del día ('+f(PROM)+' llamadas/h) Erlang C pide '+NPROM+' agentes ('+pp+' con turno): con ellos fijos, '+promMalas+' medias horas quedarían bajo el 80/20.</span>';
+  }
+  SH.forEach((x,k)=>$('#w8a-t'+k).addEventListener('input',calc));
+  $('#w8a-r').addEventListener('input',calc);
+  $('#w8a-auto').addEventListener('click',()=>{propuesta(+$('#w8a-r').value/100);calc();});
+  $('#w8a-cero').addEventListener('click',()=>{SH.forEach((x,k)=>{$('#w8a-t'+k).value=0;});calc();});
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const AHT=320,T=20,META=0.8;
+  const H=['11:00','11:30','12:00','12:30','13:00','13:30'];
+  const PRON=[380,360,330,310,320,340];
+  const FALLA=[900,900,750,600,480,400];
+  let falla=false;
+  function ec(n,a){let t=1,s=1;for(let k=1;k<n;k++){t*=a/k;s+=t;}t*=a/n;const q=t*n/(n-a);return q/(s+q);}
+  function sl(n,a){if(n<=a)return 0;return 1-ec(n,a)*Math.exp(-(n-a)*T/AHT);}
+  function asa(n,a){if(n<=a)return Infinity;return ec(n,a)*AHT/(n-a);}
+  function need(c){const a=c*AHT/3600;let n=Math.floor(a)+1;while(sl(n,a)<META)n++;return n;}
+  const PLAN=PRON.map(need);
+  const f=(x,d)=>x.toLocaleString('es',{maximumFractionDigits:d||0,minimumFractionDigits:d||0});
+  function calc(){
+    const ivr=$('#w8b-ivr').checked,dev=$('#w8b-dev').checked,d=+$('#w8b-d').value,fo=+$('#w8b-f').value,hx=+$('#w8b-h').value;
+    $('#w8b-dv').textContent=d;$('#w8b-fv').textContent=fo;$('#w8b-hv').textContent=hx;
+    const lleg=PRON.map((p,i)=>{let c=falla?FALLA[i]:p;if(falla&&ivr)c=p+(c-p)*0.65;return c;});
+    if(dev){let mov=0;[0,1].forEach(i=>{const m=lleg[i]*0.15;lleg[i]-=m;mov+=m;});lleg[4]+=mov/2;lleg[5]+=mov/2;}
+    const ag=PLAN.map((p,i)=>p+d+fo+(i>=2?hx:0));
+    const res=lleg.map((c,i)=>{const a=c*AHT/3600;return {c:c,a:a,n:ag[i],need:need(c),sl:sl(ag[i],a),asa:asa(ag[i],a)};});
+    // gráfica
+    const X0=50,bw=88,Y0=210,y=v=>Y0-v*180;
+    let h='<line x1="'+X0+'" y1="'+Y0+'" x2="590" y2="'+Y0+'" class="eje"/>';
+    [0,0.2,0.4,0.6,0.8,1].forEach(v=>{h+='<line x1="'+X0+'" y1="'+y(v)+'" x2="590" y2="'+y(v)+'" class="eje" style="stroke-dasharray:2 4"/><text x="'+(X0-6)+'" y="'+(y(v)+4)+'" text-anchor="end" class="tx">'+f(v*100)+' %</text>';});
+    res.forEach((r,i)=>{const x=X0+12+i*bw,v=Math.max(r.sl,0.005);
+      h+='<rect x="'+x+'" y="'+y(v)+'" width="62" height="'+(Y0-y(v))+'" rx="3" class="'+(r.sl>=META?'ok':'mal')+'"/>';
+      const alto=Y0-y(v);h+='<text x="'+(x+31)+'" y="'+(alto>28?y(v)+18:y(v)-6)+'" text-anchor="middle" class="'+(alto>28?'tvi':'tv')+'">'+(r.sl===0?'≈0 %':f(r.sl*100)+' %')+'</text>';
+      h+='<text x="'+(x+31)+'" y="'+(Y0+16)+'" text-anchor="middle" class="tx">'+H[i]+'</text>';});
+    h+='<line x1="'+X0+'" y1="'+y(META)+'" x2="590" y2="'+y(META)+'" class="meta"/><text x="596" y="'+(y(META)+4)+'" class="tx">objetivo</text><text x="596" y="'+(y(META)+18)+'" class="tx">80 %</text>';
+    h+='<text x="'+X0+'" y="14" class="tx">llamadas atendidas en 20 s</text>';
+    $('#w8b-g').innerHTML=h;
+    // tabla
+    let t='<thead><tr><th>Media hora</th><th>Llamadas/h</th><th>Erlangs</th><th>Pide</th><th>En línea</th><th>Espera media</th></tr></thead><tbody>';
+    res.forEach((r,i)=>{t+='<tr><td>'+H[i]+'</td><td>'+f(r.c)+'</td><td>'+f(r.a,1)+'</td><td>'+r.need+'</td><td>'+r.n+'</td><td>'+(isFinite(r.asa)?(r.asa<90?f(r.asa)+' s':f(r.asa/60,1)+' min'):'crece sin parar')+'</td></tr>';});
+    $('#w8b-t').innerHTML=t+'</tbody>';
+    const cumplen=res.filter(r=>r.sl>=META).length;
+    let primera=res.findIndex(r=>r.sl>=META);
+    const extra=d+fo+hx, max11=need(FALLA[0]);
+    let msg;
+    if(!falla)msg='<span class="ok">Día normal: el plan cubre las seis medias horas ('+PLAN[0]+' agentes en línea a las 11:00 para 380 llamadas por hora).</span><span>Provoca la falla para ver qué pasa con el mismo plan.</span>';
+    else msg='<span class="'+(cumplen===6?'ok':'warn')+'">'+cumplen+' de 6 medias horas cumplen el 80/20'+(primera>=0?'; la primera que se recupera es la de las '+H[primera]:'; ninguna se recupera antes de las 14:00')+'.</span>'+
+      '<span>A las 11:00 llegan '+f(res[0].c)+' llamadas por hora a la cola: Erlang C pide '+res[0].need+' agentes y hay '+res[0].n+'. Sin ninguna palanca harían falta '+max11+', más del doble del plan.</span>'+
+      '<span>Agentes sumados: '+extra+'. '+(ivr||dev?'El IVR y la devolución bajan la carga: ':'Todavía no usaste las palancas que bajan la carga. ')+(ivr?'el aviso saca '+f((FALLA[0]-PRON[0])*0.35)+' llamadas por hora a las 11:00. ':'')+(dev?'La devolución mueve el 15 % de 11:00 a 12:00 hacia las 13:00 y las 13:30, que tienen margen.':'')+'</span>';
+    $('#w8b-out').innerHTML=msg;
+  }
+  $('#w8b-falla').addEventListener('click',e=>{falla=!falla;e.currentTarget.setAttribute('aria-pressed',falla);e.currentTarget.textContent=falla?'Quitar la falla (día normal)':'Provocar la falla masiva de las 11:00';calc();});
+  $('#w8b-banco').addEventListener('click',()=>{const n=$('#w8b-nota');n.hidden=!n.hidden;});
+  ['#w8b-ivr','#w8b-dev','#w8b-d','#w8b-f','#w8b-h'].forEach(s=>$(s).addEventListener('input',calc));
+  ['#w8b-ivr','#w8b-dev'].forEach(s=>$(s).addEventListener('change',calc));
+  calc();
+})();
+</script>
+</body>
+</html>

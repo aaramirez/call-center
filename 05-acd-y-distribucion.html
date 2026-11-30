@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ACD y distribución · Cómo funciona un call center · Cómo funciona un call center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un centro de contacto por dentro, para operadores y para bancos: la llamada de punta a punta, la central y las troncales SIP, el IVR, la distribución de llamadas, la ficha del cliente, la grabación y la calidad, la gestión de la fuerza de trabajo, los marcadores, la omnicanalidad, las métricas y el contact center en la nube.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="acd-y-distribucion">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>call center</b></a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 13</span><h1>El ACD: colas y distribución de llamadas</h1><p class="lede">Cuando todos los agentes están ocupados, alguien tiene que decidir quién espera, cuánto y con quién habla después. Ese alguien es el ACD. Este capítulo abre sus reglas y muestra, con Erlang C, por qué un agente menos puede duplicar la espera.</p></header>
+<section><div class="prose"><p>Lunes, 9:00. Héctor Salinas, de la casa 118 de Las Acacias, lleva veinte minutos sin Internet. Marca el 0800-555-0100 de Fibra Ejemplo, el IVR lo reconoce por su número, le avisa que hay una falla en su zona y él, igual, pide hablar con alguien. En ese instante, en la central de Contacto Uno, otras seis llamadas para Fibra Ejemplo esperan su turno, 43 agentes de esa cola están conectados y casi todos están hablando. Lucía acaba de cerrar una llamada y queda libre.</p><p>¿Quién atiende a Héctor? ¿Lucía, o el agente que lleva más tiempo sin llamadas? ¿Héctor pasa antes que la persona que llamó hace dos minutos? ¿Y si nadie se libera en un minuto? Todas esas preguntas las responde, en milisegundos y miles de veces por hora, una sola pieza del centro de contacto: el distribuidor automático de llamadas. Este capítulo cuenta qué decide, con qué reglas, y por qué la espera de una cola no crece en línea recta.</p></div></section>
+<section><h2>La fila del banco con número y varias ventanillas</h2><div class="prose"><p><b>Imagínalo así.</b> Entras a una oficina de banco grande. En la puerta hay una máquina que te pregunta a qué vienes: caja, créditos o tarjetas. Eliges «tarjetas» y te da el número T-047. Te sientas. En la pantalla aparecen los números que se llaman y a qué ventanilla ir. Cuando una ventanilla de tarjetas se libera, la pantalla llama al siguiente número de tarjetas, no al siguiente de caja.</p></div><div class="analogia"><b>Imagínalo así</b><p>La máquina de la puerta es el IVR, que ya conociste en el <a href="04-ivr.html">capítulo 4</a>: pregunta el motivo. El número que te dan es tu lugar en la <b>cola</b> (<i>queue</i>). Las ventanillas son los agentes. Y la pantalla que decide qué número va a qué ventanilla es el ACD. Si un día una ventanilla de caja está libre y en tarjetas hay diez personas, una buena oficina le pide a esa cajera que atienda tarjetas, si sabe. Eso, con reglas escritas, es el enrutamiento por habilidades.</p></div><div class="prose"><p>La analogía tiene un límite útil: en el banco ves la fila. Por teléfono, el cliente no ve nada. Solo oye música, y cada segundo le parece más largo que en una silla. Por eso el centro de contacto mide la espera al segundo y por eso el ACD tiene tantas reglas para que nadie se quede olvidado.</p></div></section>
+<section><h2>El distribuidor automático de llamadas (ACD): qué decide y en qué orden</h2><div class="prose"><p>El <b>ACD</b> (<i>Automatic Call Distributor</i>, distribuidor automático de llamadas) es el programa que recibe cada llamada que ya pasó por el IVR, la pone en la cola correcta y la entrega al agente adecuado cuando hay uno disponible. En las centrales antiguas era una función de la central telefónica; hoy es un módulo de software de la plataforma de contact center, junto a la central y al IVR (el <a href="03-central-y-troncales-sip.html">capítulo 3</a> cuenta la central y el <a href="12-contact-center-en-la-nube.html">12</a>, las plataformas en la nube). En sistemas de código abierto como Asterisk se configura como «colas» (<i>queues</i>); en plataformas comerciales como Genesys Cloud o Amazon Connect, como colas con <b>perfiles de enrutamiento</b> (<i>routing profiles</i>), que dicen qué colas atiende cada agente y con qué prioridad.</p><p>Cada vez que llega una llamada o un agente se libera, el ACD hace la misma secuencia de preguntas:</p><ol class="steps"><li><span><b>¿A qué cola va?</b> La respuesta viene del IVR: el número marcado (0800-555-0100 es Fibra Ejemplo; 0800-555-0200, Banco Ejemplo), la opción del menú («soporte técnico») y los datos que el IVR averiguó (cliente identificado, falla masiva en su zona, cliente preferente).</span></li><li><span><b>¿Hay un agente libre que pueda atenderla?</b> «Libre» quiere decir en estado <b>disponible</b> (<i>available</i>): conectado, sin llamada y sin estar en pausa, en almuerzo ni en <b>trabajo posterior a la llamada</b> (<i>after-call work</i>, ACW), los segundos en que el agente termina de anotar lo que pasó. «Que pueda» quiere decir que tiene las habilidades que la llamada pide.</span></li><li><span><b>Si hay varios, ¿cuál?</b> Lo decide la <b>estrategia de distribución</b> (siguiente sección).</span></li><li><span><b>Si no hay ninguno, ¿qué hace la llamada mientras espera?</b> Entra a la cola con una prioridad, escucha mensajes, quizá le dicen su posición, y el ACD vigila su tiempo para aplicar desbordes o una oferta de devolución de llamada.</span></li><li><span><b>Cuando un agente se libera, ¿qué llamada le toca?</b> La más prioritaria y, entre las de igual prioridad, la que lleva más tiempo esperando.</span></li></ol><p>El ACD también lleva la cuenta de todo: cuándo entró cada llamada, cuánto esperó, quién la atendió, cuánto duró y cuántas colgaron antes de ser atendidas. De esos registros salen las métricas del <a href="11-metricas.html">capítulo 11</a> y los pronósticos del <a href="08-gestion-de-la-fuerza-de-trabajo.html">capítulo 8</a>.</p></div><figure class="fig fig-flujo" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 920 560" style="min-width:740px" role="img" aria-label="Diagrama de flujo de las decisiones del ACD: la llamada llega del IVR con su cola, el cliente y la prioridad; si hay un agente disponible con las habilidades pedidas, el ACD elige uno según la estrategia y la llamada suena en su puesto; si no, entra a la cola con su prioridad y escucha música y mensajes; mientras espera, a los 60 segundos se amplía la búsqueda con un desborde, a los 120 segundos se ofrece la devolución de la llamada y si el cliente cuelga queda como abandonada; cuando un agente se libera, recibe la llamada más prioritaria y más antigua">
+  <defs>
+    <marker id="c51-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="c51-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="c51-fw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+
+  
+  <rect x="250" y="16" width="300" height="58" rx="10" class="c-tra"/>
+  <text x="400" y="40" text-anchor="middle" class="t t-b">Llega una llamada del IVR</text>
+  <text x="400" y="60" text-anchor="middle" class="t t-s">cola · cliente identificado · prioridad · habilidades</text>
+  <line x1="400" y1="74" x2="400" y2="100" class="ln" marker-end="url(#c51-fl)"/>
+
+  
+  <polygon points="400,102 560,152 400,202 240,152" class="caja"/>
+  <text x="400" y="146" text-anchor="middle" class="t t-b">¿Hay un agente disponible</text>
+  <text x="400" y="164" text-anchor="middle" class="t t-b">con esas habilidades?</text>
+
+  
+  <line x1="560" y1="152" x2="628" y2="152" class="ln s-apl" style="stroke-width:2" marker-end="url(#c51-fa)"/>
+  <text x="590" y="144" text-anchor="middle" class="t t-s t-b k-apl">sí</text>
+  <rect x="630" y="122" width="270" height="60" rx="10" class="c-apl"/>
+  <text x="765" y="146" text-anchor="middle" class="t t-b">Elige uno según la estrategia</text>
+  <text x="765" y="166" text-anchor="middle" class="t t-s">más tiempo libre, por turno…</text>
+  <line x1="765" y1="182" x2="765" y2="226" class="ln s-apl" style="stroke-width:2" marker-end="url(#c51-fa)"/>
+  <rect x="630" y="228" width="270" height="60" rx="10" class="c-apl"/>
+  <text x="765" y="252" text-anchor="middle" class="t t-b">Suena en el puesto del agente</text>
+  <text x="765" y="272" text-anchor="middle" class="t t-s">la ficha del cliente aparece (cap. 6)</text>
+
+  
+  <line x1="400" y1="202" x2="400" y2="234" class="ln s-warm" style="stroke-width:2" marker-end="url(#c51-fw)"/>
+  <text x="414" y="224" class="t t-s t-b k-warm">no</text>
+  <rect x="230" y="236" width="340" height="60" rx="10" class="caja"/>
+  <text x="400" y="260" text-anchor="middle" class="t t-b">Entra a la cola con su prioridad</text>
+  <text x="400" y="280" text-anchor="middle" class="t t-s t-m">música, mensajes y, si se quiere, su posición</text>
+
+  
+  <text x="400" y="326" text-anchor="middle" class="t t-xs t-b t-m">MIENTRAS ESPERA, TRES RELOJES LA VIGILAN</text>
+  <line x1="300" y1="296" x2="130" y2="346" class="ln ln-d" marker-end="url(#c51-fl)"/>
+  <line x1="400" y1="296" x2="400" y2="346" class="ln ln-d" marker-end="url(#c51-fl)"/>
+  <line x1="500" y1="296" x2="660" y2="346" class="ln ln-d" marker-end="url(#c51-fl)"/>
+
+  <rect x="20" y="348" width="230" height="64" rx="10" class="caja"/>
+  <text x="135" y="372" text-anchor="middle" class="t t-b">A los 60 s: desborde</text>
+  <text x="135" y="392" text-anchor="middle" class="t t-s t-m">busca también en otros agentes</text>
+  <text x="135" y="406" text-anchor="middle" class="t t-s t-m">o en otra cola</text>
+
+  <rect x="285" y="348" width="230" height="64" rx="10" class="caja"/>
+  <text x="400" y="372" text-anchor="middle" class="t t-b">A los 120 s: devolución</text>
+  <text x="400" y="392" text-anchor="middle" class="t t-s t-m">«¿quiere que lo llamemos</text>
+  <text x="400" y="406" text-anchor="middle" class="t t-s t-m">sin perder su lugar?»</text>
+
+  <rect x="550" y="348" width="230" height="64" rx="10" class="caja" style="stroke:var(--warm)"/>
+  <text x="665" y="372" text-anchor="middle" class="t t-b k-warm">El cliente cuelga</text>
+  <text x="665" y="392" text-anchor="middle" class="t t-s t-m">queda contada como</text>
+  <text x="665" y="406" text-anchor="middle" class="t t-s t-m">llamada abandonada</text>
+
+  
+  <rect x="160" y="456" width="480" height="64" rx="10" class="c-apl"/>
+  <text x="400" y="480" text-anchor="middle" class="t t-b">Un agente con la habilidad se libera</text>
+  <text x="400" y="500" text-anchor="middle" class="t t-s">recibe la llamada más prioritaria y, entre iguales, la más antigua</text>
+  <line x1="135" y1="412" x2="200" y2="454" class="ln" marker-end="url(#c51-fl)"/>
+  <line x1="400" y1="412" x2="400" y2="454" class="ln" marker-end="url(#c51-fl)"/>
+  <path d="M640 488 H860 V290" class="ln s-apl" style="stroke-width:2" marker-end="url(#c51-fa)"/>
+  <text x="872" y="400" class="t t-s k-apl" transform="rotate(-90 872 400)" text-anchor="middle">vuelve a sonar en un puesto</text>
+
+  <text x="460" y="548" text-anchor="middle" class="t t-s t-m">Los tiempos de 60 y 120 s son de ejemplo: cada cola configura los suyos.</text>
+</svg></div><figcaption><b>Lo que decide el ACD con cada llamada.</b> El tiempo corre hacia abajo. La llamada llega del IVR con sus datos (cola, cliente, prioridad). El ACD pregunta si hay un agente disponible con las habilidades pedidas: si lo hay, elige uno según la estrategia y la llamada suena en su puesto. Si no, la llamada entra a la cola con su prioridad y espera con música y mensajes. Mientras espera, tres relojes la vigilan: a los 60 segundos se amplía la búsqueda a otros agentes (desborde), a los 120 se le ofrece que el centro la llame de vuelta y, si el cliente cuelga antes, la llamada queda contada como abandonada. Cuando un agente se libera, el ACD le entrega la llamada más prioritaria y más antigua.</figcaption></figure></section>
+<section><h2>Estrategias: el agente más libre, el que lleva más tiempo esperando, por turno</h2><div class="prose"><p>Supón que, cuando entra Héctor, hay tres agentes disponibles de la cola de Fibra Ejemplo: Lucía, que se liberó hace 5 segundos; otro agente, libre desde hace 40; y una tercera, libre desde hace 15. ¿A quién le suena? Depende de la estrategia que configuró Julián, el jefe de tecnología de Contacto Uno, junto con Mónica, la supervisora de la cola:</p><ul><li><b>El que lleva más tiempo libre</b> (<i>longest idle agent</i>). Le toca al de los 40 segundos. Es la estrategia más común porque reparte la carga de forma pareja: nadie encadena llamadas mientras otro descansa. Las plataformas la llaman de distintas formas (en Asterisk, <code>leastrecent</code>).</li><li><b>Por turno</b> (<i>round robin</i>, en ronda). Las llamadas se entregan en un orden fijo, uno tras otro, como quien reparte cartas. Es simple y predecible, pero no mira quién acaba de terminar una llamada larga.</li><li><b>El que menos llamadas atendió hoy</b> (<i>fewest calls</i>). Empareja la cantidad de llamadas, no el tiempo. Puede castigar al agente que atiende llamadas cortas.</li><li><b>Por orden fijo</b> (<i>linear</i> o jerárquica). Siempre se prueba primero al mismo agente, luego al segundo… Sirve para tener un equipo de reserva que solo atiende cuando los de adelante están ocupados.</li><li><b>Todos a la vez</b> (<i>ring all</i>). Suena en todos los disponibles y la toma el primero que contesta. Es común en oficinas pequeñas; en un centro grande genera carreras y es injusto.</li></ul><p>Hay estrategias más finas, como entregar la llamada al agente con mejor resultado en ese tipo de llamada, pero las cinco de arriba son las que vas a encontrar en casi cualquier plataforma.</p></div><figure class="fig fig-comparacion" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 920 420" style="min-width:760px" role="img" aria-label="Comparación de tres estrategias de distribución con los mismos tres agentes disponibles: Lucía, libre hace 5 segundos con 38 llamadas hoy; el agente 2, libre hace 40 segundos con 38 llamadas; y la agente 3, libre hace 15 segundos con 31 llamadas. Con la estrategia del que lleva más tiempo libre, la llamada va al agente 2; por turno, a Lucía porque le toca en la ronda; con la de menos llamadas, a la agente 3">
+  
+  <text x="20" y="30" class="t t-xs t-b t-m">ESTRATEGIA</text>
+  <text x="430" y="30" text-anchor="middle" class="t t-xs t-b t-m">LOS MISMOS TRES AGENTES DISPONIBLES</text>
+  <text x="690" y="30" class="t t-xs t-b t-m">QUÉ BUSCA · PUNTO DÉBIL</text>
+
+  
+  <rect x="10" y="48" width="900" height="110" rx="10" class="d-sis" style="opacity:.35"/>
+  <text x="24" y="92" class="t t-b">El que lleva</text><text x="24" y="110" class="t t-b">más tiempo libre</text>
+  <rect x="200" y="66" width="140" height="74" rx="8" class="caja"/>
+  <text x="270" y="90" text-anchor="middle" class="t t-b">Lucía</text><text x="270" y="108" text-anchor="middle" class="t t-s t-m">libre hace 5 s</text><text x="270" y="126" text-anchor="middle" class="t t-s t-m">38 llamadas hoy</text>
+  <rect x="360" y="66" width="140" height="74" rx="8" class="c-apl" style="stroke-width:3"/>
+  <text x="430" y="90" text-anchor="middle" class="t t-b">Agente 2 ✓</text><text x="430" y="108" text-anchor="middle" class="t t-s">libre hace 40 s</text><text x="430" y="126" text-anchor="middle" class="t t-s">38 llamadas hoy</text>
+  <rect x="520" y="66" width="140" height="74" rx="8" class="caja"/>
+  <text x="590" y="90" text-anchor="middle" class="t t-b">Agente 3</text><text x="590" y="108" text-anchor="middle" class="t t-s t-m">libre hace 15 s</text><text x="590" y="126" text-anchor="middle" class="t t-s t-m">31 llamadas hoy</text>
+  <text x="690" y="88" class="t t-s">Repartir el descanso:</text><text x="690" y="104" class="t t-s">nadie encadena llamadas.</text>
+  <text x="690" y="126" class="t t-s t-m">Débil: no mira cuántas</text><text x="690" y="142" class="t t-s t-m">llamadas lleva cada uno.</text>
+
+  
+  <rect x="10" y="170" width="900" height="110" rx="10" class="d-sis" style="opacity:.35"/>
+  <text x="24" y="214" class="t t-b">Por turno</text><text x="24" y="232" class="t t-s t-m">(en ronda)</text>
+  <rect x="200" y="188" width="140" height="74" rx="8" class="c-apl" style="stroke-width:3"/>
+  <text x="270" y="212" text-anchor="middle" class="t t-b">Lucía ✓</text><text x="270" y="230" text-anchor="middle" class="t t-s">le toca en la ronda</text><text x="270" y="248" text-anchor="middle" class="t t-s">aunque colgó hace 5 s</text>
+  <rect x="360" y="188" width="140" height="74" rx="8" class="caja"/>
+  <text x="430" y="212" text-anchor="middle" class="t t-b">Agente 2</text><text x="430" y="230" text-anchor="middle" class="t t-s t-m">sigue después</text>
+  <rect x="520" y="188" width="140" height="74" rx="8" class="caja"/>
+  <text x="590" y="212" text-anchor="middle" class="t t-b">Agente 3</text><text x="590" y="230" text-anchor="middle" class="t t-s t-m">y luego ella</text>
+  <text x="690" y="210" class="t t-s">Simple y predecible:</text><text x="690" y="226" class="t t-s">un orden fijo.</text>
+  <text x="690" y="248" class="t t-s t-m">Débil: no mira quién</text><text x="690" y="264" class="t t-s t-m">acaba de terminar.</text>
+
+  
+  <rect x="10" y="292" width="900" height="110" rx="10" class="d-sis" style="opacity:.35"/>
+  <text x="24" y="336" class="t t-b">El que menos</text><text x="24" y="354" class="t t-b">llamadas atendió</text>
+  <rect x="200" y="310" width="140" height="74" rx="8" class="caja"/>
+  <text x="270" y="334" text-anchor="middle" class="t t-b">Lucía</text><text x="270" y="352" text-anchor="middle" class="t t-s t-m">38 llamadas</text>
+  <rect x="360" y="310" width="140" height="74" rx="8" class="caja"/>
+  <text x="430" y="334" text-anchor="middle" class="t t-b">Agente 2</text><text x="430" y="352" text-anchor="middle" class="t t-s t-m">38 llamadas</text>
+  <rect x="520" y="310" width="140" height="74" rx="8" class="c-apl" style="stroke-width:3"/>
+  <text x="590" y="334" text-anchor="middle" class="t t-b">Agente 3 ✓</text><text x="590" y="352" text-anchor="middle" class="t t-s">31 llamadas,</text><text x="590" y="370" text-anchor="middle" class="t t-s">pero largas</text>
+  <text x="690" y="332" class="t t-s">Emparejar la cantidad</text><text x="690" y="348" class="t t-s">de llamadas.</text>
+  <text x="690" y="370" class="t t-s t-m">Débil: castiga a quien</text><text x="690" y="386" class="t t-s t-m">tuvo llamadas largas.</text>
+</svg></div><figcaption><b>Tres estrategias con los mismos tres agentes.</b> Cada fila es una estrategia; en cada una, los tres agentes disponibles con el tiempo que llevan libres (5, 40 y 15 segundos) y cuántas llamadas atendieron hoy. Un recuadro de color con una marca ✓ señala a quién le suena la llamada de Héctor: con «más tiempo libre», al de los 40 segundos; con «por turno», a Lucía, que sigue en la ronda aunque acaba de colgar; con «menos llamadas», a la agente que atendió 31 llamadas largas contra las 38 de los otros. A la derecha, qué busca cada estrategia y su punto débil.</figcaption></figure></section>
+<section><h2>Enrutamiento por habilidades: idioma, producto, nivel y cliente preferente</h2><div class="prose"><p>Con una sola cola y agentes iguales, la estrategia basta. Pero Contacto Uno atiende dos empresas, y en cada una hay motivos muy distintos: no sabe lo mismo quien bloquea tarjetas que quien revisa una ONT, ni quien vende un plan de 500 megas que quien negocia una deuda. Además, algunos clientes hablan inglés y algunos son preferentes. Para eso existe el <b>enrutamiento por habilidades</b> (<i>skills-based routing</i>, SBR).</p><p>Funciona en dos partes:</p><ul><li><b>Cada agente tiene una lista de habilidades</b> (<i>skills</i>), a veces con un <b>nivel</b> (de 1 a 10, o básico, intermedio y experto). Lucía tiene «Fibra: soporte técnico» en nivel alto y «Fibra: facturación» en nivel medio. Gabriel tiene «Banco: tarjetas» y «Banco: cuentas».</li><li><b>Cada llamada pide habilidades.</b> El IVR y los datos del cliente las definen: la llamada de Héctor pide «Fibra: soporte técnico»; la de un cliente extranjero que pregunta por su factura, «Fibra: facturación» más «inglés»; la de un cliente pyme, «Fibra: soporte técnico» con nivel alto.</li></ul><p>El ACD solo ofrece la llamada a los agentes que tienen <b>todas</b> las habilidades pedidas y, entre ellos, aplica la estrategia. Algunas plataformas permiten reglas que se relajan con el tiempo: si a los 30 segundos no apareció nadie con nivel 8, aceptar nivel 5; si al minuto no hay nadie con inglés, aceptar a cualquiera de tarjetas y avisarle al agente.</p></div><figure class="fig fig-esquema" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 920 420" style="min-width:760px" role="img" aria-label="Matriz de habilidades de seis agentes de la cola de Fibra Ejemplo en Contacto Uno. Lucía tiene soporte y ventas y facturación; el agente 2, soporte; el agente 3, soporte y nivel 2; el agente 4, ventas y facturación y retención; el agente 5, soporte, ventas y facturación e inglés; el agente 6, ventas y facturación. Cubren soporte 4 agentes, ventas y facturación 4, retención 1, inglés 1 y nivel 2 uno. A la derecha, tres llamadas: la de Héctor pide soporte y la pueden tomar 4 agentes; la de la farmacia pide soporte y nivel 2 y solo la puede tomar el agente 3; la de un cliente extranjero pide facturación e inglés y solo la puede tomar el agente 5">
+  <g class="t t-s t-b" text-anchor="middle">
+    <text x="215" y="42">soporte</text>
+    <text x="295" y="34">ventas y</text><text x="295" y="50">facturación</text>
+    <text x="375" y="42">retención</text>
+    <text x="455" y="42">inglés</text>
+    <text x="535" y="34">nivel 2</text><text x="535" y="50">(pyme)</text>
+  </g>
+  <line x1="20" y1="62" x2="580" y2="62" class="ln"/>
+  <g class="t t-b">
+    <text x="30" y="92">Lucía</text><text x="30" y="132">Agente 2</text><text x="30" y="172">Agente 3</text>
+    <text x="30" y="212">Agente 4</text><text x="30" y="252">Agente 5</text><text x="30" y="292">Agente 6</text>
+  </g>
+  <g class="ln" style="stroke:var(--line)">
+    <line x1="20" y1="106" x2="580" y2="106"/><line x1="20" y1="146" x2="580" y2="146"/><line x1="20" y1="186" x2="580" y2="186"/>
+    <line x1="20" y1="226" x2="580" y2="226"/><line x1="20" y1="266" x2="580" y2="266"/><line x1="20" y1="306" x2="580" y2="306"/>
+  </g>
+  <g class="c-apl"><circle cx="215" cy="87" r="9"/><circle cx="295" cy="87" r="9"/><circle cx="215" cy="127" r="9"/><circle cx="215" cy="167" r="9"/><circle cx="535" cy="167" r="9"/><circle cx="295" cy="207" r="9"/><circle cx="375" cy="207" r="9"/><circle cx="215" cy="247" r="9"/><circle cx="295" cy="247" r="9"/><circle cx="455" cy="247" r="9"/><circle cx="295" cy="287" r="9"/></g>
+  <g class="caja"><circle cx="375" cy="87" r="4"/><circle cx="455" cy="87" r="4"/><circle cx="535" cy="87" r="4"/><circle cx="295" cy="127" r="4"/><circle cx="375" cy="127" r="4"/><circle cx="455" cy="127" r="4"/><circle cx="535" cy="127" r="4"/><circle cx="295" cy="167" r="4"/><circle cx="375" cy="167" r="4"/><circle cx="455" cy="167" r="4"/><circle cx="215" cy="207" r="4"/><circle cx="455" cy="207" r="4"/><circle cx="535" cy="207" r="4"/><circle cx="375" cy="247" r="4"/><circle cx="535" cy="247" r="4"/><circle cx="215" cy="287" r="4"/><circle cx="375" cy="287" r="4"/><circle cx="455" cy="287" r="4"/><circle cx="535" cy="287" r="4"/></g>
+  <text x="30" y="338" class="t t-s t-b t-m">AGENTES QUE CUBREN</text>
+  <g class="t t-b t-mono" text-anchor="middle"><text x="215" y="340">4</text><text x="295" y="340">4</text></g>
+  <g class="t t-b t-mono k-warm" text-anchor="middle"><text x="375" y="340">1</text><text x="455" y="340">1</text><text x="535" y="340">1</text></g>
+  <text x="455" y="364" text-anchor="middle" class="t t-s k-warm">cuellos de botella</text>
+  <text x="300" y="400" text-anchor="middle" class="t t-s t-m">círculo grande: tiene la habilidad · punto chico: no la tiene</text>
+
+  <text x="620" y="42" class="t t-xs t-b t-m">LLAMADA · PIDE · QUIÉN CALIFICA</text>
+  <rect x="610" y="66" width="300" height="76" rx="10" class="caja"/>
+  <text x="624" y="90" class="t t-b">Héctor: sin Internet</text>
+  <text x="624" y="110" class="t t-s">pide: soporte</text>
+  <text x="624" y="130" class="t t-s k-apl t-b">4 agentes: Lucía, 2, 3 y 5</text>
+  <rect x="610" y="158" width="300" height="76" rx="10" class="caja"/>
+  <text x="624" y="182" class="t t-b">Farmacia Las Acacias (pyme)</text>
+  <text x="624" y="202" class="t t-s">pide: soporte + nivel 2</text>
+  <text x="624" y="222" class="t t-s k-warm t-b">1 agente: el 3</text>
+  <rect x="610" y="250" width="300" height="76" rx="10" class="caja"/>
+  <text x="624" y="274" class="t t-b">Cliente extranjero: su factura</text>
+  <text x="624" y="294" class="t t-s">pide: facturación + inglés</text>
+  <text x="624" y="314" class="t t-s k-warm t-b">1 agente: el 5</text>
+  <text x="760" y="364" text-anchor="middle" class="t t-s t-m">Cada habilidad que se suma</text>
+  <text x="760" y="380" text-anchor="middle" class="t t-s t-m">achica la lista de candidatos.</text>
+</svg></div><figcaption><b>La matriz de habilidades.</b> Filas: seis agentes de Contacto Uno. Columnas: cinco habilidades de la cola de Fibra Ejemplo (soporte técnico, ventas y facturación, retención, inglés y nivel 2 para clientes pyme). Un punto lleno marca que el agente tiene la habilidad. Abajo, cuántos agentes cubren cada columna: retención, inglés y nivel 2 tienen uno solo cada una, y eso las vuelve cuellos de botella. A la derecha, tres llamadas con las habilidades que piden y los agentes que pueden tomarlas: cuantas más habilidades pide una llamada, menos agentes califican.</figcaption></figure><div class="prose"><p>El enrutamiento por habilidades resuelve un problema y crea otro. Si cada combinación de habilidades se vuelve casi una cola aparte, el centro pierde la ventaja de tener muchos agentes juntos: tres colas de 15 agentes esperan más que una cola de 45 que atiende lo mismo. Los planificadores llaman a esto la <b>economía de escala</b> de las colas, y la vas a ver con números en la sección de Erlang C. Por eso conviene que muchos agentes tengan varias habilidades y que las combinaciones raras sean pocas.</p><p>El otro problema es más sutil: si el ACD le entrega una llamada común a la única agente que habla inglés, la próxima llamada en inglés no tendrá a nadie. Algunas plataformas lo evitan prefiriendo, para cada llamada, al agente disponible <b>con menos habilidades</b> que sirva, y guardando a los más versátiles para lo que solo ellos pueden atender. Pruébalo.</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Enrutador por habilidades</h3></div><p class="hint">Asigna habilidades a los seis agentes de la cola de Fibra Ejemplo tocando la tabla, elige una estrategia y aprieta «Repartir». Ocho llamadas llegan a la vez a las 9:00: mira quién atiende cada una, cuáles se quedan en cola y por qué. Después quítale el inglés a la única agente que lo tiene, o cambia a «el menos versátil primero», y mira qué cola se queda sin gente.</p><style>
+[id="05-lab-1"] .c5a-tab{overflow-x:auto}
+[id="05-lab-1"] .c5a-tab table{min-width:380px;font-size:.88rem}
+[id="05-lab-1"] .c5a-tab th,[id="05-lab-1"] .c5a-tab td{padding:5px 6px;text-align:center}
+[id="05-lab-1"] .c5a-tab th:first-child,[id="05-lab-1"] .c5a-tab td:first-child{text-align:left;white-space:nowrap}
+[id="05-lab-1"] .c5a-tab button{min-width:38px;padding:5px 6px;font-size:.8rem}
+[id="05-lab-1"] .c5a-tab small{display:block;color:var(--muted);font-weight:400;font-size:.75rem}
+[id="05-lab-1"] svg{min-width:540px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="05-lab-1"] .c5a-box{fill:var(--paper);stroke:var(--line);stroke-width:1.2}
+[id="05-lab-1"] .c5a-box.esp{fill:var(--warm-soft);stroke:var(--warm)}
+[id="05-lab-1"] .c5a-box.ag{fill:var(--accent-soft);stroke:var(--accent)}
+[id="05-lab-1"] .c5a-box.libre{fill:var(--paper);stroke:var(--line);stroke-dasharray:4 3}
+[id="05-lab-1"] .c5a-t{fill:var(--ink);font-size:12px}
+[id="05-lab-1"] .c5a-tb{fill:var(--ink);font-size:12px;font-weight:700}
+[id="05-lab-1"] .c5a-tm{fill:var(--muted);font-size:11px}
+[id="05-lab-1"] .c5a-tw{fill:var(--warm);font-size:11px;font-weight:700}
+[id="05-lab-1"] .c5a-ln{stroke:var(--accent);stroke-width:2;fill:none}
+[id="05-lab-1"] .c5a-pr{fill:var(--warm);font-size:11px;font-weight:700}
+</style>
+<div class="c5a-tab">
+  <table>
+    <thead><tr><th>Agente <small>libre desde</small></th><th>Sop<small>soporte</small></th><th>Vta<small>ventas y factura</small></th><th>Ret<small>retención</small></th><th>Ing<small>inglés</small></th><th>N2<small>pyme</small></th></tr></thead>
+    <tbody id="c5a-mat"></tbody>
+  </table>
+</div>
+<div class="btns" role="group" aria-label="Estrategia de distribución">
+  <button type="button" data-c5a="idle" aria-pressed="true">El que lleva más tiempo libre</button>
+  <button type="button" data-c5a="rr" aria-pressed="false">Por turno</button>
+  <button type="button" data-c5a="vers" aria-pressed="false">El menos versátil primero</button>
+</div>
+<div class="btns"><button type="button" class="primary" id="c5a-go">Repartir</button><button type="button" id="c5a-reset">Volver a las habilidades iniciales</button></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="c5a-g" viewBox="0 0 640 344" role="img" aria-label="Ocho llamadas a la izquierda y seis agentes a la derecha, unidas por una línea cuando el agente atiende la llamada"></svg></div>
+<div class="readout texto" id="c5a-out" aria-live="polite"></div>
+<p class="hint">Las llamadas de prioridad alta (marcadas con ▲) se reparten primero; entre iguales, por orden de llegada. Cada agente atiende una llamada; las demás esperan en cola al próximo agente con todas las habilidades que piden.</p></div></section>
+<section><h2>Prioridades, desbordes y colas virtuales con devolución de la llamada</h2><div class="prose"><p>Una cola no es siempre «el primero que llega es el primero que se atiende». El ACD tiene tres herramientas para cambiar ese orden o para evitar que la espera se vuelva eterna.</p><p><b>Prioridades.</b> Cada llamada entra con un número de <b>prioridad</b> (<i>priority</i>). El ACD atiende primero las de prioridad más alta y, entre iguales, la más antigua. En Banco Ejemplo, un bloqueo de tarjeta por robo tiene más prioridad que una consulta de saldo: cada minuto que la tarjeta sigue activa es dinero que el estafador puede gastar. En Fibra Ejemplo, un cliente pyme con contrato de nivel de servicio pasa antes que un cliente hogar. La prioridad se puede subir con el tiempo («si espera más de 3 minutos, súbele un punto») para que las llamadas comunes no esperen para siempre detrás de las urgentes.</p><p><b>Desbordes</b> (<i>overflow</i>). Cuando una llamada espera más de un tiempo dado, el ACD amplía la búsqueda: primero a los agentes de la misma cola con menos nivel, luego a otra cola con habilidades parecidas, y en último caso a otro sitio o a otro centro de contacto (el <a href="13-seguridad-cumplimiento-y-continuidad.html">capítulo 13</a> cuenta el desborde entre sitios). El desborde también puede ser por cantidad: si hay más de 20 llamadas esperando, las nuevas van al grupo de refuerzo. Mónica tiene configurado que, si la cola de Fibra Ejemplo pasa de 60 segundos de espera, las llamadas de soporte se ofrezcan también a los agentes de facturación que tienen soporte como segunda habilidad.</p><p><b>Colas virtuales con devolución de la llamada</b> (<i>virtual hold</i> o <i>callback</i>). En lugar de dejar al cliente con música, el IVR le dice: «Su tiempo de espera estimado es de 8 minutos. Si prefiere, marque 1 y lo llamaremos cuando llegue su turno, sin perder su lugar». El cliente cuelga, pero su lugar en la cola se mantiene. Cuando le toca, el sistema hace la llamada saliente y lo conecta con un agente. Al cliente le ahorra la música; al centro le baja el abandono y le alivia las troncales, porque no hay una llamada ocupando un canal mientras espera (el capítulo 3 cuenta cuántos canales caben a la vez).</p><p>Para que funcione bien hay tres detalles. El primero, <b>estimar bien la espera</b>: si el IVR dice «8 minutos» y lo llaman a los 25, el cliente queda peor que si hubiera esperado. El segundo, <b>cuándo marcar</b>: lo normal es llamar un poco antes de que haya un agente libre y conectar al agente apenas contesta el cliente. El tercero, <b>qué hacer si no contesta</b>: reintentar una o dos veces y dejar registro.</p></div><figure class="fig fig-flujo" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 940 540" style="min-width:760px" role="img" aria-label="Flujo de la cola virtual con devolución de la llamada entre el cliente, la plataforma con IVR y ACD, y el agente: el cliente llama y entra a la cola; el IVR le anuncia la espera estimada y le ofrece que lo llamen; el cliente marca 1, confirma su número y cuelga, y su lugar se mantiene; cuando falta poco para su turno, el ACD reserva al próximo agente libre; la plataforma llama al cliente; cuando contesta, lo une con el agente, que ve en pantalla que es una devolución. A la derecha, cuándo se ocupa un canal de troncal: mientras el cliente espera colgado, ninguno">
+  <defs>
+    <marker id="c54-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="c54-ft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <symbol id="c54-per" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g></symbol>
+    <symbol id="c54-srv" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M8 6.5h.01M8 17.5h.01M12 6.5h5M12 17.5h5"/></g></symbol>
+    <symbol id="c54-ag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="4"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/><path d="M6 10a6 6 0 0 1 12 0"/><path d="M18 10v2.5"/></g></symbol>
+  </defs>
+
+  <rect x="40" y="14" width="180" height="56" rx="10" class="caja"/><use href="#c54-per" x="52" y="26" width="32" height="32" class="ico"/>
+  <text x="92" y="38" class="t t-b">Cliente</text><text x="92" y="56" class="t t-s t-m">su teléfono</text>
+  <rect x="300" y="14" width="200" height="56" rx="10" class="c-apl"/><use href="#c54-srv" x="312" y="26" width="32" height="32" class="ico"/>
+  <text x="352" y="38" class="t t-b">Plataforma</text><text x="352" y="56" class="t t-s">IVR y ACD</text>
+  <rect x="560" y="14" width="180" height="56" rx="10" class="caja"/><use href="#c54-ag" x="572" y="26" width="32" height="32" class="ico"/>
+  <text x="612" y="38" class="t t-b">Agente</text><text x="612" y="56" class="t t-s t-m">su puesto</text>
+  <line x1="130" y1="70" x2="130" y2="500" class="vida"/>
+  <line x1="400" y1="70" x2="400" y2="500" class="vida"/>
+  <line x1="650" y1="70" x2="650" y2="500" class="vida"/>
+
+  <line x1="130" y1="112" x2="398" y2="114" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#c54-ft)"/>
+  <text x="140" y="104" class="t t-s">① llama y entra a la cola</text>
+  <line x1="400" y1="160" x2="132" y2="162" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c54-fa)"/>
+  <text x="150" y="152" class="t t-s">② «espera estimada: 8 min; marque 1</text>
+  <text x="150" y="182" class="t t-s">y lo llamamos sin perder su lugar»</text>
+  <line x1="130" y1="218" x2="398" y2="220" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c54-fa)"/>
+  <text x="140" y="210" class="t t-s">③ marca 1, confirma su número y cuelga</text>
+  <rect x="330" y="236" width="140" height="44" rx="8" class="caja" style="stroke-dasharray:4 3"/>
+  <text x="400" y="254" text-anchor="middle" class="t t-s t-b">su lugar sigue</text><text x="400" y="270" text-anchor="middle" class="t t-s">en la cola</text>
+
+  <line x1="400" y1="318" x2="648" y2="320" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#c54-fa)"/>
+  <text x="410" y="310" class="t t-s">④ llega su turno: reserva al agente</text>
+  <line x1="400" y1="370" x2="132" y2="372" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#c54-ft)"/>
+  <text x="150" y="362" class="t t-s">⑤ la plataforma llama al cliente</text>
+  <line x1="130" y1="420" x2="398" y2="422" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#c54-ft)"/>
+  <text x="140" y="412" class="t t-s">el cliente contesta</text>
+  <line x1="400" y1="464" x2="648" y2="466" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#c54-fa)"/>
+  <text x="410" y="456" class="t t-s">⑥ los une: «es una devolución»</text>
+
+  
+  <text x="780" y="98" class="t t-xs t-b t-m">CANAL DE TRONCAL</text>
+  <g class="t t-xs t-b">
+    <path d="M770 108v118" class="ln s-tra" style="stroke-width:3"/><text x="782" y="150" class="k-tra">OCUPADO</text><text x="782" y="164" class="t-m">el cliente oye el IVR</text>
+    <path d="M770 236v118" class="ln ln-d" style="stroke-width:3"/><text x="782" y="280" class="t-m">LIBRE</text><text x="782" y="294" class="t-m">el cliente espera</text><text x="782" y="308" class="t-m">colgado</text>
+    <path d="M770 364v120" class="ln s-tra" style="stroke-width:3"/><text x="782" y="414" class="k-tra">OCUPADO</text><text x="782" y="428" class="t-m">llamada saliente</text><text x="782" y="442" class="t-m">y conversación</text>
+  </g>
+  <text x="470" y="528" text-anchor="middle" class="t t-s t-m">Violeta: voz por la red telefónica. Rosado: decisiones de la plataforma. Línea punteada: aviso interno, sin voz.</text>
+</svg></div><figcaption><b>La cola virtual con devolución de la llamada.</b> Tres participantes: el cliente, la plataforma (IVR y ACD) y el agente; el tiempo corre hacia abajo. ① El cliente llama y entra a la cola. ② El IVR le anuncia la espera estimada y le ofrece que lo llamen. ③ El cliente marca 1, confirma su número y cuelga: la llamada se libera, pero su lugar sigue en la cola. ④ Cuando falta poco para su turno, el ACD reserva al próximo agente libre. ⑤ La plataforma llama al cliente. ⑥ Cuando contesta, lo une con el agente, que ya ve en pantalla que es una devolución. A la derecha, qué ocupa un canal de troncal en cada fase: mientras el cliente espera colgado, ninguno.</figcaption></figure></section>
+<section><h2>Por qué la espera crece de golpe: carga, ocupación y Erlang C</h2><div class="prose"><p>Esta es la parte del capítulo que más sorprende a quienes no trabajan en un centro de contacto. Tiene tres ideas.</p><h3>Carga: cuánto trabajo llega</h3><p>La <b>carga</b> o <b>tráfico</b> se mide en <b>erlangs</b>, una unidad que lleva el nombre de Agner Krarup Erlang, el ingeniero danés que a principios del siglo XX estudió cuántas líneas necesitaba una central de Copenhague. Un erlang es una línea (o un agente) ocupada todo el tiempo. La cuenta es:</p><p><b>tráfico (erlangs) = llamadas por hora × duración media de atención en segundos ÷ 3.600</b></p><p>La duración media es el <b>AHT</b> (<i>Average Handle Time</i>, tiempo medio de atención): conversación, más la espera en que el agente pone al cliente en silencio, más el trabajo posterior. En la cola de Fibra Ejemplo, el lunes entre las 9:00 y las 9:30 llegan 420 llamadas por hora (210 en la media hora) y el AHT es de 320 segundos: 240 de conversación, 20 de espera y 60 de trabajo posterior. El tráfico es 420 × 320 ÷ 3.600 = <b>37,3 erlangs</b>. Quiere decir que, en promedio, hay trabajo para tener a 37,3 personas hablando sin parar.</p><h3>Ocupación: qué tan llenos están los agentes</h3><p>Si pones exactamente 38 agentes, no alcanza. Las llamadas no llegan parejas: llegan al azar, a veces tres en el mismo segundo y a veces ninguna durante medio minuto. Los agentes que sobran en los ratos tranquilos no pueden guardar ese tiempo para los ratos de mucha demanda. La <b>ocupación</b> (<i>occupancy</i>) es la parte del tiempo en que los agentes están atendiendo: tráfico ÷ agentes. Con 43 agentes es 37,3 ÷ 43 = 87 %.</p><h3>Erlang C: la fórmula de la espera</h3><p>Erlang dejó también la fórmula que dice qué pasa con la espera. Se llama <b>Erlang C</b> y supone que las llamadas llegan al azar, que nadie cuelga mientras espera y que todas las que esperan son atendidas en orden. Con el tráfico y el número de agentes calcula la probabilidad de que una llamada tenga que esperar; con eso y el AHT salen el <b>nivel de servicio</b> (<i>service level</i>), la parte de las llamadas atendidas antes de un tiempo meta, y la <b>espera media</b>, que las métricas llaman <b>ASA</b> (<i>Average Speed of Answer</i>, velocidad media de respuesta). La fórmula se ve complicada, pero cualquier hoja de cálculo o calculadora de Erlang la resuelve, y el laboratorio de abajo la usa tal cual. La versión completa, con sus supuestos, está en <a href="https://aaramirez.github.io/investigacion-de-operaciones/temario.html" target="_blank" rel="noopener">Investigación de operaciones</a>.</p><p>El objetivo de Contacto Uno para Fibra Ejemplo es el clásico <b>80/20</b>: el 80 % de las llamadas atendidas en 20 segundos o menos. Con 37,3 erlangs, Erlang C da esto:</p><div class="tbl"><table><thead><tr><th>Agentes</th><th>Ocupación</th><th>Esperan algo</th><th>Atendidas en 20 s</th><th>Espera media</th></tr></thead><tbody><tr><td>40</td><td>93 %</td><td>57 %</td><td>51,7 %</td><td>68,5 s</td></tr><tr><td>41</td><td>91 %</td><td>45 %</td><td>64,0 %</td><td>39,5 s</td></tr><tr><td>42</td><td>89 %</td><td>36 %</td><td>73,4 %</td><td>24,4 s</td></tr><tr><td><b>43</b></td><td><b>87 %</b></td><td><b>28 %</b></td><td><b>80,7 %</b></td><td><b>15,6 s</b></td></tr><tr><td>44</td><td>85 %</td><td>21 %</td><td>86,1 %</td><td>10,1 s</td></tr><tr><td>46</td><td>81 %</td><td>12 %</td><td>93,1 %</td><td>4,4 s</td></tr></tbody></table></div><p>Mira la columna de la espera. De 46 a 44 agentes, la espera media sube unos 6 segundos. De 43 a 42, sube 9. De 41 a 40, casi 30. Y con 38 agentes, apenas por encima de los 37,3 erlangs, la espera media pasaría de 7 minutos y la cola no pararía de crecer. <b>Cerca del límite, cada agente que falta pesa más que el anterior.</b> Por eso Sergio, el analista de fuerza de trabajo, planifica 43 agentes para esa media hora y no 40: con 42 ya no se cumple el 80/20, y si dos agentes se van al baño a la vez, la cola lo nota en un minuto.</p></div><figure class="fig fig-comparacion" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 500" style="min-width:740px" role="img" aria-label="Gráfico de barras de la espera media según los agentes conectados en la cola de Fibra Ejemplo con 37,3 erlangs: con 48 agentes 1,9 segundos; 47, 2,9; 46, 4,4; 45, 6,7; 44, 10,1; 43, 15,6; 42, 24,4; 41, 39,5; 40, 68,5; y 39, 136,4 segundos. Las barras desde 43 agentes cumplen el 80 por ciento en 20 segundos; las de 42 o menos no. Debajo de cada barra, la ocupación, de 78 a 96 por ciento">
+<line x1="70" y1="400" x2="870" y2="400" class="ln"/>
+<line x1="70" y1="400.0" x2="870" y2="400.0" class="ln ln-d" style="stroke:var(--line)"/><text x="62" y="404.0" text-anchor="end" class="t t-s t-m">0 s</text>
+<line x1="70" y1="320.0" x2="870" y2="320.0" class="ln ln-d" style="stroke:var(--line)"/><text x="62" y="324.0" text-anchor="end" class="t t-s t-m">35 s</text>
+<line x1="70" y1="240.0" x2="870" y2="240.0" class="ln ln-d" style="stroke:var(--line)"/><text x="62" y="244.0" text-anchor="end" class="t t-s t-m">70 s</text>
+<line x1="70" y1="160.0" x2="870" y2="160.0" class="ln ln-d" style="stroke:var(--line)"/><text x="62" y="164.0" text-anchor="end" class="t t-s t-m">105 s</text>
+<line x1="70" y1="80.0" x2="870" y2="80.0" class="ln ln-d" style="stroke:var(--line)"/><text x="62" y="84.0" text-anchor="end" class="t t-s t-m">140 s</text>
+<text x="20" y="40" class="t t-xs t-b t-m">ESPERA MEDIA (ASA) · 420 LLAMADAS POR HORA · AHT 320 S · 37,3 ERLANGS</text>
+<rect x="94" y="88.2" width="50" height="311.8" rx="3" class="c-apl"/>
+<text x="119" y="80.2" text-anchor="middle" class="t t-s t-b t-mono">136,4 s</text>
+<text x="119" y="420" text-anchor="middle" class="t t-b">39</text>
+<text x="119" y="438" text-anchor="middle" class="t t-s t-m">96 %</text>
+<rect x="172" y="243.5" width="50" height="156.5" rx="3" class="c-apl"/>
+<text x="197" y="235.5" text-anchor="middle" class="t t-s t-b t-mono">68,5 s</text>
+<text x="197" y="420" text-anchor="middle" class="t t-b">40</text>
+<text x="197" y="438" text-anchor="middle" class="t t-s t-m">93 %</text>
+<rect x="250" y="309.6" width="50" height="90.4" rx="3" class="c-apl"/>
+<text x="275" y="301.6" text-anchor="middle" class="t t-s t-b t-mono">39,5 s</text>
+<text x="275" y="420" text-anchor="middle" class="t t-b">41</text>
+<text x="275" y="438" text-anchor="middle" class="t t-s t-m">91 %</text>
+<rect x="328" y="344.3" width="50" height="55.7" rx="3" class="c-apl"/>
+<text x="353" y="336.3" text-anchor="middle" class="t t-s t-b t-mono">24,4 s</text>
+<text x="353" y="420" text-anchor="middle" class="t t-b">42</text>
+<text x="353" y="438" text-anchor="middle" class="t t-s t-m">89 %</text>
+<rect x="406" y="364.4" width="50" height="35.6" rx="3" class="c-enl"/>
+<text x="431" y="356.4" text-anchor="middle" class="t t-s t-b t-mono">15,6 s</text>
+<text x="431" y="420" text-anchor="middle" class="t t-b">43</text>
+<text x="431" y="438" text-anchor="middle" class="t t-s t-m">87 %</text>
+<rect x="484" y="376.8" width="50" height="23.2" rx="3" class="c-enl"/>
+<text x="509" y="368.8" text-anchor="middle" class="t t-s t-b t-mono">10,1 s</text>
+<text x="509" y="420" text-anchor="middle" class="t t-b">44</text>
+<text x="509" y="438" text-anchor="middle" class="t t-s t-m">85 %</text>
+<rect x="562" y="384.8" width="50" height="15.2" rx="3" class="c-enl"/>
+<text x="587" y="376.8" text-anchor="middle" class="t t-s t-b t-mono">6,7 s</text>
+<text x="587" y="420" text-anchor="middle" class="t t-b">45</text>
+<text x="587" y="438" text-anchor="middle" class="t t-s t-m">83 %</text>
+<rect x="640" y="390.0" width="50" height="10.0" rx="3" class="c-enl"/>
+<text x="665" y="382.0" text-anchor="middle" class="t t-s t-b t-mono">4,4 s</text>
+<text x="665" y="420" text-anchor="middle" class="t t-b">46</text>
+<text x="665" y="438" text-anchor="middle" class="t t-s t-m">81 %</text>
+<rect x="718" y="393.4" width="50" height="6.6" rx="3" class="c-enl"/>
+<text x="743" y="385.4" text-anchor="middle" class="t t-s t-b t-mono">2,9 s</text>
+<text x="743" y="420" text-anchor="middle" class="t t-b">47</text>
+<text x="743" y="438" text-anchor="middle" class="t t-s t-m">79 %</text>
+<rect x="796" y="395.7" width="50" height="4.3" rx="3" class="c-enl"/>
+<text x="821" y="387.7" text-anchor="middle" class="t t-s t-b t-mono">1,9 s</text>
+<text x="821" y="420" text-anchor="middle" class="t t-b">48</text>
+<text x="821" y="438" text-anchor="middle" class="t t-s t-m">78 %</text>
+<line x1="431" y1="120" x2="431" y2="340" class="ln s-enl" style="stroke-dasharray:5 4;stroke-width:1.6"/>
+<text x="440" y="132" class="t t-s t-b k-enl">43 agentes: el plan</text><text x="440" y="148" class="t t-s k-enl">80,7 % en 20 s · 87 % de ocupación</text>
+<line x1="353" y1="170" x2="353" y2="320" class="ln s-apl" style="stroke-dasharray:5 4;stroke-width:1.6"/>
+<text x="344" y="182" text-anchor="end" class="t t-s t-b k-apl">42 agentes</text><text x="344" y="198" text-anchor="end" class="t t-s k-apl">73,4 % en 20 s</text>
+<text x="470" y="462" text-anchor="middle" class="t t-s t-m">agentes conectados (arriba) y ocupación (abajo)</text>
+<text x="470" y="484" text-anchor="middle" class="t t-s t-m">Verde: cumple 80 % en 20 s. Rosado: no cumple. Con 38 agentes la espera pasaría de 7 minutos.</text>
+</svg></div><figcaption><b>La curva del palo de hockey.</b> Eje horizontal: agentes conectados en la cola de Fibra Ejemplo, de 39 a 48, con 37,3 erlangs de tráfico. Barras: espera media en segundos según Erlang C; sobre cada barra, la ocupación. A la derecha la curva es casi plana (de 48 a 44 agentes la espera apenas pasa de 2 a 10 segundos); a la izquierda se dispara (con 39 agentes, 136 segundos). Una línea marca los 43 agentes del plan (80,7 % en 20 s) y otra, los 42 con los que ya no se cumple el objetivo.</figcaption></figure><div class="prose"><p>La misma fórmula explica la economía de escala. En la cola del banco, el domingo entre las 22:00 y las 22:30 llegan 60 llamadas por hora con un AHT de 240 segundos: 4 erlangs. Para el 80/20 hacen falta <b>7 agentes</b>, con una ocupación de solo 57 % (89,5 % en 20 s y 10,8 s de espera media). Con 6 agentes cae a 75,9 % y 34,2 s. Una cola chica necesita mucho más margen que una grande: en la de Fibra Ejemplo, los agentes están ocupados el 87 % del tiempo; en la del banco de noche, poco más de la mitad. Por eso juntar colas parecidas ahorra gente, y separarlas por habilidades raras la gasta.</p></div><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La cola que se llena</h3></div><p class="hint">Mueve las llamadas por hora, el AHT y el número de agentes, y mira con Erlang C cómo cambian la espera, el nivel de servicio y el abandono estimado. Empieza con la cola de Fibra Ejemplo del lunes a las 9:00 (420 llamadas, 320 s, 43 agentes) y quita un agente; después prueba los otros dos escenarios. Fíjate en lo que pasa cuando la ocupación pasa de 85 %.</p><style>
+[id="05-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="05-lab-2"] .c5b-eje{stroke:var(--line);stroke-width:1}
+[id="05-lab-2"] .c5b-gr{stroke:var(--grid);stroke-width:1;stroke-dasharray:2 4}
+[id="05-lab-2"] .c5b-tx{fill:var(--muted);font-size:12px}
+[id="05-lab-2"] .c5b-tv{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="05-lab-2"] .c5b-bar{fill:var(--grid)}
+[id="05-lab-2"] .c5b-bar.ok{fill:var(--good)}
+[id="05-lab-2"] .c5b-bar.mal{fill:var(--warm)}
+[id="05-lab-2"] .c5b-bar.sel{stroke:var(--ink);stroke-width:2}
+[id="05-lab-2"] .c5b-sl{fill:none;stroke:var(--accent);stroke-width:2.5}
+[id="05-lab-2"] .c5b-dot{fill:var(--accent)}
+[id="05-lab-2"] .c5b-meta{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:6 4}
+[id="05-lab-2"] .c5b-mt{fill:var(--accent);font-size:11px;font-weight:600}
+[id="05-lab-2"] .c5b-ley{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 .84rem var(--f-display);color:var(--muted)}
+[id="05-lab-2"] .c5b-ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<div class="btns" role="group" aria-label="Escenarios">
+  <button type="button" data-c5b="fibra" aria-pressed="true">Fibra Ejemplo, lunes 9:00</button>
+  <button type="button" data-c5b="falla" aria-pressed="false">Fibra Ejemplo, falla masiva grande a las 11:00</button>
+  <button type="button" data-c5b="banco" aria-pressed="false">Banco Ejemplo, domingo 22:00</button>
+</div>
+<div class="ctls">
+  <label class="ctl">Llamadas por hora <output id="c5b-lv">420</output><input type="range" id="c5b-l" min="20" max="1200" step="10" value="420" aria-label="Llamadas por hora"></label>
+  <label class="ctl">AHT (duración media de atención) <output id="c5b-hv">320 s</output><input type="range" id="c5b-h" min="60" max="900" step="10" value="320" aria-label="Tiempo medio de atención en segundos"></label>
+  <label class="ctl">Agentes conectados <output id="c5b-nv">43</output><input type="range" id="c5b-n" min="1" max="140" step="1" value="43" aria-label="Número de agentes conectados"></label>
+  <label class="ctl">Paciencia media del cliente <output id="c5b-pv">3 min</output><input type="range" id="c5b-p" min="30" max="600" step="30" value="180" aria-label="Paciencia media del cliente en segundos"></label>
+</div>
+<div class="btns"><button type="button" id="c5b-menos">− 1 agente</button><button type="button" id="c5b-mas">+ 1 agente</button><button type="button" id="c5b-justo">Poner los agentes para 80/20</button></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="c5b-g" viewBox="0 0 640 270" role="img" aria-label="Espera media y nivel de servicio según el número de agentes"></svg></div>
+<div class="c5b-ley" aria-hidden="true"><span><i style="background:var(--good)"></i>espera media, cumple 80/20</span><span><i style="background:var(--warm)"></i>espera media, no cumple</span><span><i style="background:var(--accent)"></i>atendidas en 20 s (escala de la derecha)</span></div>
+<div class="readout" id="c5b-out" aria-live="polite"></div>
+<p class="hint">Erlang C estándar con objetivo de 20 segundos: nivel de servicio = 1 − C·e^(−(N−A)·20/AHT) y espera media = C·AHT/(N−A). El abandono es una estimación con paciencia repartida al azar alrededor de la media; Erlang C supone que nadie cuelga.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Calcula la cola de Fibra Ejemplo con una calculadora pública</h3></div><p>Vas a usar una calculadora de Erlang C gratuita, sin registro, y a comparar su resultado con el de este capítulo.</p><ol class="steps"><li><span>Abre la calculadora de Erlang de Call Centre Helper: <code>https://www.callcentrehelper.com/tools/erlang-calculator/</code>.</span></li><li><span>Carga los datos de la media hora de las 9:00: 210 llamadas en un intervalo de 30 minutos, AHT de 320 segundos, objetivo del 80 % en 20 segundos. Si la calculadora pide reductores (<i>shrinkage</i>), pon 0 % para comparar con la tabla.</span></li><li><span>Anota cuántos agentes recomienda, el nivel de servicio, la espera media (ASA) y la ocupación.</span></li><li><span>Repite con 900 llamadas por hora (450 en la media hora) y con los datos del banco: 30 llamadas en media hora y 240 segundos.</span></li></ol><p><b>Qué observar:</b> la calculadora debe recomendar 43 agentes para la primera cola, con un nivel de servicio cercano al 80,7 % y una espera media de unos 16 segundos, y 7 para la del banco. Si pones reductores, el número sube: la calculadora suma los agentes que estarán en descanso, en formación o ausentes, que es lo que hace Sergio en el <a href="08-gestion-de-la-fuerza-de-trabajo.html">capítulo 8</a>. Fíjate también en que las llamadas se multiplican por 2,14 (de 420 a 900 por hora) y los agentes, solo por 2,05 (de 43 a 88), mientras la ocupación sube del 87 al 91 %. Es la economía de escala de la sección.</p></div></section>
+<section><h2>Abandono y paciencia del cliente</h2><div class="prose"><p>Erlang C supone que nadie cuelga. En la vida real, la gente cuelga. Se le llama <b>abandono</b> (<i>abandonment</i>): la llamada que entra a la cola y termina antes de que la atiendan. La <b>tasa de abandono</b> es la parte de las llamadas que abandonan y es, junto con el nivel de servicio, el número que más mira una supervisora como Mónica.</p><p>Cada cliente tiene una <b>paciencia</b> distinta: cuánto está dispuesto a esperar antes de colgar. Depende del motivo (quien llama por un robo de tarjeta espera mucho más que quien pregunta un saldo), de si ya sabe que hay una falla, de lo que le dijeron los mensajes de espera y de si tiene alternativas. Por eso se miden dos cosas:</p><ul><li><b>El abandono corto</b>: las llamadas que cuelgan en los primeros 5 o 10 segundos. Muchas son números equivocados o clientes que oyeron en el IVR lo que necesitaban. Muchos centros las restan del abandono para no castigar a la cola por ellas.</li><li><b>El abandono por espera</b>: el que crece cuando la cola se llena. Ese es el que importa, porque cada cliente que abandona suele volver a llamar, con más enojo y quizá por otro canal.</li></ul><p>Si la paciencia se reparte al azar alrededor de un promedio, se puede estimar el abandono a partir de la espera que da Erlang C. El laboratorio de la sección anterior lo hace con una paciencia media de 3 minutos: con 43 agentes estima un 6,6 % de abandono; con 42, cerca del 10 %. Es una aproximación, porque los que cuelgan alivian la cola para los que se quedan; el modelo que lo tiene en cuenta se llama <b>Erlang A</b> (la A es de <i>abandonment</i>) y es el que usan las herramientas de planificación más finas.</p><p>El abandono tiene además un efecto que engaña: <b>cuando la cola se llena, los que cuelgan hacen que la espera de los demás parezca mejor de lo que es.</b> Un nivel de servicio que «mejora» mientras sube el abandono no es una buena noticia. Por eso el capítulo 11 propone mirar siempre esas dos métricas juntas.</p><p>Hay tres cosas que bajan el abandono sin poner más agentes: <b>decir la verdad sobre la espera</b> (anunciar la posición o el tiempo estimado ayuda a que el cliente decida a tiempo, en lugar de colgar a los tres minutos frustrado), <b>ofrecer la devolución de la llamada</b> de la sección anterior, y <b>resolver en el IVR</b> lo que se puede, como el aviso de falla masiva que escuchó Héctor: cada cliente que ya sabe que hay una cuadrilla trabajando y cuelga contento es una llamada menos en la cola.</p></div><div class="caso"><b>Un caso real</b><p>Un centro de contacto de la región que atendía a un operador de fibra tenía su cola de soporte con los agentes justos para el 80/20 en un día normal. Cuando hubo un corte grande un lunes por la mañana, las llamadas se triplicaron en veinte minutos; la espera pasó de segundos a más de diez minutos y el abandono superó el 40 %. Lo que más ayudó no fueron los agentes que se sumaron desde otras colas, sino dos cambios en el IVR: anunciar la falla por zona apenas el centro de operaciones la confirmó y ofrecer la devolución de la llamada cuando la espera estimada pasaba de cinco minutos. Después crearon un procedimiento: con cada falla masiva confirmada, el aviso en el IVR se activa en menos de diez minutos.</p></div><div class="ml"><b>En la práctica</b><p>Cuando una supervisora mira el tablero de su cola, las tres preguntas que se hace son estas: ¿cuántas llamadas esperan y desde hace cuánto la más vieja?, ¿cuántos agentes están disponibles, en llamada y en pausa?, ¿cómo vamos en la media hora contra el 80/20? Si la llamada más vieja pasa de un minuto, Mónica no espera al reporte del día: pide que los agentes en trabajo posterior lo terminen, posterga una formación o activa el desborde. Con 43 agentes y 37,3 erlangs, dos agentes en pausa no planificada ya bastan para pasar del 80 % al 64 %.</p></div><div class="prose"><p>Volvamos a Héctor. A las 9:00 había seis llamadas antes que él. El ACD le dio prioridad normal, lo puso en la cola de soporte de Fibra Ejemplo y, a los 16 segundos, cuando Lucía terminó su trabajo posterior y era la agente con más tiempo libre entre las que tenían la habilidad de soporte, le entregó la llamada. En ese mismo instante, la pantalla de Lucía empezó a llenarse con los datos de Héctor, la falla de su zona y el estado de su ONT. Cómo se llena esa pantalla es el tema del <a href="06-cti-y-ficha-del-cliente.html">capítulo 6</a>.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué tres datos necesita el ACD para decidir a quién entregar una llamada?</summary><p>La cola a la que va (que sale del número marcado y del IVR), las habilidades y la prioridad que pide la llamada, y qué agentes están disponibles con esas habilidades; con varios candidatos, la estrategia decide.</p></details><details><summary>¿Qué diferencia hay entre la estrategia «el que lleva más tiempo libre» y «por turno»?</summary><p>La primera elige al agente que lleva más tiempo sin llamada, con lo que reparte el descanso; la segunda sigue un orden fijo aunque el siguiente acabe de colgar.</p></details><details><summary>Llegan 600 llamadas por hora con un AHT de 300 segundos. ¿Cuál es el tráfico?</summary><p>600 × 300 ÷ 3.600 = 50 erlangs.</p></details><details><summary>Con 37,3 erlangs, ¿por qué no alcanza con 38 agentes?</summary><p>Porque las llamadas llegan al azar: con una ocupación del 98 % casi no queda margen para los picos, la espera media pasa de 7 minutos y la cola no se vacía.</p></details><details><summary>¿Qué ventaja tiene la cola virtual con devolución de la llamada para el centro, además de la del cliente?</summary><p>Baja el abandono y libera canales de troncal, porque el cliente no ocupa una línea mientras espera.</p></details><details><summary>Si el nivel de servicio mejora pero el abandono sube, ¿por qué no es buena noticia?</summary><p>Porque los clientes que cuelgan sacan de la cola las esperas más largas: la cola parece más rápida porque se fueron los que más esperaban.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un proceso de Poisson y por qué se usa para describir cómo llegan las llamadas?<small>Pista: busca «proceso de Poisson llegadas aleatorias».</small></li><li>¿Qué es Erlang B, en qué se diferencia de Erlang C y por qué se usa para las troncales?<small>Pista: busca «Erlang B fórmula de bloqueo».</small></li><li>¿Cómo funciona el modelo Erlang A y qué datos de paciencia necesita?<small>Pista: busca «Erlang A modelo de Palm abandono».</small></li><li>¿Por qué algunos centros usan objetivos como 90/10 o 70/30 en lugar de 80/20, y quién los decide?<small>Pista: busca «service level objective call center 80/20 origen».</small></li><li>¿Qué es el enrutamiento predictivo o por emparejamiento (<i>predictive behavioral routing</i>) y qué datos usa?<small>Pista: busca «predictive routing contact center».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://es.wikipedia.org/wiki/Erlang_(unidad)" target="_blank" rel="noopener">Erlang (unidad) y las fórmulas de Erlang B y C (Wikipedia) <small>lectura</small></a><a class="vid" href="https://www.callcentrehelper.com/tools/erlang-calculator/" target="_blank" rel="noopener">Calculadora de Erlang C de Call Centre Helper (inglés) <small>herramienta</small></a><a class="vid" href="https://docs.aws.amazon.com/connect/latest/adminguide/routing-profiles.html" target="_blank" rel="noopener">Perfiles de enrutamiento en Amazon Connect (inglés) <small>referencia</small></a><a class="vid" href="https://www.twilio.com/docs/taskrouter" target="_blank" rel="noopener">TaskRouter de Twilio: enrutamiento por habilidades como servicio (inglés) <small>referencia</small></a><a class="vid" href="https://aaramirez.github.io/investigacion-de-operaciones/temario.html" target="_blank" rel="noopener">Investigación de operaciones: la teoría de colas a fondo <small>curso</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const box=document.getElementById('05-lab-1');
+  const SK=['Sop','Vta','Ret','Ing','N2'];
+  const SKL=['soporte técnico','ventas y facturación','retención','inglés','nivel 2 (pyme)'];
+  const AG0=[
+    {n:'Lucía',libre:70,s:[1,1,0,0,0]},
+    {n:'Agente 2',libre:40,s:[1,0,0,0,0]},
+    {n:'Agente 3',libre:15,s:[1,0,0,0,1]},
+    {n:'Agente 4',libre:60,s:[0,1,1,0,0]},
+    {n:'Agente 5',libre:50,s:[1,1,0,1,0]},
+    {n:'Agente 6',libre:25,s:[0,1,0,0,0]}];
+  const CALLS=[
+    {n:'Héctor: sin Internet',req:[0],p:0},
+    {n:'Cliente: sin Internet',req:[0],p:0},
+    {n:'Cliente: cambio a 500 megas',req:[1],p:0},
+    {n:'Cliente: quiere dar de baja',req:[2],p:1},
+    {n:'Farmacia Las Acacias (pyme)',req:[0,4],p:1},
+    {n:'Cliente extranjero: factura',req:[1,3],p:0},
+    {n:'Cliente: Wi-Fi lento',req:[0],p:0},
+    {n:'Cliente: duda con su factura',req:[1],p:0}];
+  let AG=AG0.map(a=>({n:a.n,libre:a.libre,s:a.s.slice()})), est='idle';
+  function mat(){
+    let h='';
+    AG.forEach((a,i)=>{h+='<tr><td>'+a.n+'<small>'+a.libre+' s</small></td>';
+      a.s.forEach((v,j)=>{h+='<td><button type="button" data-a="'+i+'" data-s="'+j+'" aria-pressed="'+(v?'true':'false')+'" aria-label="'+a.n+': '+SKL[j]+'">'+(v?'●':'·')+'</button></td>';});
+      h+='</tr>';});
+    $('#c5a-mat').innerHTML=h;
+    $('#c5a-mat').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const a=+b.dataset.a,s=+b.dataset.s;AG[a].s[s]=AG[a].s[s]?0:1;mat();repartir();}));
+  }
+  function repartir(){
+    const orden=CALLS.map((c,i)=>i).sort((x,y)=>CALLS[y].p-CALLS[x].p||x-y);
+    const usado=AG.map(()=>false), asig=CALLS.map(()=>-1);
+    let ptr=0;
+    orden.forEach(ci=>{
+      const c=CALLS[ci];
+      const cand=AG.map((a,i)=>i).filter(i=>!usado[i]&&c.req.every(r=>AG[i].s[r]));
+      if(!cand.length)return;
+      let pick;
+      if(est==='idle'){pick=cand.sort((x,y)=>AG[y].libre-AG[x].libre)[0];}
+      else if(est==='rr'){for(let k=0;k<AG.length;k++){const i=(ptr+k)%AG.length;if(cand.includes(i)){pick=i;break;}}ptr=(pick+1)%AG.length;}
+      else{const nh=i=>AG[i].s.reduce((a,b)=>a+b,0);pick=cand.sort((x,y)=>nh(x)-nh(y)||AG[y].libre-AG[x].libre)[0];}
+      usado[pick]=true;asig[ci]=pick;});
+    dibujar(asig,usado);
+  }
+  function dibujar(asig,usado){
+    const yc=i=>14+i*41, ya=i=>40+i*48;
+    let h='';
+    CALLS.forEach((c,i)=>{const w=asig[i]<0;
+      h+='<rect x="8" y="'+yc(i)+'" width="262" height="34" rx="6" class="c5a-box'+(w?' esp':'')+'"/>';
+      h+='<text x="18" y="'+(yc(i)+15)+'" class="c5a-tb">'+(i+1)+'. '+c.n+'</text>';
+      h+='<text x="18" y="'+(yc(i)+29)+'" class="c5a-tm">pide: '+c.req.map(r=>SK[r]).join(' + ')+'</text>';
+      if(c.p)h+='<text x="262" y="'+(yc(i)+15)+'" text-anchor="end" class="c5a-pr">▲ alta</text>';
+      if(w)h+='<text x="262" y="'+(yc(i)+29)+'" text-anchor="end" class="c5a-tw">en cola</text>';
+    });
+    AG.forEach((a,i)=>{const ok=usado[i];
+      h+='<rect x="420" y="'+ya(i)+'" width="212" height="38" rx="6" class="c5a-box '+(ok?'ag':'libre')+'"/>';
+      h+='<text x="430" y="'+(ya(i)+16)+'" class="c5a-tb">'+a.n+'</text>';
+      const hs=a.s.map((v,j)=>v?SK[j]:null).filter(Boolean).join(' · ')||'sin habilidades';
+      h+='<text x="430" y="'+(ya(i)+31)+'" class="c5a-tm">'+hs+'</text>';
+      if(!ok)h+='<text x="624" y="'+(ya(i)+16)+'" text-anchor="end" class="c5a-tm">sigue libre</text>';
+    });
+    CALLS.forEach((c,i)=>{const a=asig[i];if(a<0)return;
+      const x1=270,y1=yc(i)+17,x2=420,y2=ya(a)+19;
+      h+='<path d="M'+x1+' '+y1+' C'+(x1+70)+' '+y1+' '+(x2-70)+' '+y2+' '+x2+' '+y2+'" class="c5a-ln"/>';});
+    $('#c5a-g').innerHTML=h;
+    // lectura
+    const esp=CALLS.map((c,i)=>i).filter(i=>asig[i]<0);
+    let o='<span class="'+(esp.length>2?'warn':'big')+'">Atendidas: '+(8-esp.length)+' de 8 · en cola: '+esp.length+'</span>';
+    esp.forEach(i=>{const c=CALLS[i];
+      const tienen=AG.filter(a=>c.req.every(r=>a.s[r]));
+      const falta=c.req.filter(r=>!AG.some(a=>a.s[r])).map(r=>SKL[r]);
+      let why;
+      if(falta.length)why='nadie tiene '+falta.join(' y ')+': esta llamada no la va a atender nadie (cola sin gente).';
+      else if(!tienen.length)why='nadie reúne a la vez '+c.req.map(r=>SKL[r]).join(' + ')+'.';
+      else why='los que pueden ('+tienen.map(a=>a.n).join(', ')+') ya están ocupados con otra llamada.';
+      o+='<span>Llamada '+(i+1)+' ('+c.n+') espera: '+why+'</span>';});
+    const ing=CALLS.findIndex(c=>c.req.includes(3));
+    if(asig[ing]>=0)o+='<span class="ok">La llamada en inglés se atendió.</span>';
+    else{const quien=AG.findIndex(a=>a.s[3]);if(quien>=0&&usado[quien]){const otra=asig.indexOf(quien);o+='<span class="warn">'+AG[quien].n+', la que habla inglés, quedó atendiendo la llamada '+(otra+1)+', que otros podían tomar.</span>';}}
+    const libres=AG.filter((a,i)=>!usado[i]).map(a=>a.n);
+    if(libres.length&&esp.length)o+='<span>Quedan libres '+libres.join(', ')+', pero sin las habilidades que piden las llamadas en cola.</span>';
+    $('#c5a-out').innerHTML=o;
+  }
+  box.querySelectorAll('[data-c5a]').forEach(b=>b.addEventListener('click',()=>{est=b.dataset.c5a;box.querySelectorAll('[data-c5a]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));repartir();}));
+  $('#c5a-go').addEventListener('click',repartir);
+  $('#c5a-reset').addEventListener('click',()=>{AG=AG0.map(a=>({n:a.n,libre:a.libre,s:a.s.slice()}));mat();repartir();});
+  mat();repartir();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const box=document.getElementById('05-lab-2');
+  const T=20;
+  const ESC={fibra:[420,320,43],falla:[900,320,88],banco:[60,240,7]};
+  const f=(x,d)=>x.toLocaleString('de-DE',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+  function erlangC(A,N){if(N<=A)return 1;let B=1;for(let k=1;k<=N;k++)B=A*B/(k+A*B);return N*B/(N-A*(1-B));}
+  function met(L,H,N,P){
+    const A=L*H/3600;
+    if(N<=A)return {A,N,C:1,sl:0,asa:Infinity,occ:1,ab:1,estable:false};
+    const C=erlangC(A,N), sl=1-C*Math.exp(-(N-A)*T/H), asa=C*H/(N-A), ab=C/(1+P*(N-A)/H);
+    return {A,N,C,sl,asa,occ:A/N,ab,estable:true};
+  }
+  function justo(L,H){const A=L*H/3600;let N=Math.floor(A)+1;while(met(L,H,N,180).sl<0.8&&N<500)N++;return N;}
+  const seg=s=>!isFinite(s)?'sin fin':s<90?f(s,1)+' s':f(s/60,1)+' min';
+  function calc(){
+    const L=+$('#c5b-l').value,H=+$('#c5b-h').value,N=+$('#c5b-n').value,P=+$('#c5b-p').value;
+    $('#c5b-lv').textContent=f(L);$('#c5b-hv').textContent=H+' s';$('#c5b-nv').textContent=N;$('#c5b-pv').textContent=P<60?P+' s':f(P/60,P%60?1:0)+' min';
+    const m=met(L,H,N,P), Nj=justo(L,H), m1=met(L,H,N-1,P);
+    // gráfico: 11 barras centradas en N
+    const lo=Math.max(Math.floor(m.A)+1,N-6), ns=[];for(let k=lo;k<lo+11;k++)ns.push(k);
+    const ms=ns.map(k=>met(L,H,k,P));
+    const maxW=Math.max(30,...ms.map(x=>Math.min(x.asa,600)));
+    const top=Math.ceil(maxW/30)*30;
+    const X0=56,X1=580,Y0=226,Y1=24,bw=(X1-X0)/11;
+    const y=v=>Y0-Math.min(v,top)/top*(Y0-Y1), ys=v=>Y0-v*(Y0-Y1);
+    let h='<line x1="'+X0+'" y1="'+Y0+'" x2="'+X1+'" y2="'+Y0+'" class="c5b-eje"/>';
+    for(let i=0;i<=3;i++){const v=top*i/3;h+='<line x1="'+X0+'" y1="'+y(v)+'" x2="'+X1+'" y2="'+y(v)+'" class="c5b-gr"/><text x="'+(X0-6)+'" y="'+(y(v)+4)+'" text-anchor="end" class="c5b-tx">'+f(v)+' s</text>';}
+    [0,0.5,0.8,1].forEach(v=>{h+='<text x="'+(X1+6)+'" y="'+(ys(v)+4)+'" class="c5b-tx">'+f(v*100)+' %</text>';});
+    h+='<line x1="'+X0+'" y1="'+ys(0.8)+'" x2="'+X1+'" y2="'+ys(0.8)+'" class="c5b-meta"/><text x="'+(X1-4)+'" y="'+(ys(0.8)+15)+'" text-anchor="end" class="c5b-mt">meta: 80 % en 20 s</text>';
+    let pts='';
+    ms.forEach((x,i)=>{const cx=X0+i*bw+bw/2,yy=y(x.asa),cls=x.sl>=0.8?'ok':'mal';
+      h+='<rect x="'+(cx-bw*0.34)+'" y="'+yy+'" width="'+(bw*0.68)+'" height="'+(Y0-yy)+'" rx="3" class="c5b-bar '+cls+(x.N===N?' sel':'')+'"/>';
+      h+='<text x="'+cx+'" y="'+(Y0+16)+'" text-anchor="middle" class="'+(x.N===N?'c5b-tv':'c5b-tx')+'">'+x.N+'</text>';
+      if(x.N===N)h+='<text x="'+cx+'" y="'+Math.max(yy-6,14)+'" text-anchor="middle" class="c5b-tv">'+(x.asa>600?'+10 min':seg(x.asa))+'</text>';
+      pts+=(i?'L':'M')+cx+' '+ys(x.sl);});
+    h+='<path d="'+pts+'" class="c5b-sl"/>';
+    ms.forEach((x,i)=>{h+='<circle cx="'+(X0+i*bw+bw/2)+'" cy="'+ys(x.sl)+'" r="'+(x.N===N?5:3)+'" class="c5b-dot"/>';});
+    h+='<text x="'+((X0+X1)/2)+'" y="'+(Y0+36)+'" text-anchor="middle" class="c5b-tx">agentes conectados</text><text x="8" y="14" class="c5b-tx">espera media</text>';
+    $('#c5b-g').innerHTML=h;
+    let o='<span>Tráfico: '+f(L)+' × '+H+' ÷ 3.600 = '+f(m.A,1)+' erlangs</span>';
+    if(!m.estable){
+      o+='<span class="warn">Con '+N+' agentes y '+f(m.A,1)+' erlangs, la ocupación sería de más del 100 %: la cola crece sin parar.</span>';
+    }else{
+      o+='<span>Ocupación: '+f(m.occ*100)+' %'+(m.occ>0.85?' (pasa de 85 %: zona de espera que se dispara)':'')+'</span>';
+      o+='<span>Probabilidad de esperar (Erlang C): '+f(m.C*100,1)+' %</span>';
+      o+='<span class="'+(m.sl>=0.8?'big':'warn')+'">Atendidas en 20 s: '+f(m.sl*100,1)+' % · espera media: '+seg(m.asa)+'</span>';
+      o+='<span>Abandono estimado con paciencia de '+$('#c5b-pv').textContent+': '+f(m.ab*100,1)+' %</span>';
+      if(N>1){o+=m1.estable?'<span>Con un agente menos ('+(N-1)+'): '+f(m1.sl*100,1)+' % y '+seg(m1.asa)+' de espera media.</span>':'<span class="warn">Con un agente menos ('+(N-1)+'), la cola ya no se vaciaría.</span>';}
+    }
+    o+='<span>Agentes para cumplir 80/20: '+Nj+(Nj===N?' (es lo que tienes)':N<Nj?(Nj-N===1?' (te falta 1)':' (te faltan '+(Nj-N)+')'):(N-Nj===1?' (te sobra 1)':' (te sobran '+(N-Nj)+')'))+'</span>';
+    $('#c5b-out').innerHTML=o;
+  }
+  function pon(L,H,N){$('#c5b-l').value=L;$('#c5b-h').value=H;$('#c5b-n').value=N;calc();}
+  box.querySelectorAll('[data-c5b]').forEach(b=>b.addEventListener('click',()=>{box.querySelectorAll('[data-c5b]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));const e=ESC[b.dataset.c5b];pon(e[0],e[1],e[2]);}));
+  ['#c5b-l','#c5b-h','#c5b-n','#c5b-p'].forEach(s=>$(s).addEventListener('input',calc));
+  $('#c5b-menos').addEventListener('click',()=>{const n=$('#c5b-n');n.value=Math.max(1,+n.value-1);calc();});
+  $('#c5b-mas').addEventListener('click',()=>{const n=$('#c5b-n');n.value=Math.min(140,+n.value+1);calc();});
+  $('#c5b-justo').addEventListener('click',()=>{$('#c5b-n').value=Math.min(140,justo(+$('#c5b-l').value,+$('#c5b-h').value));calc();});
+  calc();
+})();
+</script>
+</body>
+</html>

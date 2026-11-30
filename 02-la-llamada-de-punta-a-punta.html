@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La llamada de punta a punta · Cómo funciona un call center · Cómo funciona un call center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un centro de contacto por dentro, para operadores y para bancos: la llamada de punta a punta, la central y las troncales SIP, el IVR, la distribución de llamadas, la ficha del cliente, la grabación y la calidad, la gestión de la fuerza de trabajo, los marcadores, la omnicanalidad, las métricas y el contact center en la nube.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="la-llamada-de-punta-a-punta">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>call center</b></a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 13</span><h1>La llamada de punta a punta</h1><p class="lede">Héctor llama porque se quedó sin Internet y Patricia porque le robaron la tarjeta. Este capítulo sigue las dos llamadas segundo a segundo: por qué red llegan, quién contesta, cuánto esperan, qué ve el agente, cómo se cierran y qué queda guardado cuando cuelgan.</p></header>
+<section><div class="prose"><p>Lunes, 9:00 de la mañana. Héctor Salinas lleva veinte minutos sin Internet en la casa 118 de Las Acacias. Ya reinició el router dos veces y la luz roja sigue ahí. Toma el celular y marca el número que viene en su factura: <b>0800-555-0100</b>. Desde que aprieta el botón verde hasta que cuelga pasan unos seis minutos. Él escucha un menú, una música, una voz que se llama Lucía y una encuesta. Lo que no ve es que en esos seis minutos su llamada cruzó dos redes, pasó por una puerta de seguridad, fue clasificada por una central, consultada contra dos sistemas de Fibra Ejemplo, puesta en una fila, entregada a una persona elegida entre cuarenta y tres, grabada, anotada y convertida en una docena de números.</p><p>Domingo, 22:40. Patricia Rojas sale de un restaurante y se da cuenta de que no tiene la cartera. Adentro estaba su tarjeta de crédito terminada en <b>4417</b>. Marca el <b>0800-555-0200</b> de Banco Ejemplo. Su llamada recorre las mismas piezas, pero con otra urgencia, otro horario y otras preguntas.</p><p>Este capítulo sigue esas dos llamadas paso a paso. Cada paso tiene un sistema responsable y un tiempo medible, y esa es la idea que importa: una llamada es una secuencia de estados, y casi todo lo que se hace para mejorar un centro de contacto consiste en acortar o eliminar alguno de ellos.</p></div><figure class="fig fig-flujo" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 1000 640" style="min-width:760px" role="img" aria-label="Diagrama de secuencia de la llamada de Héctor con siete participantes: Héctor, la red pública, la central de Contacto Uno con su SBC, el IVR, el ACD, Lucía con su escritorio y los sistemas de Fibra Ejemplo. Uno: Héctor marca el 0800 y la red entrega la llamada por la troncal SIP. Dos: la central aplica el plan de marcación y la manda al IVR. Tres: el IVR pregunta a los sistemas quién es el número y recibe Héctor, casa 118. Cuatro: pregunta el estado de la zona y recibe falla desde las 8:40. Cinco: el IVR avisa de la falla y Héctor marca 0. Seis: el IVR pasa la llamada al ACD, que la tiene 16 segundos en la cola. Siete: el ACD la entrega a Lucía y su escritorio abre la ficha y el estado de la ONT. Ocho: conversación de 240 segundos con 20 de espera. Nueve: Héctor cuelga y responde la encuesta. Diez: Lucía tipifica y registra el ticket en 60 segundos. A la derecha, las fases: red y central 4 segundos, IVR 33 segundos, cola 16 segundos, agente 260 segundos y cierre.">
+  <defs>
+    <marker id="c2d1-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker>
+    <marker id="c2d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="c2d1-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+    <marker id="c2d1-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+  </defs>
+  <g class="t t-b" text-anchor="middle">
+    <rect x="13" y="14" width="104" height="50" rx="9" class="d-casa"/><text x="65" y="44">Héctor</text>
+    <rect x="133" y="14" width="104" height="50" rx="9" class="caja"/><text x="185" y="44">Red pública</text>
+    <rect x="253" y="14" width="104" height="50" rx="9" class="c-red"/><text x="305" y="36">Central</text><text x="305" y="54" style="font-size:12px;font-weight:400">y SBC</text>
+    <rect x="373" y="14" width="104" height="50" rx="9" class="c-apl"/><text x="425" y="44">IVR</text>
+    <rect x="493" y="14" width="104" height="50" rx="9" class="c-apl"/><text x="545" y="44">ACD</text>
+    <rect x="613" y="14" width="104" height="50" rx="9" class="c-enl"/><text x="665" y="36">Lucía</text><text x="665" y="54" style="font-size:12px;font-weight:400">escritorio</text>
+    <rect x="733" y="14" width="104" height="50" rx="9" class="d-sis"/><text x="785" y="36">Sistemas</text><text x="785" y="54" style="font-size:12px;font-weight:400">Fibra Ejemplo</text>
+  </g>
+  <g class="vida"><line x1="65" y1="64" x2="65" y2="620"/><line x1="185" y1="64" x2="185" y2="620"/><line x1="305" y1="64" x2="305" y2="620"/><line x1="425" y1="64" x2="425" y2="620"/><line x1="545" y1="64" x2="545" y2="620"/><line x1="665" y1="64" x2="665" y2="620"/><line x1="785" y1="64" x2="785" y2="620"/></g>
+
+  <g class="t" style="font-size:12px">
+    <line x1="65" y1="104" x2="182" y2="104" class="ln s-red" style="stroke-width:2.2" marker-end="url(#c2d1-r)"/>
+    <text x="71" y="96">① marca el 0800</text>
+    <line x1="185" y1="130" x2="302" y2="130" class="ln s-red" style="stroke-width:2.2" marker-end="url(#c2d1-r)"/>
+    <text x="191" y="122">troncal SIP</text>
+    <line x1="305" y1="166" x2="422" y2="166" class="ln s-red" style="stroke-width:2.2" marker-end="url(#c2d1-r)"/>
+    <text x="311" y="158">② al IVR Fibra</text>
+
+    <line x1="425" y1="204" x2="782" y2="204" class="ln s-sis" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#c2d1-s)"/>
+    <text x="435" y="196">③ ¿de quién es este número?</text>
+    <line x1="785" y1="228" x2="428" y2="228" class="ln ln-d" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#c2d1-s)"/>
+    <text x="775" y="244" text-anchor="end">Héctor Salinas, casa 118</text>
+    <line x1="425" y1="270" x2="782" y2="270" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#c2d1-s)"/>
+    <text x="435" y="262">④ ¿estado de la manzana 8?</text>
+    <line x1="785" y1="294" x2="428" y2="294" class="ln ln-d" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#c2d1-s)"/>
+    <text x="775" y="310" text-anchor="end">falla masiva desde las 8:40</text>
+
+    <line x1="425" y1="340" x2="68" y2="340" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c2d1-a)"/>
+    <text x="75" y="332">⑤ aviso de falla · «para un agente, marque 0»</text>
+    <line x1="65" y1="364" x2="422" y2="364" class="ln ln-d s-apl" style="stroke-width:2" marker-end="url(#c2d1-a)"/>
+    <text x="75" y="380">tecla 0</text>
+
+    <line x1="425" y1="404" x2="542" y2="404" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c2d1-a)"/>
+    <text x="431" y="396">⑥ a la cola</text>
+    <rect x="521" y="412" width="48" height="26" rx="5" class="c-apl"/>
+    <text x="545" y="430" text-anchor="middle" class="t-b">16 s</text>
+
+    <line x1="545" y1="458" x2="662" y2="458" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c2d1-a)"/>
+    <text x="551" y="450">⑦ a Lucía</text>
+    <line x1="665" y1="476" x2="782" y2="476" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#c2d1-s)"/>
+    <text x="671" y="492">ficha y ONT</text>
+
+    <line x1="69" y1="520" x2="661" y2="520" class="ln s-enl" style="stroke-width:3" marker-start="url(#c2d1-e)" marker-end="url(#c2d1-e)"/>
+    <text x="365" y="512" text-anchor="middle" class="t-b">⑧ conversación: 240 s, con 20 s de espera para consultar a Mónica</text>
+
+    <line x1="65" y1="560" x2="422" y2="560" class="ln s-apl" style="stroke-width:2" marker-end="url(#c2d1-a)"/>
+    <text x="75" y="552">⑨ cuelga y responde la encuesta</text>
+    <line x1="665" y1="596" x2="782" y2="596" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#c2d1-s)"/>
+    <text x="671" y="588">⑩ tipifica: 60 s</text>
+  </g>
+
+  <g class="t t-b" style="font-size:12px">
+    <path d="M860 96v40" class="ln s-red" style="stroke-width:3"/><text x="870" y="112" class="k-red">RED Y CENTRAL</text><text x="870" y="128" class="t-m" style="font-weight:400">4 s</text>
+    <path d="M860 152v228" class="ln s-apl" style="stroke-width:3"/><text x="870" y="260" class="k-apl">IVR</text><text x="870" y="276" class="t-m" style="font-weight:400">36 s</text>
+    <path d="M860 396v44" class="ln s-apl" style="stroke-width:3"/><text x="870" y="414" class="k-apl">COLA</text><text x="870" y="430" class="t-m" style="font-weight:400">16 s</text>
+    <path d="M860 450v80" class="ln s-enl" style="stroke-width:3"/><text x="870" y="484" class="k-enl">AGENTE</text><text x="870" y="500" class="t-m" style="font-weight:400">260 s</text>
+    <path d="M860 546v60" class="ln" style="stroke:var(--d-sis);stroke-width:3"/><text x="870" y="572" class="k-sis">CIERRE</text><text x="870" y="588" class="t-m" style="font-weight:400">encuesta y 60 s</text>
+  </g>
+</svg></div><figcaption><b>La llamada de Héctor, de punta a punta.</b> Siete participantes de izquierda a derecha: Héctor con su celular, la red pública, la central de Contacto Uno (con su SBC), el IVR, el ACD, Lucía con su escritorio y los sistemas de Fibra Ejemplo. El tiempo corre hacia abajo. Las flechas numeradas siguen la llamada: ① Héctor marca y la red entrega la llamada; ② la central la manda al IVR de Fibra Ejemplo; ③ y ④ el IVR busca su número y el estado de su zona; ⑤ le avisa de la falla y Héctor pide un agente; ⑥ la llamada espera en la cola; ⑦ el ACD se la da a Lucía y la ficha aparece; ⑧ conversan; ⑨ Héctor cuelga y responde la encuesta; ⑩ Lucía tipifica y la llamada queda registrada. A la derecha, las fases con sus segundos.</figcaption></figure></section>
+<section><h2>Del teléfono del cliente a la central del centro de contacto</h2><div class="prose"><p>Cuando Héctor marca el 0800-555-0100, su celular no sabe dónde está Contacto Uno. Ni siquiera sabe que existe. Lo único que sabe es que marcó un número que empieza con 0800, y eso para la red de su operador quiere decir: «este es un <b>número gratuito</b> (<i>toll-free number</i>), lo paga quien recibe la llamada, y hay que averiguar a dónde se entrega».</p></div><div class="analogia"><b>Imagínalo así</b><p>Un número gratuito funciona como un apartado postal. Tú escribes «Apartado 100» en el sobre sin saber en qué edificio está la oficina que lo recibe, y el correo tiene un registro que dice a qué dirección real llevarlo. Si mañana la empresa se muda, cambia el registro, no el apartado. Por eso Fibra Ejemplo puede cambiar de centro de contacto sin cambiar el número que aparece en sus facturas.</p></div><div class="prose"><p>El operador de Héctor consulta una base de datos de números de servicio, que dice qué operador tiene a cargo ese 0800 y a qué número real se traduce. Con esa respuesta, la llamada viaja por la red pública hasta el operador que tiene contratado Fibra Ejemplo para su línea gratuita, y ese operador la entrega a Contacto Uno por una <b>troncal</b> (<i>trunk</i>), la conexión por la que entran y salen las llamadas del centro. Hoy casi todas son <b>troncales SIP</b> (<i>SIP trunks</i>): la llamada viaja como datos por una conexión IP, con el protocolo <b>SIP</b> (<i>Session Initiation Protocol</i>, protocolo de inicio de sesión, <a href="https://www.rfc-editor.org/rfc/rfc3261" target="_blank" rel="noopener">RFC 3261</a>) para armarla y cerrarla y <b>RTP</b> (<i>Real-time Transport Protocol</i>, protocolo de transporte en tiempo real, <a href="https://www.rfc-editor.org/rfc/rfc3550" target="_blank" rel="noopener">RFC 3550</a>) para llevar la voz. Cómo funcionan por dentro está en el capítulo <a href="https://aaramirez.github.io/telco/22-voz-sobre-ip.html" target="_blank" rel="noopener">Voz sobre IP de Cómo funciona un telco</a>.</p><p>Con la llamada viajan dos números que el centro de contacto usará durante todo el camino:</p><ul><li>El <b>número que llama</b>, que en el oficio se conoce como <b>ANI</b> (<i>Automatic Number Identification</i>, identificación automática del número) o <i>caller ID</i>. Es el celular de Héctor. Servirá para reconocerlo.</li><li>El <b>número marcado</b>, conocido como <b>DNIS</b> (<i>Dialed Number Identification Service</i>, servicio de identificación del número marcado). Es el 0800-555-0100. Servirá para saber que la llamada es para Fibra Ejemplo y no para Banco Ejemplo, aunque las dos lleguen por las mismas troncales.</li></ul><p>En el borde de Contacto Uno, la llamada pasa por el <b>SBC</b> (<i>Session Border Controller</i>, controlador de borde de sesión), que comprueba que viene de un operador conocido y la deja entrar. Luego llega a la <b>central</b> (<i>PBX</i>), que mira el número marcado, consulta su <b>plan de marcación</b> (<i>dial plan</i>) y decide: el 0800-555-0100 va al IVR de Fibra Ejemplo. Todo esto tarda unos cuatro segundos, la mayor parte en la red pública. El capítulo <a href="03-central-y-troncales-sip.html">Central y troncales SIP</a> abre estas piezas.</p><p>La llamada de Patricia hace el mismo camino, con otro número marcado: el 0800-555-0200 la lleva al IVR de Banco Ejemplo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mira una llamada SIP de verdad en Wireshark</h3></div><p>Vas a descargar una captura pública de ejemplo con dos llamadas de voz sobre IP y abrirla con <b>Wireshark</b>, el analizador de tráfico gratuito y de código abierto. No capturas nada de tu red ni llamas a nadie: solo miras una grabación de paquetes que el proyecto Wireshark publica para aprender. Instala Wireshark desde su sitio oficial si no lo tienes y descarga la captura:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -L -o sip-rtp-g711.pcap https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/sip-rtp-g711.pcap</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -L -o sip-rtp-g711.pcap https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/sip-rtp-g711.pcap</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Abre el archivo en Wireshark (<i>File</i> → <i>Open</i>).</span></li><li><span>Ve a <i>Telephony</i> → <i>VoIP Calls</i>. Verás dos llamadas en la lista, con su hora de inicio y de fin.</span></li><li><span>Selecciona la primera y aprieta <i>Flow Sequence</i>: es el diagrama de la llamada, con una línea de vida por equipo y una flecha por mensaje.</span></li><li><span>Vuelve a la lista y aprieta <i>Play Streams</i> para escuchar la voz que viaja en los paquetes.</span></li></ol><p><b>Qué observar:</b> la primera llamada empieza con un <code>INVITE</code> (la llamada que llega, el equivalente al momento en que la central recibe la de Héctor), sigue con <code>100 Trying</code> («la estoy procesando»), <code>200 OK</code> (contestó) y <code>ACK</code> (confirmado), luego unos nueve segundos de paquetes RTP en las dos direcciones, y termina con un <code>BYE</code> (colgó). Esos tres momentos, entrada, respuesta y fin, son los que la central anota en el registro de cada llamada, y de ellos salen casi todas las métricas. Esta captura viene de un generador de pruebas, que contesta sin hacer sonar: en una llamada real verías también un <code>180 Ringing</code> entre el <code>100</code> y el <code>200</code>. La primera llamada usa el códec G.711 en su variante µ-law (PCMU) y la segunda en su variante A-law (PCMA).</p></div></section>
+<section><h2>Bienvenida, menú e identificación</h2><div class="prose"><p>Lo primero que oye Héctor no es una persona, sino el <b>IVR</b> (<i>Interactive Voice Response</i>, respuesta de voz interactiva): el menú automático que contesta todas las llamadas. Su trabajo en estos segundos es triple: saludar y avisar que la llamada se graba, identificar al cliente y averiguar qué necesita.</p><p>El IVR de Fibra Ejemplo toma el número que llama y lo busca en el <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente), donde está la ficha de cada cliente. Encuentra a Héctor Salinas, casa 118 de Las Acacias, manzana 8. Con ese dato hace una segunda consulta, esta vez al sistema que conoce el estado de la red, y la respuesta es que las manzanas 7 y 8 están sin servicio desde las 8:40 por un cable de distribución cortado.</p><p>Entonces, en lugar de recitar el menú completo, el IVR dice algo así: «Detectamos una falla que afecta el servicio en su zona desde las 8:40. Nuestro equipo ya está trabajando y estimamos restablecerlo antes de la una de la tarde. Si desea que le avisemos por mensaje de texto cuando el servicio vuelva, marque 1. Si necesita hablar con un agente, marque 0». Héctor quiere saber si tiene que estar en casa para la reparación, así que marca 0.</p><p>Patricia, el domingo, vive otra cosa. El IVR de Banco Ejemplo también reconoce su número, pero un banco no puede confiar solo en eso: un número se puede falsificar y un celular se puede robar. Le pide que marque su número de documento con el teclado. Con el número que llama y el documento coincidiendo, el IVR la da por identificada en un primer nivel y le ofrece lo que más piden a esa hora: «Para bloquear su tarjeta terminada en 4417, marque 1. Para hablar con un asesor, marque 0». El bloqueo automático está a una tecla, pero Patricia quiere saber si alguien ya usó la tarjeta, y marca 0.</p><p>Las dos decisiones son razonables y frecuentes. El IVR resolvió una parte: sabe quién llama, sabe por qué y le dio al cliente una salida sin agente. Lo que no logró resolver pasa a la siguiente pieza con todo lo que averiguó. El capítulo <a href="04-ivr.html">IVR</a> entra en el diseño de estos menús, en cómo se identifica a un cliente y en cómo se mide si el IVR ayuda o estorba.</p></div></section>
+<section><h2>La cola: esperar, el mensaje de espera y la posición</h2><div class="prose"><p>Cuando Héctor marca 0, el IVR entrega la llamada al <b>ACD</b> (<i>Automatic Call Distribution</i>, distribución automática de llamadas), junto con lo que sabe: quién es, qué cola corresponde (soporte de Fibra Ejemplo), que ya escuchó el aviso de falla masiva y que igual pidió un agente. Si hay un agente libre, el ACD se la da de inmediato. Si no, la pone en una <b>cola</b> (<i>queue</i>): una fila ordenada de llamadas que esperan.</p><p>A las 9:00 de un lunes con falla, no hay agentes libres. La cola de Fibra Ejemplo tiene seis llamadas antes que la de Héctor. Mientras espera, el ACD le reproduce lo que se configuró para esa cola:</p><ul><li><b>Un mensaje de espera</b> (<i>queue announcement</i>): «Todos nuestros agentes están ocupados; su llamada será atendida en breve».</li><li><b>Música</b> (<i>music on hold</i>), para que el cliente sepa que la llamada sigue viva. El silencio hace colgar.</li><li><b>La posición o el tiempo estimado</b> (<i>position in queue</i>, <i>expected wait time</i>): «Usted es el número siete en la fila» o «el tiempo de espera estimado es menor a un minuto». Ayuda a decidir si esperar, pero un estimado que falla molesta más que no decir nada.</li><li><b>Una oferta de devolución de llamada</b> (<i>callback</i>): «Si prefiere que lo llamemos, marque 1 y conservará su lugar en la fila». La llamada se cuelga, pero el lugar se guarda en una <b>cola virtual</b> (<i>virtual queue</i>) y, cuando le toca, el sistema llama al cliente.</li></ul><p>Algunos clientes no esperan y cuelgan antes de que los atiendan. A eso se le llama <b>abandono</b> (<i>abandonment</i>), y es una de las métricas más vigiladas: cada llamada abandonada es un cliente que no fue atendido y que probablemente vuelva a llamar más enojado.</p><p>Héctor entra a la cola a las 9:00:40 y espera 16 segundos. No es casualidad: Sergio, el analista de fuerza de trabajo, programó 43 agentes para la media hora de 9:00 a 9:30 justamente para que la espera media rondara los 15 segundos y el 80 % de las llamadas se contestara antes de los 20. Con un agente menos, la espera media habría subido a unos 24 segundos. Esa sensibilidad, en la que un agente cambia tanto, es el tema del capítulo <a href="05-acd-y-distribucion.html">ACD y distribución</a>.</p></div><figure class="fig fig-esquema" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 380" style="min-width:740px" role="img" aria-label="Lo que puede pasar en la cola. La llamada llega desde el IVR y entra a la cola, dibujada como una fila de llamadas. Tiene cuatro salidas: atendida por un agente cuando uno queda libre, que es lo más común; abandonada, cuando el cliente se cansa y cuelga; devolución de llamada, cuando el cliente cuelga pero conserva su lugar en una cola virtual y el sistema lo llama cuando le toca; y desborde, cuando la espera supera un límite y la llamada pasa a otra cola o a otro sitio. Debajo, lo que oye el cliente mientras espera: mensaje de espera, música y posición en la fila o tiempo estimado.">
+  <defs>
+    <marker id="c2d2-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+    <marker id="c2d2-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="c2d2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <rect x="14" y="110" width="110" height="60" rx="9" class="c-apl"/>
+  <text x="69" y="137" text-anchor="middle" class="t t-b">IVR</text>
+  <text x="69" y="156" text-anchor="middle" class="t" style="font-size:12px">«marque 0»</text>
+  <line x1="124" y1="140" x2="176" y2="140" class="ln" style="stroke-width:2" marker-end="url(#c2d2-fl)"/>
+
+  <rect x="180" y="96" width="330" height="88" rx="12" class="caja"/>
+  <text x="345" y="118" text-anchor="middle" class="t t-b">COLA de Fibra Ejemplo</text>
+  <g>
+    <rect x="198" y="132" width="40" height="34" rx="6" class="d-casa"/>
+    <text x="218" y="154" text-anchor="middle" class="t t-b" style="font-size:12px">7.º</text>
+    <rect x="246" y="132" width="34" height="34" rx="6" class="c-red"/><rect x="288" y="132" width="34" height="34" rx="6" class="c-red"/>
+    <rect x="330" y="132" width="34" height="34" rx="6" class="c-red"/><rect x="372" y="132" width="34" height="34" rx="6" class="c-red"/>
+    <rect x="414" y="132" width="34" height="34" rx="6" class="c-red"/><rect x="456" y="132" width="34" height="34" rx="6" class="c-red"/>
+  </g>
+  <text x="218" y="204" text-anchor="middle" class="t" style="font-size:12px">Héctor</text>
+  <text x="473" y="204" text-anchor="middle" class="t t-m" style="font-size:12px">sale primero</text>
+
+  
+  <path d="M510 118 C560 118 560 50 610 50" class="ln" style="stroke:var(--c-enl);stroke-width:2.6" marker-end="url(#c2d2-ok)"/>
+  <rect x="614" y="24" width="330" height="54" rx="9" class="c-enl"/>
+  <text x="628" y="46" class="t t-b">Atendida</text>
+  <text x="628" y="66" class="t" style="font-size:12px">un agente queda libre y el ACD se la entrega</text>
+
+  <path d="M510 134 C566 134 566 120 610 120" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#c2d2-w)"/>
+  <rect x="614" y="94" width="330" height="54" rx="9" class="caja"/>
+  <text x="628" y="116" class="t t-b" style="fill:var(--warm)">Abandonada</text>
+  <text x="628" y="136" class="t" style="font-size:12px">el cliente se cansa y cuelga antes de ser atendido</text>
+
+  <path d="M510 150 C566 150 566 190 610 190" class="ln" style="stroke-width:2" marker-end="url(#c2d2-fl)"/>
+  <rect x="614" y="164" width="330" height="54" rx="9" class="caja"/>
+  <text x="628" y="186" class="t t-b">Devolución de llamada</text>
+  <text x="628" y="206" class="t" style="font-size:12px">cuelga, conserva su lugar y el sistema lo llama</text>
+
+  <path d="M510 166 C560 166 560 260 610 260" class="ln ln-d" style="stroke-width:2" marker-end="url(#c2d2-fl)"/>
+  <rect x="614" y="234" width="330" height="54" rx="9" class="caja"/>
+  <text x="628" y="256" class="t t-b">Desborde</text>
+  <text x="628" y="276" class="t" style="font-size:12px">pasa el límite y va a otra cola o a otro sitio</text>
+
+  
+  <text x="180" y="248" class="t t-b t-m">LO QUE OYE MIENTRAS ESPERA</text>
+  <rect x="180" y="262" width="104" height="96" rx="8" class="caja"/>
+  <text x="232" y="290" text-anchor="middle" class="t t-b" style="font-size:12px">Mensaje</text>
+  <text x="232" y="310" text-anchor="middle" class="t" style="font-size:12px">«todos nuestros</text>
+  <text x="232" y="326" text-anchor="middle" class="t" style="font-size:12px">agentes están</text>
+  <text x="232" y="342" text-anchor="middle" class="t" style="font-size:12px">ocupados»</text>
+  <rect x="293" y="262" width="104" height="96" rx="8" class="caja"/>
+  <text x="345" y="290" text-anchor="middle" class="t t-b" style="font-size:12px">Música</text>
+  <text x="345" y="310" text-anchor="middle" class="t" style="font-size:12px">para que sepa</text>
+  <text x="345" y="326" text-anchor="middle" class="t" style="font-size:12px">que la llamada</text>
+  <text x="345" y="342" text-anchor="middle" class="t" style="font-size:12px">sigue viva</text>
+  <rect x="406" y="262" width="104" height="96" rx="8" class="caja"/>
+  <text x="458" y="290" text-anchor="middle" class="t t-b" style="font-size:12px">Posición</text>
+  <text x="458" y="310" text-anchor="middle" class="t" style="font-size:12px">«usted es el</text>
+  <text x="458" y="326" text-anchor="middle" class="t" style="font-size:12px">número siete»</text>
+  <text x="458" y="342" text-anchor="middle" class="t" style="font-size:12px">o el tiempo</text>
+  <text x="780" y="320" text-anchor="middle" class="t t-m" style="font-size:12px">Héctor espera 16 segundos y lo atiende Lucía.</text>
+</svg></div><figcaption><b>Lo que puede pasar en la cola.</b> La llamada entra a la cola desde el IVR, a la izquierda, y tiene cuatro salidas posibles. La más común: un agente queda libre y la llamada es atendida. Si el cliente se cansa, cuelga: es un abandono. Si acepta la devolución de llamada, sale de la línea pero conserva su lugar en una cola virtual, y el sistema lo llama cuando le toca. Si la espera supera un límite, la llamada se desborda a otra cola o a otro sitio. Debajo, lo que oye el cliente mientras tanto: el mensaje de espera, la música y la posición en la fila.</figcaption></figure><div class="prose"><p>Patricia, el domingo a las 22:40, entra a una cola mucho más chica: la del banco recibe unas 60 llamadas por hora a esa hora y tiene 7 agentes. Espera 11 segundos.</p></div></section>
+<section><h2>El agente contesta: la ficha aparece y la grabación arranca</h2><div class="prose"><p>A los 16 segundos, Lucía termina su llamada anterior y su trabajo posterior. Su estado en el sistema pasa a <b>disponible</b> (<i>available</i>). El ACD ve que es la agente libre que lleva más tiempo esperando entre las que saben de soporte de Fibra Ejemplo, y le entrega la llamada de Héctor.</p><p>En el mismo instante pasan tres cosas:</p><ol class="steps"><li><span><b>Suena el teléfono de Lucía</b>, que no es un aparato sino un <b>softphone</b> (teléfono por software) en su computadora, y oye en su diadema un tono corto. En muchos centros, antes de conectar al cliente se le susurra al agente un mensaje de uno o dos segundos (<i>whisper</i>): «Fibra Ejemplo, soporte, falla masiva». Así sabe de qué va la llamada antes de decir «hola».</span></li><li><span><b>Aparece la ficha</b>. La <b>CTI</b> (<i>Computer Telephony Integration</i>, integración de telefonía y computación) avisa al escritorio de Lucía quién llama, y el escritorio abre la ficha de Héctor en el CRM: nombre, dirección, plan, facturas, contactos anteriores, y una línea que dice qué hizo en el IVR («escuchó el aviso de falla masiva; pidió agente»). Al lado, el estado de su equipo: la ONT de la casa 118 no responde desde las 8:40, igual que todas las de las manzanas 7 y 8. A esto se le llama <b>ficha emergente</b> (<i>screen pop</i>). El capítulo <a href="06-cti-y-ficha-del-cliente.html">CTI y ficha del cliente</a> la explica.</span></li><li><span><b>Arranca la grabación</b>. La voz de los dos lados empieza a guardarse, con la fecha, la hora, el número que llama, la cola y el nombre de la agente, para poder encontrarla después. El capítulo <a href="07-grabacion-y-calidad.html">Grabación y calidad</a> cuenta cómo se usa.</span></li></ol><p>Lucía contesta: «Fibra Ejemplo, buenos días, habla Lucía. Señor Salinas, veo que tenemos una falla en su zona, ¿en qué más lo puedo ayudar?». No le pidió el nombre ni la dirección: ya los tenía. Esos segundos que no se gastan en identificar al cliente son el primer ahorro visible de todo lo que pasó antes.</p><p>El sistema registra el estado de Lucía en cada momento, porque de esos estados salen las métricas del agente: <b>disponible</b>, <b>sonando</b> (<i>ringing</i>), <b>en conversación</b> (<i>talking</i>), <b>en espera</b> (<i>on hold</i>, el cliente escucha música mientras el agente consulta algo), <b>trabajo posterior</b> (<i>after-call work</i>) y <b>no disponible</b> (<i>not ready</i>), con un motivo como descanso, formación o reunión.</p><p>Con Patricia pasa lo mismo. A Gabriel le suena la llamada, la ficha se abre con su identidad ya validada por el IVR, sus tarjetas, sus últimos movimientos y la opción que eligió: «quiso bloquear la tarjeta 4417; pidió asesor». Gabriel empieza por lo urgente: «Señora Rojas, habla Gabriel. Vamos a bloquear su tarjeta terminada en 4417 ahora mismo».</p></div></section>
+<section><h2>Transferir, consultar a un supervisor o devolver la llamada</h2><div class="prose"><p>No todas las llamadas se resuelven con el primer agente. A veces hace falta otra persona, otra área u otro momento. Para eso la central y el ACD ofrecen varias herramientas.</p><p><b>Poner en espera</b> (<i>hold</i>). El agente deja al cliente escuchando música mientras busca algo o consulta a alguien. Es lo más simple, y también lo que más molesta si se alarga: una espera de más de un minuto sin explicación se siente eterna.</p><p><b>Consultar</b> (<i>consult</i>). Con el cliente en espera, el agente llama a otra persona, un supervisor o un especialista, habla con ella y vuelve con la respuesta. El cliente nunca habla con el tercero.</p><p><b>Transferir sin aviso</b> (<i>blind transfer</i>, transferencia ciega). El agente pasa la llamada a otra cola o a otra extensión y se desconecta. Es rápido, pero si el que recibe no sabe de qué se trata, el cliente tiene que contar todo de nuevo.</p><p><b>Transferir con aviso</b> (<i>warm transfer</i> o <i>attended transfer</i>, transferencia asistida). El agente primero habla con quien va a recibir la llamada, le explica el caso y recién entonces la pasa. Cuesta unos segundos más, pero el cliente no repite nada.</p><p><b>Conferencia</b> (<i>conference</i>). El agente, el cliente y un tercero hablan a la vez. Sirve cuando el especialista necesita oír al cliente.</p><p><b>Devolver la llamada</b> (<i>callback</i>). Si el caso no se puede resolver ahora, el agente agenda una llamada saliente para más tarde. Es una promesa, y una promesa incumplida se convierte en otra llamada, más enojada.</p></div><figure class="fig fig-flujo" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 560" style="min-width:760px" role="img" aria-label="Cuatro formas de pasar una llamada, con tres participantes: el cliente, el primer agente y un segundo agente o supervisor. Consulta: el cliente queda en espera, el primer agente pregunta al segundo, recibe la respuesta y vuelve con el cliente; el cliente cuenta su caso una vez. Transferencia sin aviso: el primer agente pasa la llamada y se desconecta; el segundo no sabe nada y el cliente cuenta su caso dos veces. Transferencia con aviso: el primer agente explica el caso al segundo y luego pasa la llamada; el cliente lo cuenta una vez. Conferencia: los tres hablan a la vez; el cliente lo cuenta una vez y el segundo lo oye directamente.">
+  <defs>
+    <marker id="c2d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="c2d3-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+  </defs>
+  <g class="t t-b" text-anchor="middle">
+    <rect x="140" y="12" width="120" height="40" rx="8" class="d-casa"/><text x="200" y="37">Cliente</text>
+    <rect x="360" y="12" width="120" height="40" rx="8" class="c-enl"/><text x="420" y="37">Agente</text>
+    <rect x="580" y="12" width="120" height="40" rx="8" class="caja"/><text x="640" y="37">Segundo</text>
+  </g>
+  <text x="840" y="37" text-anchor="middle" class="t t-b t-m" style="font-size:12px">¿CUÁNTAS VECES CUENTA</text>
+  <text x="840" y="53" text-anchor="middle" class="t t-b t-m" style="font-size:12px">SU CASO EL CLIENTE?</text>
+  <g class="vida"><line x1="200" y1="52" x2="200" y2="548"/><line x1="420" y1="52" x2="420" y2="548"/><line x1="640" y1="52" x2="640" y2="548"/></g>
+
+  <g class="t" style="font-size:12px">
+    
+    <line x1="10" y1="64" x2="950" y2="64" style="stroke:var(--line)"/>
+    <text x="14" y="88" class="t-b" style="font-size:13px">Consulta</text>
+    <line x1="200" y1="104" x2="420" y2="104" class="ln ln-d" style="stroke-width:2"/>
+    <text x="310" y="96" text-anchor="middle">en espera, con música</text>
+    <line x1="420" y1="118" x2="637" y2="118" class="ln s-apl" style="stroke-width:2" marker-end="url(#c2d3-a)"/>
+    <text x="530" y="112" text-anchor="middle">«¿hace falta visita?»</text>
+    <line x1="640" y1="140" x2="423" y2="140" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#c2d3-a)"/>
+    <text x="530" y="156" text-anchor="middle">«no, la cuadrilla está en la calle»</text>
+    <line x1="420" y1="170" x2="203" y2="170" class="ln s-enl" style="stroke-width:2.4" marker-end="url(#c2d3-e)"/>
+    <text x="310" y="186" text-anchor="middle">vuelve con la respuesta</text>
+    <text x="840" y="134" text-anchor="middle" class="t-b" style="font-size:22px;fill:var(--c-enl)">1</text>
+
+    
+    <line x1="10" y1="196" x2="950" y2="196" style="stroke:var(--line)"/>
+    <text x="14" y="220" class="t-b" style="font-size:13px">Sin aviso</text>
+    <line x1="420" y1="236" x2="637" y2="236" class="ln s-apl" style="stroke-width:2" marker-end="url(#c2d3-a)"/>
+    <text x="530" y="230" text-anchor="middle">pasa la llamada y se va</text>
+    <path d="M410 246 l20 20 M430 246 l-20 20" style="stroke:var(--warm);stroke-width:2.4"/>
+    <line x1="203" y1="282" x2="637" y2="282" class="ln s-enl" style="stroke-width:2.4" marker-start="url(#c2d3-e)" marker-end="url(#c2d3-e)"/>
+    <text x="530" y="276" text-anchor="middle">«¿en qué lo ayudo?»</text>
+    <text x="310" y="300" text-anchor="middle">«le cuento todo otra vez…»</text>
+    <text x="840" y="268" text-anchor="middle" class="t-b" style="font-size:22px;fill:var(--warm)">2</text>
+
+    
+    <line x1="10" y1="318" x2="950" y2="318" style="stroke:var(--line)"/>
+    <text x="14" y="342" class="t-b" style="font-size:13px">Con aviso</text>
+    <line x1="200" y1="358" x2="420" y2="358" class="ln ln-d" style="stroke-width:2"/>
+    <text x="310" y="350" text-anchor="middle">en espera</text>
+    <line x1="420" y1="372" x2="637" y2="372" class="ln s-apl" style="stroke-width:2" marker-end="url(#c2d3-a)"/>
+    <text x="530" y="366" text-anchor="middle">explica el caso</text>
+    <line x1="203" y1="408" x2="637" y2="408" class="ln s-enl" style="stroke-width:2.4" marker-start="url(#c2d3-e)" marker-end="url(#c2d3-e)"/>
+    <text x="530" y="402" text-anchor="middle">«ya conozco su caso»</text>
+    <text x="840" y="394" text-anchor="middle" class="t-b" style="font-size:22px;fill:var(--c-enl)">1</text>
+
+    
+    <line x1="10" y1="430" x2="950" y2="430" style="stroke:var(--line)"/>
+    <text x="14" y="454" class="t-b" style="font-size:13px">Conferencia</text>
+    <rect x="186" y="470" width="468" height="54" rx="27" class="c-enl" style="fill-opacity:.5"/>
+    <circle cx="200" cy="497" r="7" style="fill:var(--c-enl)"/><circle cx="420" cy="497" r="7" style="fill:var(--c-enl)"/><circle cx="640" cy="497" r="7" style="fill:var(--c-enl)"/>
+    <text x="310" y="492" text-anchor="middle">los tres hablan</text>
+    <text x="530" y="492" text-anchor="middle">a la vez</text>
+    <text x="840" y="504" text-anchor="middle" class="t-b" style="font-size:22px;fill:var(--c-enl)">1</text>
+  </g>
+</svg></div><figcaption><b>Cuatro formas de pasar una llamada.</b> Cuatro filas, cada una con tres participantes: el cliente, el primer agente y un segundo (un supervisor o un especialista). En la consulta, el cliente queda en espera mientras los dos agentes hablan, y el primero vuelve con la respuesta. En la transferencia sin aviso, la llamada salta al segundo y el primero se va: el segundo no sabe nada. En la transferencia con aviso, los dos agentes hablan primero y luego la llamada pasa con el contexto. En la conferencia, los tres hablan a la vez. A la derecha, cuántas veces tiene que contar su caso el cliente en cada forma.</figcaption></figure><div class="prose"><p>Lucía usa la consulta. Héctor pregunta si tiene que quedarse en casa para la reparación. Lucía cree que no, porque el corte es en la calle, pero prefiere confirmarlo. Le dice «permítame un momento, voy a confirmarlo con mi supervisora», lo pone en espera y le escribe a Mónica por el chat interno del centro. Mónica revisa el aviso del incidente: la cuadrilla de Fibra Ejemplo ya está empalmando el cable en la calle y no necesita entrar a ninguna casa. Lucía vuelve a la línea a los 20 segundos: «Confirmado, señor Salinas, no necesita estar en casa; cuando termine la reparación el servicio vuelve solo. Si después de eso su equipo sigue en rojo, llámenos y le agendamos una visita». Si eso pasara, la visita la haría Jorge, uno de los técnicos de campo de Fibra Ejemplo.</p><p>Gabriel no necesita transferir: bloquea la tarjeta desde su propia pantalla. Pero mientras revisa los movimientos de la tarjeta 4417, pone a Patricia en espera 15 segundos para mirar con calma: hay un intento de compra por internet a las 22:42, un minuto después del bloqueo, y fue rechazado. Le cuenta a Patricia que la compra no pasó porque la tarjeta ya estaba bloqueada, abre el pedido de una tarjeta nueva y le dice que el caso queda anotado para el área de fraudes. Lo que hace esa área está en el curso <a href="https://aaramirez.github.io/antifraude/temario.html" target="_blank" rel="noopener">Motores antifraude</a>.</p></div></section>
+<section><h2>Cerrar: tipificar la llamada, el trabajo posterior y la encuesta</h2><div class="prose"><p>Héctor da las gracias y cuelga. Para él la llamada terminó. Para Lucía, no del todo.</p><p>Primero, Lucía <b>tipifica</b> la llamada (<i>call disposition</i> o <i>wrap-up code</i>): elige de una lista el motivo y el resultado. En este caso, «Sin servicio — falla masiva conocida — informado, sin visita». La tipificación parece un trámite, pero es la materia prima de muchos reportes: cuántas llamadas generó la falla, cuántas se resolvieron sin visita, qué temas crecen esta semana.</p><p>Después escribe una nota corta en la ficha y asocia la llamada al incidente masivo que abrió el centro de operaciones de Fibra Ejemplo. Así, cuando la falla se cierre, el sistema sabe que tiene que avisarle a Héctor, y si él vuelve a llamar, el próximo agente verá lo que ya se le dijo. Ese registro es un caso o un <b>ticket</b>; cómo se gestionan los tickets y la mesa de ayuda en un operador está en el capítulo <a href="https://aaramirez.github.io/telco/35-atencion-al-cliente.html" target="_blank" rel="noopener">Atención al cliente de Cómo funciona un telco</a>.</p><p>Todo este tiempo después de colgar se llama <b>trabajo posterior a la llamada</b> (<i>after-call work</i>, ACW). Lucía tarda 60 segundos: Héctor colgó a las 9:05:16 y ella termina a las 9:06:16. Mientras está en ese estado, el ACD no le entrega llamadas nuevas. Por eso el trabajo posterior es parte del tiempo que cuesta cada llamada, aunque el cliente ya no esté.</p><p>Esto permite entender el número más usado de un centro de contacto: el <b>tiempo medio de atención</b> (<i>Average Handle Time</i>, AHT). Es la suma de la conversación, las esperas dentro de la llamada y el trabajo posterior. En la cola de Fibra Ejemplo, el promedio es de 320 segundos: 240 de conversación, 20 de espera y 60 de trabajo posterior. La llamada de Héctor es exactamente así. En la cola del banco, el AHT promedio es de 240 segundos, y la de Patricia también: 165 de conversación, 15 de espera y 60 de trabajo posterior. El capítulo <a href="11-metricas.html">Métricas</a> explica por qué este número se mira tanto y cómo se engaña cuando se mira solo.</p><p>Mientras Lucía tipifica, a Héctor lo pasan a una <b>encuesta posterior a la llamada</b> (<i>post-call survey</i>): dos preguntas grabadas que se responden con el teclado. «Del 1 al 5, ¿cuán satisfecho quedó con la atención?» y «¿Se resolvió el motivo de su llamada? Marque 1 para sí, 2 para no». Héctor marca 4 y 1. A Patricia, en cambio, el banco le manda la encuesta por mensaje de texto al día siguiente: a las once de la noche, después de un robo, nadie quiere quedarse en la línea para calificar.</p><p>Ya puedes recorrer la llamada de Héctor entera. Avanza paso a paso y mira qué sistema actúa en cada momento y cuántos segundos suma.</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sigue la llamada</h3></div><p class="hint">Avanza la llamada de Héctor paso a paso con los botones. En cada paso se enciende el sistema que actúa, el reloj avanza y la barra de abajo suma los segundos de ese tramo. Fíjate en qué tramos espera el cliente y en cuáles trabaja el agente.</p><style>
+[id="02-lab-1"] .cc2a-lienzo{overflow-x:auto}
+[id="02-lab-1"] svg{min-width:540px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="02-lab-1"] .cc2a-b rect{fill:var(--paper);stroke:var(--line);stroke-width:1.4;transition:fill .2s}
+[id="02-lab-1"] .cc2a-b text{fill:var(--muted);font-size:13px;font-weight:600}
+[id="02-lab-1"] .cc2a-b.on rect{fill:var(--accent);stroke:var(--accent)}
+[id="02-lab-1"] .cc2a-b.on text{fill:var(--card)}
+[id="02-lab-1"] .cc2a-tx{fill:var(--muted);font-size:12px}
+[id="02-lab-1"] .cc2a-paso{font:700 1.05rem var(--f-display);color:var(--accent)}
+[id="02-lab-1"] .cc2a-reloj{font:700 1.6rem var(--f-mono);color:var(--ink)}
+@media (prefers-reduced-motion: reduce){[id="02-lab-1"] .cc2a-b rect{transition:none}}
+</style>
+<div class="cc2a-lienzo"><svg id="cc2a-mapa" viewBox="0 0 760 112" role="img" aria-label="Sistemas que intervienen en la llamada; se encienden los del paso actual"></svg></div>
+<div class="btns">
+  <button type="button" id="cc2a-ant">◀ Anterior</button>
+  <button type="button" id="cc2a-sig" class="primary">Siguiente ▶</button>
+  <button type="button" id="cc2a-rei">Volver al inicio</button>
+</div>
+<div class="readout texto" id="cc2a-out" aria-live="polite"></div>
+<div class="cc2a-lienzo"><svg id="cc2a-barra" viewBox="0 0 760 120" role="img" aria-label="Segundos acumulados del cliente y del agente, por tramo"></svg></div>
+<div class="legend" id="cc2a-ley"></div></div></section>
+<section><h2>Lo que queda: registros de la llamada, grabación, ticket y métricas</h2><div class="prose"><p>Cuando la llamada termina, quedan huellas en varios sistemas. Ninguna la ve Héctor, pero todas se usan.</p><p><b>El registro de la llamada.</b> La central y el ACD guardan una fila por cada llamada, el <b>CDR</b> (<i>Call Detail Record</i>, registro detallado de llamada): número que llama, número marcado, hora de entrada, hora de respuesta, hora de fin, cola, agente, opción del IVR, tiempo en cola, tiempo de conversación, tiempo en espera, trabajo posterior, tipificación y si fue abandonada o transferida. Junto al CDR, muchos sistemas guardan el detalle de cada cambio de estado de la llamada y del agente. Es la fuente de casi todos los números del centro.</p><p><b>La grabación.</b> Un archivo de audio con los datos para encontrarlo: fecha, hora, número, agente, cola, duración. Paula podrá elegirla para su muestra de calidad, y si Héctor reclama dentro de un mes que le dijeron otra cosa, se puede escuchar qué se dijo.</p><p><b>El ticket y la ficha.</b> En el CRM de Fibra Ejemplo, la ficha de Héctor tiene un contacto nuevo, con su tipificación y la nota de Lucía, asociado al incidente masivo de la zona. En el de Banco Ejemplo, la ficha de Patricia muestra la tarjeta 4417 bloqueada, el pedido de reposición y el caso para el área de fraudes.</p><p><b>Las métricas.</b> Con los registros de todas las llamadas, los reportes calculan cuántas se contestaron antes de 20 segundos, cuánto duraron en promedio, cuántas se abandonaron, cuántas se resolvieron al primer contacto. La pantalla de la pared de Mónica se actualiza cada pocos segundos con esos datos, y el sistema de Sergio guarda el historial para pronosticar el próximo lunes.</p></div><figure class="fig fig-esquema" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:740px" role="img" aria-label="Lo que queda de una llamada. Arriba, la llamada de Héctor del lunes a las 9:00. De ella salen cuatro flechas a cuatro depósitos. El registro de la llamada o CDR, con horas de entrada, respuesta y fin, cola, agente y tiempos, lo usan Mónica en el tablero y Sergio para pronosticar. La grabación, con fecha, número, agente y cola para buscarla, la usa Paula para calidad y sirve ante reclamos. El ticket en el CRM, asociado al incidente masivo, lo usa el próximo agente y dispara el aviso cuando vuelva el servicio. La tipificación, sin servicio por falla masiva, alimenta los reportes de motivos para Fibra Ejemplo.">
+  <defs>
+    <marker id="c2d4-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+  <rect x="300" y="14" width="360" height="62" rx="12" class="c-enl"/>
+  <text x="480" y="40" text-anchor="middle" class="t t-b">La llamada de Héctor</text>
+  <text x="480" y="62" text-anchor="middle" class="t" style="font-size:12px">lunes 9:00 · 0800-555-0100 · atendió Lucía</text>
+  <path d="M340 76 C340 110 120 100 120 126" class="ln" style="stroke-width:1.8" marker-end="url(#c2d4-fl)"/>
+  <path d="M440 76 C440 110 360 100 360 126" class="ln" style="stroke-width:1.8" marker-end="url(#c2d4-fl)"/>
+  <path d="M520 76 C520 110 600 100 600 126" class="ln" style="stroke-width:1.8" marker-end="url(#c2d4-fl)"/>
+  <path d="M620 76 C620 110 840 100 840 126" class="ln" style="stroke-width:1.8" marker-end="url(#c2d4-fl)"/>
+
+  <g class="t">
+    <rect x="14" y="130" width="212" height="150" rx="10" class="c-red"/>
+    <text x="26" y="154" class="t-b">Registro (CDR)</text>
+    <text x="26" y="178" style="font-size:12px">entrada 9:00:00</text>
+    <text x="26" y="196" style="font-size:12px">respuesta tras 16 s de cola</text>
+    <text x="26" y="214" style="font-size:12px">conversación 240 s</text>
+    <text x="26" y="232" style="font-size:12px">espera 20 s · posterior 60 s</text>
+    <text x="26" y="250" style="font-size:12px">cola, agente, opción del IVR</text>
+    <text x="26" y="268" style="font-size:12px">no abandonada, no transferida</text>
+
+    <rect x="254" y="130" width="212" height="150" rx="10" class="c-tra"/>
+    <text x="266" y="154" class="t-b">Grabación</text>
+    <text x="266" y="178" style="font-size:12px">audio de los dos lados</text>
+    <text x="266" y="196" style="font-size:12px">fecha, hora y número</text>
+    <text x="266" y="214" style="font-size:12px">agente y cola</text>
+    <text x="266" y="232" style="font-size:12px">duración</text>
+    <text x="266" y="250" style="font-size:12px">se guarda por el plazo</text>
+    <text x="266" y="268" style="font-size:12px">que fije el contrato o la ley</text>
+
+    <rect x="494" y="130" width="212" height="150" rx="10" class="d-sis"/>
+    <text x="506" y="154" class="t-b">Ticket en el CRM</text>
+    <text x="506" y="178" style="font-size:12px">contacto nuevo en la ficha</text>
+    <text x="506" y="196" style="font-size:12px">nota de Lucía</text>
+    <text x="506" y="214" style="font-size:12px">asociado al incidente</text>
+    <text x="506" y="232" style="font-size:12px">masivo de la zona</text>
+    <text x="506" y="250" style="font-size:12px">aviso por SMS cuando</text>
+    <text x="506" y="268" style="font-size:12px">vuelva el servicio</text>
+
+    <rect x="734" y="130" width="212" height="150" rx="10" class="c-apl"/>
+    <text x="746" y="154" class="t-b">Tipificación</text>
+    <text x="746" y="178" style="font-size:12px">motivo: sin servicio</text>
+    <text x="746" y="196" style="font-size:12px">causa: falla masiva</text>
+    <text x="746" y="214" style="font-size:12px">conocida</text>
+    <text x="746" y="232" style="font-size:12px">resultado: informado,</text>
+    <text x="746" y="250" style="font-size:12px">sin visita</text>
+    <text x="746" y="268" style="font-size:12px">encuesta: 4 de 5, resuelto</text>
+  </g>
+
+  <g class="t t-m" style="font-size:12px">
+    <line x1="120" y1="280" x2="120" y2="306" class="ln" marker-end="url(#c2d4-fl)"/>
+    <text x="120" y="326" text-anchor="middle" class="t-b">Mónica y Sergio</text>
+    <text x="120" y="344" text-anchor="middle">tablero en tiempo real</text>
+    <text x="120" y="362" text-anchor="middle">y pronóstico del lunes</text>
+    <line x1="360" y1="280" x2="360" y2="306" class="ln" marker-end="url(#c2d4-fl)"/>
+    <text x="360" y="326" text-anchor="middle" class="t-b">Paula</text>
+    <text x="360" y="344" text-anchor="middle">muestra de calidad</text>
+    <text x="360" y="362" text-anchor="middle">y reclamos</text>
+    <line x1="600" y1="280" x2="600" y2="306" class="ln" marker-end="url(#c2d4-fl)"/>
+    <text x="600" y="326" text-anchor="middle" class="t-b">El próximo agente</text>
+    <text x="600" y="344" text-anchor="middle">ve lo que ya se le dijo</text>
+    <text x="600" y="362" text-anchor="middle">a Héctor</text>
+    <line x1="840" y1="280" x2="840" y2="306" class="ln" marker-end="url(#c2d4-fl)"/>
+    <text x="840" y="326" text-anchor="middle" class="t-b">Fibra Ejemplo</text>
+    <text x="840" y="344" text-anchor="middle">cuántas llamadas</text>
+    <text x="840" y="362" text-anchor="middle">generó la falla</text>
+  </g>
+</svg></div><figcaption><b>Lo que queda de una llamada.</b> En el centro, la llamada de Héctor. De ella salen cuatro flechas a cuatro depósitos. El registro de la llamada (CDR), con sus horas y tiempos, alimenta los reportes y el sistema de turnos. La grabación, con sus datos de búsqueda, alimenta la calidad y los reclamos. El ticket en el CRM, asociado al incidente, alimenta el historial del cliente y el aviso cuando vuelva el servicio. La tipificación alimenta los reportes de motivos. Debajo de cada depósito, quién lo usa: Mónica, Sergio, Paula y el próximo agente que atienda a Héctor.</figcaption></figure><div class="prose"><p>Ahora mira las dos llamadas juntas, como estados que se suceden con sus tiempos. Cada estado se puede acortar o eliminar, y cada uno tiene un dueño.</p></div><figure class="fig fig-comparacion" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 380" style="min-width:760px" role="img" aria-label="Las dos llamadas como estados, en barras horizontales sobre un eje de minutos. Héctor, lunes a las 9:00: del lado del cliente, red y central 4 segundos, IVR 36, cola 16 (Lucía contesta a las 9:00:56), conversación 150, espera 20, conversación 90 (cuelga a las 9:05:16) y encuesta 25, unos 5 minutos y 41 segundos; del lado de Lucía, conversación, espera, conversación y 60 segundos de trabajo posterior hasta las 9:06:16, con un AHT de 320 segundos. Patricia, domingo a las 22:40: red y central 4, IVR 34, cola 11, timbre 2, conversación 100, espera 15 y conversación 65, unos 3 minutos y 51 segundos; del lado de Gabriel, AHT de 240 segundos con 60 de trabajo posterior.">
+  <text x="12" y="34" class="t t-b k-red">HÉCTOR · lunes 9:00 · Fibra Ejemplo</text>
+  <text x="12" y="64" class="t t-b">Cliente</text><text x="12" y="81" class="t t-m" style="font-size:12px">5 min 41 s</text>
+  <rect x="170.0" y="48" width="7.6" height="34" class="c-red"/>
+  <rect x="177.6" y="48" width="68.4" height="34" class="c-apl"/>
+  <text x="211.8" y="70" text-anchor="middle" class="t t-b" style="font-size:12px">36 s</text>
+  <rect x="246.0" y="48" width="30.4" height="34" class="c-fis"/>
+  <text x="261.2" y="70" text-anchor="middle" class="t t-b" style="font-size:12px">16</text>
+  <rect x="276.4" y="48" width="285.0" height="34" class="c-enl"/>
+  <text x="418.9" y="70" text-anchor="middle" class="t t-b" style="font-size:12px">150 s</text>
+  <rect x="561.4" y="48" width="38.0" height="34" class="c-tra"/>
+  <text x="580.4" y="70" text-anchor="middle" class="t t-b" style="font-size:12px">20</text>
+  <rect x="599.4" y="48" width="171.0" height="34" class="c-enl"/>
+  <text x="684.9" y="70" text-anchor="middle" class="t t-b" style="font-size:12px">90 s</text>
+  <rect x="770.4" y="48" width="47.5" height="34" class="d-casa"/>
+  <text x="794.1" y="70" text-anchor="middle" class="t t-b" style="font-size:12px">25</text>
+  <text x="12" y="106" class="t t-b">Lucía</text><text x="12" y="123" class="t t-m" style="font-size:12px">AHT 320 s</text>
+  <rect x="276.4" y="90" width="285.0" height="34" class="c-enl"/>
+  <text x="418.9" y="112" text-anchor="middle" class="t t-b" style="font-size:12px">150 s</text>
+  <rect x="561.4" y="90" width="38.0" height="34" class="c-tra"/>
+  <text x="580.4" y="112" text-anchor="middle" class="t t-b" style="font-size:12px">20</text>
+  <rect x="599.4" y="90" width="171.0" height="34" class="c-enl"/>
+  <text x="684.9" y="112" text-anchor="middle" class="t t-b" style="font-size:12px">90 s</text>
+  <rect x="770.4" y="90" width="114.0" height="34" class="d-sis"/>
+  <text x="827.4" y="112" text-anchor="middle" class="t t-b" style="font-size:12px">60 s</text>
+  <text x="12" y="172" class="t t-b k-enl">PATRICIA · domingo 22:40 · Banco Ejemplo</text>
+  <text x="12" y="202" class="t t-b">Cliente</text><text x="12" y="219" class="t t-m" style="font-size:12px">3 min 51 s</text>
+  <rect x="170.0" y="186" width="7.6" height="34" class="c-red"/>
+  <rect x="177.6" y="186" width="64.6" height="34" class="c-apl"/>
+  <text x="209.9" y="208" text-anchor="middle" class="t t-b" style="font-size:12px">34 s</text>
+  <rect x="242.2" y="186" width="20.9" height="34" class="c-fis"/>
+  <rect x="263.1" y="186" width="3.8" height="34" class="caja"/>
+  <rect x="266.9" y="186" width="190.0" height="34" class="c-enl"/>
+  <text x="361.9" y="208" text-anchor="middle" class="t t-b" style="font-size:12px">100 s</text>
+  <rect x="456.9" y="186" width="28.5" height="34" class="c-tra"/>
+  <text x="471.1" y="208" text-anchor="middle" class="t t-b" style="font-size:12px">15</text>
+  <rect x="485.4" y="186" width="123.5" height="34" class="c-enl"/>
+  <text x="547.1" y="208" text-anchor="middle" class="t t-b" style="font-size:12px">65 s</text>
+  <text x="12" y="244" class="t t-b">Gabriel</text><text x="12" y="261" class="t t-m" style="font-size:12px">AHT 240 s</text>
+  <rect x="263.1" y="228" width="3.8" height="34" class="caja"/>
+  <rect x="266.9" y="228" width="190.0" height="34" class="c-enl"/>
+  <text x="361.9" y="250" text-anchor="middle" class="t t-b" style="font-size:12px">100 s</text>
+  <rect x="456.9" y="228" width="28.5" height="34" class="c-tra"/>
+  <text x="471.1" y="250" text-anchor="middle" class="t t-b" style="font-size:12px">15</text>
+  <rect x="485.4" y="228" width="123.5" height="34" class="c-enl"/>
+  <text x="547.1" y="250" text-anchor="middle" class="t t-b" style="font-size:12px">65 s</text>
+  <rect x="608.9" y="228" width="114.0" height="34" class="d-sis"/>
+  <text x="665.9" y="250" text-anchor="middle" class="t t-b" style="font-size:12px">60 s</text>
+  <line x1="170" y1="278" x2="892" y2="278" class="ln"/><line x1="170.0" y1="274" x2="170.0" y2="282" class="ln"/><text x="170.0" y="298" text-anchor="middle" class="t t-m" style="font-size:12px">0 min</text><line x1="284.0" y1="274" x2="284.0" y2="282" class="ln"/><text x="284.0" y="298" text-anchor="middle" class="t t-m" style="font-size:12px">1 min</text><line x1="398.0" y1="274" x2="398.0" y2="282" class="ln"/><text x="398.0" y="298" text-anchor="middle" class="t t-m" style="font-size:12px">2 min</text><line x1="512.0" y1="274" x2="512.0" y2="282" class="ln"/><text x="512.0" y="298" text-anchor="middle" class="t t-m" style="font-size:12px">3 min</text><line x1="626.0" y1="274" x2="626.0" y2="282" class="ln"/><text x="626.0" y="298" text-anchor="middle" class="t t-m" style="font-size:12px">4 min</text><line x1="740.0" y1="274" x2="740.0" y2="282" class="ln"/><text x="740.0" y="298" text-anchor="middle" class="t t-m" style="font-size:12px">5 min</text><line x1="854.0" y1="274" x2="854.0" y2="282" class="ln"/><text x="854.0" y="298" text-anchor="middle" class="t t-m" style="font-size:12px">6 min</text>
+  <rect x="12" y="322" width="16" height="16" rx="3" class="c-red"/><text x="36" y="335" class="t" style="font-size:12px">red y central</text><rect x="247" y="322" width="16" height="16" rx="3" class="c-apl"/><text x="271" y="335" class="t" style="font-size:12px">IVR</text><rect x="482" y="322" width="16" height="16" rx="3" class="c-fis"/><text x="506" y="335" class="t" style="font-size:12px">cola</text><rect x="717" y="322" width="16" height="16" rx="3" class="caja"/><text x="741" y="335" class="t" style="font-size:12px">timbre</text><rect x="12" y="348" width="16" height="16" rx="3" class="c-enl"/><text x="36" y="361" class="t" style="font-size:12px">conversación</text><rect x="247" y="348" width="16" height="16" rx="3" class="c-tra"/><text x="271" y="361" class="t" style="font-size:12px">espera</text><rect x="482" y="348" width="16" height="16" rx="3" class="d-casa"/><text x="506" y="361" class="t" style="font-size:12px">encuesta</text><rect x="717" y="348" width="16" height="16" rx="3" class="d-sis"/><text x="741" y="361" class="t" style="font-size:12px">trabajo posterior</text>
+</svg></div><figcaption><b>Las dos llamadas como estados.</b> Dos pares de barras sobre un mismo eje de minutos, divididas en tramos de colores en el orden en que ocurren. La barra de arriba de cada par es lo que vive el cliente: red y central, IVR, cola, timbre, conversación, espera dentro de la llamada, conversación otra vez y, en el caso de Héctor, la encuesta. La de abajo es lo que ocupa al agente: empieza cuando suena su puesto y termina con el trabajo posterior, que el cliente no ve. La llamada de Héctor dura unos 5 minutos y 41 segundos del lado del cliente (entra a la cola a las 9:00:40, Lucía contesta a las 9:00:56 y Héctor cuelga a las 9:05:16), y la de Patricia algo menos de 4. A la izquierda, el AHT de cada agente: 320 y 240 segundos.</figcaption></figure><div class="prose"><p>Fíjate dónde se va el tiempo en cada una. En la de Héctor, la conversación domina, pero el IVR se lleva más de medio minuto, y vale la pena: si el aviso de falla convence a uno de cada tres clientes de colgar sin pedir agente, ese medio minuto ahorra muchas llamadas completas. En la de Patricia, la identificación en el IVR es un tramo largo, pero hace que Gabriel no tenga que preguntar nada antes de bloquear. Prueba qué pasa si sacas piezas o si falta un agente.</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Línea de tiempo</h3></div><p class="hint">Compara la llamada de Héctor del lunes a las nueve con la de Patricia del domingo a la noche. Quita el agente que falta, apaga el reconocimiento del número en el IVR o la ficha en pantalla, y mira cómo cambian los tramos, el tiempo total del cliente y el AHT que paga el centro.</p><style>
+[id="02-lab-2"] .cc2b-lienzo{overflow-x:auto}
+[id="02-lab-2"] svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="02-lab-2"] .cc2b-tx{fill:var(--muted);font-size:12px}
+[id="02-lab-2"] .cc2b-tb{fill:var(--ink);font-size:13px;font-weight:700}
+[id="02-lab-2"] .cc2b-in{fill:var(--card);font-size:11.5px;font-weight:700}
+[id="02-lab-2"] .cc2b-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+</style>
+<div class="btns" role="group" aria-label="Qué piezas funcionan">
+  <button type="button" id="cc2b-falta" aria-pressed="false">Falta un agente en cada cola</button>
+  <button type="button" id="cc2b-ani" aria-pressed="true">El IVR reconoce el número</button>
+  <button type="button" id="cc2b-cti" aria-pressed="true">Ficha en pantalla (CTI)</button>
+  <button type="button" id="cc2b-aviso" aria-pressed="true">Aviso de falla masiva</button>
+</div>
+<div class="cc2b-lienzo"><svg id="cc2b-svg" viewBox="0 0 760 290" role="img" aria-label="Tramos de la llamada de Héctor y de la de Patricia, del lado del cliente y del agente"></svg></div>
+<div class="legend" id="cc2b-ley"></div>
+<div class="cc2b-cols">
+  <div class="readout texto" id="cc2b-h" aria-live="polite"></div>
+  <div class="readout texto" id="cc2b-p" aria-live="polite"></div>
+</div>
+<p class="hint">La espera en la cola y los agentes necesarios salen de Erlang C con las llamadas de esa media hora (420 por hora en Fibra Ejemplo, 60 por hora en el banco) y el AHT de la cola, suponiendo que el cambio afecta a todas sus llamadas. El capítulo 5 explica la fórmula.</p></div><div class="caso"><b>Un caso real</b><p>Un centro de contacto de la región que atiende a un operador FTTH revisó los registros de un mes y encontró que el tramo más largo de las llamadas de soporte no era la conversación, sino los primeros 50 segundos con el agente: preguntar el nombre, el documento, la dirección, buscar al cliente y abrir el sistema de red en otra pantalla. El IVR ya pedía el documento, pero ese dato no llegaba al agente, porque la CTI no estaba integrada con el CRM del operador. Integrarla bajó el AHT en casi un minuto por llamada sin cambiar nada de lo que se conversaba. La lección: antes de pedir que los agentes hablen más rápido, conviene medir cuánto de cada llamada se va en buscar lo que el sistema ya sabía.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en un área que no es el centro de contacto, la próxima vez que llames a una empresa cuenta los estados: cuánto tardó en contestar el menú, cuántas opciones escuchaste, cuánto esperaste, si el agente ya sabía quién eras y cuántas veces te pusieron en espera. Es la misma cuenta que hacen los analistas con los registros. Y si tu área diseña un proceso que termina en «el cliente llama al centro de contacto», pregúntate qué datos necesita el agente para resolver sin repreguntar, y cómo llegan a su pantalla.</p></div><div class="prose"><p>La idea con la que cierra este capítulo es la que vas a ver aplicada en todos los demás: <b>una llamada es una secuencia de estados con tiempos medibles; mejorar la atención es acortar o eliminar estados.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué son el ANI y el DNIS, y para qué usa cada uno el centro de contacto?</summary><p>El ANI es el número que llama: sirve para reconocer al cliente. El DNIS es el número marcado: sirve para saber a qué empresa o servicio va la llamada cuando varias llegan por las mismas troncales.</p></details><details><summary>¿Qué cuatro cosas pueden pasarle a una llamada que espera en la cola?</summary><p>Que la atienda un agente, que el cliente cuelgue (abandono), que el cliente acepte la devolución de llamada y conserve su lugar en una cola virtual, o que se desborde a otra cola o a otro sitio.</p></details><details><summary>¿Qué tres cosas pasan en el instante en que el ACD entrega la llamada al agente?</summary><p>Suena el softphone del agente (a veces con un mensaje susurrado), la CTI abre la ficha del cliente en su pantalla y arranca la grabación.</p></details><details><summary>¿En qué se diferencia una transferencia sin aviso de una con aviso?</summary><p>En la transferencia sin aviso la llamada salta al otro agente sin explicación y el cliente suele repetir su caso; en la transferencia con aviso el primer agente explica el caso antes de pasar la llamada.</p></details><details><summary>¿De qué se compone el AHT y cuánto vale en la llamada de Héctor?</summary><p>De la conversación, las esperas dentro de la llamada y el trabajo posterior. En la de Héctor: 240 + 20 + 60 = 320 segundos.</p></details><details><summary>¿Por qué el trabajo posterior cuenta en el costo de la llamada aunque el cliente ya colgó?</summary><p>Porque mientras el agente tipifica y anota, el ACD no le entrega llamadas nuevas: ese tiempo ocupa al agente igual que la conversación.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se gestiona en tu país la base de datos de números gratuitos y quién decide qué operador atiende cada 0800?<small>Pista: busca el plan nacional de numeración de tu regulador de telecomunicaciones.</small></li><li>¿Por qué el número que llama (caller ID) se puede falsificar y qué es STIR/SHAKEN?<small>Pista: busca «caller ID spoofing STIR SHAKEN».</small></li><li>¿Qué diferencia hay entre las variantes µ-law y A-law del códec G.711 y por qué cada región del mundo usa una?<small>Pista: busca «G.711 mu-law A-law regiones».</small></li><li>¿Qué es la escala CSAT y en qué se diferencia de preguntar por la resolución?<small>Pista: busca «customer satisfaction score CSAT vs first contact resolution».</small></li><li>¿Cuánto tiempo deben guardarse las grabaciones de llamadas de un banco en tu país?<small>Pista: busca la norma del supervisor bancario sobre conservación de registros.</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/22-voz-sobre-ip.html" target="_blank" rel="noopener">Voz sobre IP: SIP, RTP y la telefonía del operador, capítulo 22 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/35-atencion-al-cliente.html" target="_blank" rel="noopener">Atención al cliente: canales, tickets y mesa de ayuda, capítulo 35 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://wiki.wireshark.org/SampleCaptures" target="_blank" rel="noopener">Capturas de ejemplo de Wireshark, con llamadas SIP y RTP (inglés) <small>herramienta</small></a><a class="vid" href="https://www.wireshark.org/docs/wsug_html_chunked/ChTelVoipCalls.html" target="_blank" rel="noopener">Wireshark: el diálogo VoIP Calls (inglés) <small>referencia</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc3261" target="_blank" rel="noopener">RFC 3261: SIP, Session Initiation Protocol (inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const SIS=[['tel','Celular de Héctor',10,8],['red','Red pública',160,8],['cen','SBC y central',310,8],['ivr','IVR',460,8],['acd','ACD (cola)',610,8],
+             ['neg','Sistemas Fibra Ej.',85,62],['age','Lucía y escritorio',235,62],['gra','Grabación',385,62],['rep','Registros (CDR)',535,62]];
+  const SEG={red:['var(--c-red)','red y central'],ivr:['var(--c-apl)','IVR'],cola:['var(--c-fis)','cola'],tim:['var(--muted)','timbre'],conv:['var(--c-enl)','conversación'],esp:['var(--c-tra)','espera'],enc:['var(--d-casa)','encuesta'],acw:['var(--d-sis)','trabajo posterior']};
+  // c: segundos del cliente; a: segundos del agente
+  const P=[
+    {t:'Héctor marca el 0800-555-0100',d:'Su operador ve que es un número gratuito, busca a quién se entrega y la manda por la red pública hasta la troncal SIP de Contacto Uno. El SBC la deja pasar y la central mira el número marcado.',s:['tel','red','cen'],c:4,a:0,g:'red'},
+    {t:'Bienvenida y aviso de grabación',d:'La central aplicó su plan de marcación: 0800-555-0100 va al IVR de Fibra Ejemplo. El IVR saluda y avisa que la llamada se graba.',s:['ivr'],c:8,a:0,g:'ivr'},
+    {t:'El IVR reconoce el número',d:'Busca el número que llama en el CRM: es Héctor Salinas, casa 118, manzana 8. Pregunta el estado de la zona: falla masiva desde las 8:40. Héctor no tuvo que marcar nada.',s:['ivr','neg'],c:2,a:0,g:'ivr'},
+    {t:'Aviso de falla masiva',d:'«Detectamos una falla en su zona desde las 8:40; estimamos restablecer el servicio antes de la una. Para recibir un aviso por SMS, marque 1. Para hablar con un agente, marque 0.»',s:['ivr'],c:23,a:0,g:'ivr'},
+    {t:'Héctor marca 0',d:'Quiere saber si debe quedarse en casa. El IVR pasa la llamada al ACD con lo que averiguó: quién es, que escuchó el aviso y que pidió agente.',s:['tel','ivr','acd'],c:3,a:0,g:'ivr'},
+    {t:'Espera en la cola',d:'No hay agentes libres: es el séptimo en la fila. Oye el mensaje de espera y música. Con 43 agentes conectados, la espera media de esta media hora ronda los 16 segundos. Entró a la cola a las 9:00:40.',s:['acd'],c:16,a:0,g:'cola'},
+    {t:'Suena el puesto de Lucía',d:'El ACD elige a Lucía, la agente libre que más tiempo llevaba esperando. Su softphone suena y ella contesta a las 9:00:56; la CTI abre la ficha de Héctor con el estado de su ONT y arranca la grabación.',s:['acd','age','neg','gra'],c:0,a:0,g:'tim'},
+    {t:'Conversación',d:'«Señor Salinas, veo que tenemos una falla en su zona.» Lucía confirma lo que ve en pantalla y escucha la pregunta de Héctor: ¿tiene que estar en casa?',s:['tel','age','gra'],c:150,a:150,g:'conv'},
+    {t:'Espera: Lucía consulta a Mónica',d:'Héctor oye música. Lucía le escribe a Mónica, que revisa el incidente: la cuadrilla empalma el cable en la calle y no necesita entrar a las casas.',s:['age'],c:20,a:20,g:'esp'},
+    {t:'Conversación: respuesta y cierre',d:'«No necesita estar en casa; el servicio vuelve solo.» Lucía lo anota en el aviso de restablecimiento y le explica qué hacer si después sigue en rojo.',s:['tel','age','gra'],c:90,a:90,g:'conv'},
+    {t:'Héctor cuelga y responde la encuesta',d:'La central lo pasa a dos preguntas del IVR: satisfacción del 1 al 5 y si se resolvió su consulta. Marca 4 y 1.',s:['tel','ivr','rep'],c:25,a:0,g:'enc'},
+    {t:'Lucía hace el trabajo posterior',d:'Al mismo tiempo que la encuesta, Lucía tipifica «sin servicio, falla masiva conocida, sin visita», escribe una nota y asocia el contacto al incidente. Mientras tanto no recibe llamadas.',s:['age','neg'],c:0,a:60,g:'acw'},
+    {t:'Lo que queda',d:'El registro de la llamada con todas sus horas, la grabación, el ticket en el CRM y los datos que actualizan el tablero de Mónica y el historial de Sergio.',s:['cen','gra','rep','neg'],c:0,a:0,g:null}
+  ];
+  let i=0;
+  const mapa=$('#cc2a-mapa');
+  mapa.innerHTML=SIS.map(s=>'<g class="cc2a-b" data-k="'+s[0]+'"><rect x="'+s[2]+'" y="'+s[3]+'" width="140" height="42" rx="8"/><text x="'+(s[2]+70)+'" y="'+(s[3]+26)+'" text-anchor="middle">'+s[1]+'</text></g>').join('');
+  $('#cc2a-ley').innerHTML=Object.keys(SEG).map(k=>'<span><i style="background:'+SEG[k][0]+'"></i>'+SEG[k][1]+'</span>').join('');
+  const hora=s=>{const t=9*3600+s;const h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');};
+  function draw(){
+    const p=P[i];
+    mapa.querySelectorAll('.cc2a-b').forEach(g=>g.classList.toggle('on',p.s.includes(g.dataset.k)));
+    let tc=0,ta=0;for(let k=0;k<=i;k++){tc+=P[k].c;ta+=P[k].a;}
+    const tcCuelga=P.slice(0,10).reduce((a,b)=>a+b.c,0);
+    const reloj=i>=11?hora(tcCuelga+60):hora(tc);
+    $('#cc2a-out').innerHTML='<span class="cc2a-paso">Paso '+(i+1)+' de '+P.length+': '+p.t+'</span><span class="cc2a-reloj">'+reloj+'</span><span>'+p.d+'</span>'+
+      '<span><b>Este paso suma:</b> '+(p.c?p.c+' s al cliente':'')+(p.c&&p.a?' y ':'')+(p.a?p.a+' s a la agente':'')+(!p.c&&!p.a?'nada: ocurre después de la llamada':'')+'.</span>'+
+      '<span><b>Tiempo del cliente:</b> '+tc+' s · <b>tiempo de la agente:</b> '+ta+' s'+(i>=11?' (AHT de esta llamada: '+ta+' s)':'')+'</span>';
+    // barras
+    const X=t=>100+t*1.6;
+    let h='<text x="8" y="34" class="cc2a-tx">cliente</text><text x="8" y="84" class="cc2a-tx">agente</text>';
+    let xc=0,xa=56;
+    for(let k=0;k<=i;k++){const q=P[k];if(!q.g)continue;
+      if(q.c){h+='<rect x="'+X(xc)+'" y="16" width="'+(q.c*1.6)+'" height="28" rx="2" style="fill:'+SEG[q.g][0]+'"/>';xc+=q.c;}
+      if(q.a){const start=(q.g==='acw')?tcCuelga:xa;h+='<rect x="'+X(start)+'" y="66" width="'+(q.a*1.6)+'" height="28" rx="2" style="fill:'+SEG[q.g][0]+'"/>';xa=start+q.a;}
+    }
+    for(let t=0;t<=400;t+=60)h+='<line x1="'+X(t)+'" y1="98" x2="'+X(t)+'" y2="104" style="stroke:var(--muted)"/><text x="'+X(t)+'" y="116" text-anchor="middle" class="cc2a-tx">'+(t/60)+' min</text>';
+    $('#cc2a-barra').innerHTML=h;
+    $('#cc2a-ant').disabled=i===0;$('#cc2a-sig').disabled=i===P.length-1;
+  }
+  $('#cc2a-sig').addEventListener('click',()=>{if(i<P.length-1){i++;draw();}});
+  $('#cc2a-ant').addEventListener('click',()=>{if(i>0){i--;draw();}});
+  $('#cc2a-rei').addEventListener('click',()=>{i=0;draw();});
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const COL={red:'var(--c-red)',ivr:'var(--c-apl)',cola:'var(--c-fis)',tim:'var(--muted)',conv:'var(--c-enl)',esp:'var(--c-tra)',enc:'var(--d-casa)',acw:'var(--d-sis)'};
+  const NOM={red:'red y central',ivr:'IVR',cola:'cola',tim:'timbre',conv:'conversación',esp:'espera',enc:'encuesta',acw:'trabajo posterior'};
+  function erlb(A,N){let b=1;for(let k=1;k<=N;k++)b=A*b/(k+A*b);return b;}
+  function erlc(A,N){if(N<=A)return 1;const b=erlb(A,N);return N*b/(N-A*(1-b));}
+  function asa(A,N,aht){return N<=A?Infinity:erlc(A,N)*aht/(N-A);}
+  function sl(A,N,aht,T){return N<=A?0:1-erlc(A,N)*Math.exp(-(N-A)*T/aht);}
+  function nec(calls,aht){const A=calls*aht/3600;let N=Math.floor(A)+1;while(sl(A,N,aht,20)<0.8)N++;return N;}
+  const st={falta:false,ani:true,cti:true,aviso:true};
+  function llamada(q){
+    // q: 'h' o 'p'
+    const H=q==='h';
+    let ivr=H?36:34,talk=H?240:165,hold=H?20:15,acw=60,nota=[];
+    const aviso=H&&st.aviso&&st.ani;
+    if(!st.ani){ivr+=H?15:12;nota.push(H?'Sin reconocer el número, el IVR le pide a Héctor su número de cliente (+15 s) y no puede saber que su zona tiene una falla.':'Sin reconocer el número, el IVR le pide a Patricia su documento y una clave (+12 s).');}
+    if(H&&!aviso){ivr-=20;talk+=40;if(st.ani)nota.push('Sin el aviso, el IVR ahorra 20 s, pero Lucía tiene que averiguar la falla con Héctor en la línea (+40 s de conversación).');else nota.push('Sin aviso posible, Lucía averigua la falla en la conversación (+40 s).');}
+    if(!st.cti){talk+=H?45:50;nota.push(H?'Sin ficha en pantalla, Lucía pregunta nombre y dirección y busca a Héctor en dos sistemas (+45 s).':'Sin ficha en pantalla, Gabriel vuelve a identificar a Patricia antes de bloquear (+50 s).');}
+    const aht=talk+hold+acw, calls=H?420:60, base=H?43:7, N=base-(st.falta?1:0), A=calls*aht/3600;
+    const w=asa(A,N,aht), slv=sl(A,N,aht,20), need=nec(calls,aht);
+    const t2=H?90:65, t1=talk-t2;
+    const colaR=isFinite(w)?Math.round(w):Infinity, cola=Math.min(colaR,300);
+    const cli=[['red',4],['ivr',ivr],['cola',cola],['tim',H?0:2],['conv',t1],['esp',hold],['conv',t2]].concat(H?[['enc',25]]:[]);
+    const age=[['tim',H?0:2],['conv',t1],['esp',hold],['conv',t2],['acw',acw]];
+    return {cli,age,aht,N,w,slv,need,nota,ivr,cola,colaR,talk,hold,t0:4+ivr+cola,total:cli.reduce((a,b)=>a+b[1],0)-cola+colaR,inf:!isFinite(w),cap:colaR>300};
+  }
+  const BASE={h:null,p:null};
+  function fila(y,segs,t0,X){let h='',t=t0;segs.forEach(s=>{const w=s[1]*1.25;if(w<=0)return;h+='<rect x="'+X(t).toFixed(1)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="26" rx="2" style="fill:'+COL[s[0]]+'"/>';if(w>30&&s[0]!=='red')h+='<text x="'+(X(t)+w/2).toFixed(1)+'" y="'+(y+18)+'" text-anchor="middle" class="cc2b-in">'+s[1]+'</text>';t+=s[1];});return h;}
+  function draw(){
+    const H=llamada('h'),P=llamada('p');
+    if(!BASE.h){BASE.h=H;BASE.p=P;}
+    const X=t=>92+t*1.25;
+    let s='<text x="8" y="22" class="cc2b-tb">Héctor · lunes 9:00</text>'+
+      '<text x="8" y="50" class="cc2b-tx">cliente</text>'+fila(34,H.cli,0,X)+
+      '<text x="8" y="84" class="cc2b-tx">Lucía</text>'+fila(68,H.age,H.t0,X)+
+      '<text x="8" y="140" class="cc2b-tb">Patricia · domingo 22:40</text>'+
+      '<text x="8" y="168" class="cc2b-tx">cliente</text>'+fila(152,P.cli,0,X)+
+      '<text x="8" y="202" class="cc2b-tx">Gabriel</text>'+fila(186,P.age,P.t0,X);
+    for(let t=0;t<=520;t+=60)s+='<line x1="'+X(t)+'" y1="232" x2="'+X(t)+'" y2="238" style="stroke:var(--muted)"/><text x="'+X(t)+'" y="252" text-anchor="middle" class="cc2b-tx">'+(t/60)+' min</text>';
+    s+='<line x1="'+X(0)+'" y1="232" x2="'+X(520)+'" y2="232" style="stroke:var(--line)"/>';
+    if(H.cap||P.cap)s+='<text x="'+X(0)+'" y="280" class="cc2b-tx" style="fill:var(--warm)">La espera pasa de 5 minutos: la barra de la cola está cortada. Cerca del límite, cada segundo de AHT pesa.</text>';
+    $('#cc2b-svg').innerHTML=s;
+    const dif=(a,b,u)=>{if(u===undefined)u=' s';const d=a-b;if(!isFinite(d))return '';return d?(' <span class="'+(d>0?'warn':'ok')+'">('+(d>0?'+':'')+d+u+')</span>'):'';};
+    const pct=(x,t)=>Math.round(x/t*100)+' %';
+    function txt(L,B,nom,ag){
+      const max=L.cli.slice().sort((a,b)=>b[1]-a[1])[0];
+      return '<span class="big">'+nom+'</span>'+
+        '<span>Tiempo del cliente: '+(L.inf?'sin límite':L.total+' s')+dif(L.total,B.total)+'</span>'+
+        '<span>Cola: '+(L.inf?'sin techo':L.colaR+' s')+dif(L.colaR,B.colaR)+' con '+L.N+' agentes · nivel de servicio '+Math.round(L.slv*100)+' % en 20 s</span>'+
+        '<span>AHT de '+ag+': '+L.aht+' s'+dif(L.aht,B.aht)+' · para el 80/20 harían falta '+L.need+' agentes'+dif(L.need,B.need,'')+'</span>'+
+        '<span>'+(L.inf?'Donde más se fue el tiempo: en la cola, que crece sin parar.':'Donde más se fue el tiempo: '+(L.colaR>max[1]?'cola':NOM[max[0]])+' ('+pct(Math.max(max[1],L.colaR),L.total)+'); IVR '+pct(L.ivr,L.total)+', cola '+pct(L.colaR,L.total)+'.')+'</span>'+
+        (L.nota.length?'<span>'+L.nota.join(' ')+'</span>':'');
+    }
+    $('#cc2b-h').innerHTML=txt(H,BASE.h,'La llamada de Héctor','Lucía');
+    $('#cc2b-p').innerHTML=txt(P,BASE.p,'La llamada de Patricia','Gabriel');
+    $('#cc2b-aviso').disabled=!st.ani;
+  }
+  $('#cc2b-ley').innerHTML=Object.keys(COL).map(k=>'<span><i style="background:'+COL[k]+'"></i>'+NOM[k]+'</span>').join('');
+  ['falta','ani','cti','aviso'].forEach(k=>{const b=$('#cc2b-'+k);b.addEventListener('click',()=>{st[k]=!st[k];b.setAttribute('aria-pressed',st[k]?'true':'false');draw();});});
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Central y troncales SIP · Cómo funciona un call center · Cómo funciona un call center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un centro de contacto por dentro, para operadores y para bancos: la llamada de punta a punta, la central y las troncales SIP, el IVR, la distribución de llamadas, la ficha del cliente, la grabación y la calidad, la gestión de la fuerza de trabajo, los marcadores, la omnicanalidad, las métricas y el contact center en la nube.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="central-y-troncales-sip">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>call center</b></a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 13</span><h1>La central telefónica y las troncales SIP</h1><p class="lede">Toda llamada entra por un tubo de capacidad fija y la recibe un programa que decide a dónde va. Este capítulo abre la central del centro de contacto, sus reglas de marcación, las troncales que la conectan con el mundo, la puerta de seguridad que la protege y el puesto donde trabaja el agente.</p></header>
+<section><div class="prose"><p>Son las 8:55 del lunes. Julián, el jefe de tecnología de Contacto Uno, mira en su pantalla un número que casi nadie más en el edificio conoce: cuántas llamadas hay abiertas en las troncales en este momento. Marca 31. En cinco minutos empieza la hora más cargada de la semana y, desde las 8:40, hay una falla en Las Acacias que hace sonar más los teléfonos de Fibra Ejemplo. Julián sabe que el número de agentes es asunto de Sergio, pero el número de llamadas que caben a la vez por los tubos que conectan el centro con el mundo es asunto suyo. Si ese tubo se llena, la siguiente persona que marque el 0800 no oirá un menú ni una música: oirá el tono de ocupado, y el centro de contacto ni siquiera sabrá que llamó.</p><p>En el capítulo anterior, la llamada de Héctor pasó por la troncal, el SBC y la central en cuatro segundos. Este capítulo se detiene en esos cuatro segundos: qué es una central, cómo decide a dónde va cada número, qué es una troncal y cuántas hacen falta, qué hace la puerta de seguridad de la voz y con qué trabaja el agente en su puesto.</p></div></section>
+<section><h2>De la operadora con cables a la central por software</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en las películas antiguas: una señorita con auriculares frente a un tablero lleno de agujeros y cables. Suena un timbre, ella enchufa un cable, pregunta «¿con quién lo comunico?», y conecta ese cable al agujero de la oficina que corresponde. Si la oficina está ocupada, dice «la línea está ocupada, ¿desea esperar?». Si todas las líneas que salen del edificio están en uso, nadie más puede llamar hacia afuera hasta que alguien cuelgue. Una central moderna hace exactamente eso, millones de veces más rápido y sin la señorita: recibe la llamada, decide con qué conectarla y sabe cuántas líneas quedan libres.</p></div><div class="prose"><p>Ese tablero se llamaba <b>cuadro conmutador</b> (<i>switchboard</i>), y cada empresa grande tenía el suyo para repartir las llamadas entre sus oficinas. A esa central privada, que conecta los teléfonos internos de una empresa entre sí y con la red pública, se le llama <b>PBX</b> (<i>Private Branch Exchange</i>, central privada).</p><p>La historia de la PBX tiene cuatro etapas, y en todas la idea es la misma:</p><ol class="steps"><li><span><b>Manual.</b> La operadora conecta con cables. Hasta los años sesenta en muchas empresas.</span></li><li><span><b>Electromecánica y luego digital.</b> Relés primero y, desde los años ochenta, computadoras especializadas que conectan las llamadas en forma digital. La voz viaja por circuitos dedicados: cada llamada ocupa un canal fijo de principio a fin. A esa forma de transmitir, en la que cada conversación tiene su turno fijo en un cable compartido, se le llama <b>TDM</b> (<i>Time Division Multiplexing</i>, multiplexación por división de tiempo).</span></li><li><span><b>IP.</b> Desde los años 2000, la central es un programa que corre en un servidor común y la voz viaja como paquetes de datos por la red de la empresa. Los teléfonos se conectan al mismo cable que las computadoras. Es la <b>IP-PBX</b>.</span></li><li><span><b>En la nube.</b> La central ya no está en el edificio: se alquila como un servicio y los agentes se conectan a ella por Internet. El capítulo <a href="12-contact-center-en-la-nube.html">El contact center en la nube</a> cuenta qué cambia.</span></li></ol></div><figure class="fig fig-esquema" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 340" style="min-width:740px" role="img" aria-label="Cuatro generaciones de la central telefónica, de izquierda a derecha. Manual: una operadora conecta con cables en un cuadro conmutador; la voz viaja por cables dedicados. Digital: una central en un armario con tarjetas; la voz viaja por canales fijos de un circuito digital (TDM). IP: la central es un programa en un servidor; la voz viaja en paquetes por la red de la empresa. Nube: la central se alquila como servicio; la voz viaja en paquetes por Internet o por enlaces privados. La función no cambia: recibir la llamada, decidir a dónde va y contar las líneas libres.">
+  <defs>
+    <marker id="c3d1-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker>
+  </defs>
+  <line x1="20" y1="300" x2="940" y2="300" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#c3d1-fl)"/>
+  <g class="t t-b" text-anchor="middle">
+    <text x="120" y="28">1. Manual</text><text x="350" y="28">2. Digital</text><text x="580" y="28">3. IP</text><text x="810" y="28">4. En la nube</text>
+  </g>
+  
+  <rect x="40" y="44" width="160" height="120" rx="10" class="caja"/>
+  <g style="fill:var(--muted)">
+    <circle cx="65" cy="70" r="5"/><circle cx="95" cy="70" r="5"/><circle cx="125" cy="70" r="5"/><circle cx="155" cy="70" r="5"/><circle cx="180" cy="70" r="5"/>
+    <circle cx="65" cy="98" r="5"/><circle cx="95" cy="98" r="5"/><circle cx="125" cy="98" r="5"/><circle cx="155" cy="98" r="5"/><circle cx="180" cy="98" r="5"/>
+  </g>
+  <path d="M65 70 C70 150 150 150 155 98" style="fill:none;stroke:var(--c-fis);stroke-width:2.4"/>
+  <path d="M95 98 C100 150 175 150 180 70" style="fill:none;stroke:var(--c-red);stroke-width:2.4"/>
+  <text x="120" y="156" text-anchor="middle" class="t" style="font-size:12px">cuadro conmutador</text>
+
+  
+  <rect x="280" y="44" width="140" height="120" rx="8" class="caja"/>
+  <g class="c-red">
+    <rect x="296" y="58" width="14" height="80" rx="2"/><rect x="316" y="58" width="14" height="80" rx="2"/><rect x="336" y="58" width="14" height="80" rx="2"/><rect x="356" y="58" width="14" height="80" rx="2"/><rect x="376" y="58" width="14" height="80" rx="2"/><rect x="396" y="58" width="10" height="80" rx="2"/>
+  </g>
+  <text x="350" y="156" text-anchor="middle" class="t" style="font-size:12px">armario con tarjetas</text>
+
+  
+  <rect x="510" y="58" width="140" height="34" rx="6" class="c-apl"/>
+  <rect x="510" y="100" width="140" height="34" rx="6" class="c-apl"/>
+  <circle cx="528" cy="75" r="4" style="fill:var(--c-apl)"/><circle cx="528" cy="117" r="4" style="fill:var(--c-apl)"/>
+  <text x="590" y="80" text-anchor="middle" class="t t-b" style="font-size:12px">central IP</text>
+  <text x="590" y="122" text-anchor="middle" class="t" style="font-size:12px">un programa</text>
+  <text x="580" y="156" text-anchor="middle" class="t" style="font-size:12px">servidor del edificio</text>
+
+  
+  <path d="M740 130 C710 130 710 92 740 92 C742 66 782 58 798 78 C812 56 856 62 856 92 C886 92 886 130 856 130 Z" class="c-enl"/>
+  <text x="798" y="112" text-anchor="middle" class="t t-b" style="font-size:12px">plataforma</text>
+  <text x="810" y="156" text-anchor="middle" class="t" style="font-size:12px">se alquila por agente</text>
+
+  <g class="t" style="font-size:12px">
+    <text x="120" y="196" text-anchor="middle" class="t-b">la voz viaja por</text>
+    <text x="120" y="214" text-anchor="middle">cables dedicados</text>
+    <text x="350" y="196" text-anchor="middle" class="t-b">la voz viaja por</text>
+    <text x="350" y="214" text-anchor="middle">canales fijos (TDM)</text>
+    <text x="580" y="196" text-anchor="middle" class="t-b">la voz viaja en</text>
+    <text x="580" y="214" text-anchor="middle">paquetes por la red local</text>
+    <text x="810" y="196" text-anchor="middle" class="t-b">la voz viaja en</text>
+    <text x="810" y="214" text-anchor="middle">paquetes por Internet</text>
+  </g>
+  <g class="t t-m" style="font-size:12px" text-anchor="middle">
+    <text x="120" y="290">hasta los años sesenta</text>
+    <text x="350" y="290">desde los ochenta</text>
+    <text x="580" y="290">desde los 2000</text>
+    <text x="810" y="290">desde los 2010</text>
+  </g>
+  <rect x="200" y="236" width="560" height="32" rx="16" class="caja"/>
+  <text x="480" y="257" text-anchor="middle" class="t t-b" style="font-size:12px">Siempre lo mismo: recibir, decidir a dónde va y contar las líneas libres</text>
+</svg></div><figcaption><b>Cuatro generaciones de la central.</b> De izquierda a derecha: la operadora con su cuadro de cables, la central digital en un armario con sus tarjetas, la central IP como un programa en un servidor y la central en la nube, alquilada por Internet. Debajo de cada una, cómo viaja la voz: por cables dedicados, por canales fijos de un circuito digital, por paquetes en la red de la empresa y por paquetes a través de Internet. La función no cambia: recibir la llamada, decidir a dónde va y contar las líneas libres.</figcaption></figure><div class="prose"><p>En un centro de contacto, la central tiene un trabajo más exigente que en una oficina. En una oficina, la mayoría de las llamadas son internas o salientes, y pocas suenan a la vez. En Contacto Uno, a las nueve de un lunes, entran decenas de llamadas por minuto, cada una tiene que ir a un IVR, una cola o un agente, y ninguna puede perderse. Por eso la central de un centro de contacto casi siempre trabaja junto al IVR y al ACD, y muchos productos traen las tres cosas en el mismo paquete.</p></div></section>
+<section><h2>La central telefónica (PBX): extensiones, grupos y planes de marcación</h2><div class="prose"><p>La central tiene tres conceptos que conviene conocer.</p><p><b>Extensiones</b> (<i>extensions</i>). Cada teléfono interno tiene un número corto, por ejemplo de cuatro dígitos. En Contacto Uno, los puestos de los agentes usan números que empiezan con 2: el de Lucía es una extensión 2XXX y el de Mónica, otra. Una extensión no es un aparato, sino una cuenta: Lucía puede iniciar sesión en cualquier puesto y su extensión la sigue.</p><p><b>Grupos</b> (<i>ring groups</i> o <i>hunt groups</i>). Un número que hace sonar varias extensiones, todas a la vez o una tras otra hasta que alguien conteste. Es la forma más simple de repartir llamadas y sirve para una oficina chica. Un centro de contacto necesita más: colas con espera, reglas de prioridad y métricas. Eso es el <b>ACD</b> (<i>Automatic Call Distribution</i>, distribución automática de llamadas), y la central le entrega las llamadas a él. El capítulo <a href="05-acd-y-distribucion.html">ACD y distribución</a> lo explica.</p><p><b>El plan de marcación</b> (<i>dial plan</i>). Es el conjunto de reglas con que la central decide qué hacer con cada número. Se lee de arriba hacia abajo y cada regla tiene dos partes: un patrón que dice qué números le corresponden y una acción que dice qué hacer con ellos. Las reglas pueden depender del número marcado, del número que llama, de la hora o del estado de una cola.</p><p>El plan de marcación de Contacto Uno, simplificado, se parece a esto:</p><div class="tbl"><table><thead><tr><th>Si llega…</th><th>Haz esto</th></tr></thead><tbody><tr><td>Una llamada al 0800-555-0100</td><td>Mándala al IVR de Fibra Ejemplo</td></tr><tr><td>Una llamada al 0800-555-0200</td><td>Mándala al IVR de Banco Ejemplo</td></tr><tr><td>Un número de cuatro dígitos que empieza con 2</td><td>Llama a esa extensión</td></tr><tr><td>Un 9 seguido de un número externo, desde un supervisor</td><td>Sácala por la troncal</td></tr><tr><td>Un 9 seguido de un número externo, desde un agente</td><td>Recházala con un mensaje</td></tr><tr><td>Cualquier otra cosa</td><td>Mensaje de «número no válido»</td></tr></tbody></table></div><p>Y algunas reglas condicionales: si la cola de Fibra Ejemplo tiene más de cierta cantidad de llamadas esperando, las nuevas se desbordan al sitio alterno de Contacto Uno en otra ciudad; si alguien llama a la línea de ventas fuera de horario, oye un mensaje con el horario.</p><p>En las centrales de código abierto, el plan de marcación se escribe en un archivo de texto. En Asterisk, por ejemplo, se escribe en <code>extensions.conf</code> y una regla para las extensiones de los agentes se parece a esto, donde <code>_2XXX</code> quiere decir «un 2 seguido de tres dígitos cualesquiera»:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">[agentes]</span>
+<span class="ln">exten =&gt; _2XXX,1,Dial(PJSIP/${EXTEN},20)</span>
+<span class="ln"> same =&gt; n,VoiceMail(${EXTEN})</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Se lee así: si se marca un número de cuatro dígitos que empieza con 2, primero haz sonar esa extensión durante 20 segundos; si no contesta, mándala a su buzón de voz. Las plataformas comerciales y las de la nube hacen lo mismo con un editor gráfico de flujos, arrastrando cajas.</p></div><figure class="fig fig-esquema" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:740px" role="img" aria-label="Plan de marcación de Contacto Uno como árbol de decisiones. La central recibe un número y prueba las reglas de arriba hacia abajo. Si es el 0800-555-0100, va al IVR de Fibra Ejemplo, y si la cola tiene demasiadas llamadas esperando, se desborda al sitio alterno. Si es el 0800-555-0200, va al IVR de Banco Ejemplo. Si es un número de cuatro dígitos que empieza con 2, llama a la extensión del agente y, si no contesta en 20 segundos, va al buzón. Si es un 9 seguido de un número externo, sale por la troncal solo si quien marca es supervisor; si no, oye un mensaje de no autorizado. Cualquier otro número termina en un mensaje de número no válido.">
+  <defs>
+    <marker id="c3d2-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+    <marker id="c3d2-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+  </defs>
+  <rect x="10" y="20" width="150" height="56" rx="10" class="c-red"/>
+  <text x="85" y="44" text-anchor="middle" class="t t-b">La central</text>
+  <text x="85" y="63" text-anchor="middle" class="t" style="font-size:12px">recibe un número</text>
+  <path d="M160 48 H196" class="ln" style="stroke-width:1.8" marker-end="url(#c3d2-fl)"/>
+
+  <g class="t">
+    
+    <rect x="200" y="24" width="190" height="48" rx="24" class="caja"/><text x="295" y="53" text-anchor="middle" class="t-b t-mono" style="font-size:12px">¿0800-555-0100?</text>
+    <rect x="200" y="104" width="190" height="48" rx="24" class="caja"/><text x="295" y="133" text-anchor="middle" class="t-b t-mono" style="font-size:12px">¿0800-555-0200?</text>
+    <rect x="200" y="184" width="190" height="48" rx="24" class="caja"/><text x="295" y="213" text-anchor="middle" class="t-b" style="font-size:12px">¿2 y tres dígitos?</text>
+    <rect x="200" y="264" width="190" height="48" rx="24" class="caja"/><text x="295" y="293" text-anchor="middle" class="t-b" style="font-size:12px">¿9 + número externo?</text>
+    <rect x="200" y="356" width="190" height="48" rx="24" class="caja"/><text x="295" y="385" text-anchor="middle" class="t-b" style="font-size:12px">cualquier otro</text>
+    <g style="font-size:12px" class="t-m">
+      <path d="M295 72 V102" class="ln" marker-end="url(#c3d2-fl)"/><text x="303" y="92">no</text>
+      <path d="M295 152 V182" class="ln" marker-end="url(#c3d2-fl)"/><text x="303" y="172">no</text>
+      <path d="M295 232 V262" class="ln" marker-end="url(#c3d2-fl)"/><text x="303" y="252">no</text>
+      <path d="M295 312 V354" class="ln" marker-end="url(#c3d2-fl)"/><text x="303" y="338">no</text>
+    </g>
+
+    
+    <path d="M390 48 H446" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#c3d2-ok)"/><text x="404" y="40" style="font-size:12px">sí</text>
+    <rect x="450" y="24" width="190" height="48" rx="8" class="c-apl"/><text x="545" y="53" text-anchor="middle" class="t-b">IVR Fibra Ejemplo</text>
+    <path d="M640 48 H696" class="ln ln-d" marker-end="url(#c3d2-fl)"/>
+    <text x="668" y="40" text-anchor="middle" style="font-size:12px">si la cola</text>
+    <text x="668" y="66" text-anchor="middle" style="font-size:12px">desborda</text>
+    <rect x="700" y="24" width="240" height="48" rx="8" class="caja"/><text x="820" y="53" text-anchor="middle" class="t-b">Sitio alterno</text>
+
+    <path d="M390 128 H446" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#c3d2-ok)"/><text x="404" y="120" style="font-size:12px">sí</text>
+    <rect x="450" y="104" width="190" height="48" rx="8" class="c-apl"/><text x="545" y="133" text-anchor="middle" class="t-b">IVR Banco Ejemplo</text>
+
+    <path d="M390 208 H446" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#c3d2-ok)"/><text x="404" y="200" style="font-size:12px">sí</text>
+    <rect x="450" y="184" width="190" height="48" rx="8" class="c-enl"/><text x="545" y="213" text-anchor="middle" class="t-b">Extensión del agente</text>
+    <path d="M640 208 H696" class="ln ln-d" marker-end="url(#c3d2-fl)"/>
+    <text x="668" y="200" text-anchor="middle" style="font-size:12px">20 s sin</text>
+    <text x="668" y="226" text-anchor="middle" style="font-size:12px">respuesta</text>
+    <rect x="700" y="184" width="240" height="48" rx="8" class="caja"/><text x="820" y="213" text-anchor="middle" class="t-b">Buzón de voz</text>
+
+    <path d="M390 288 H446" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#c3d2-ok)"/><text x="404" y="280" style="font-size:12px">sí</text>
+    <rect x="450" y="264" width="190" height="48" rx="24" class="caja"/><text x="545" y="293" text-anchor="middle" class="t-b" style="font-size:12px">¿marca un supervisor?</text>
+    <path d="M640 280 H696" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#c3d2-ok)"/><text x="668" y="274" text-anchor="middle" style="font-size:12px">sí</text>
+    <rect x="700" y="252" width="240" height="40" rx="8" class="c-red"/><text x="820" y="277" text-anchor="middle" class="t-b">Sale por la troncal</text>
+    <path d="M620 312 V326 H696" class="ln" marker-end="url(#c3d2-fl)"/><text x="660" y="320" text-anchor="middle" style="font-size:12px">no</text>
+    <rect x="700" y="306" width="240" height="40" rx="8" class="caja"/><text x="820" y="331" text-anchor="middle" class="t-b" style="fill:var(--warm)">Mensaje: no autorizado</text>
+
+    <path d="M390 380 H696" class="ln" marker-end="url(#c3d2-fl)"/>
+    <rect x="700" y="360" width="240" height="40" rx="8" class="caja"/><text x="820" y="385" text-anchor="middle" class="t-b" style="fill:var(--warm)">Mensaje: número no válido</text>
+  </g>
+</svg></div><figcaption><b>El plan de marcación de Contacto Uno.</b> A la izquierda, la central recibe un número. Las reglas se prueban de arriba hacia abajo, como un árbol de decisiones. El 0800-555-0100 va al IVR de Fibra Ejemplo y, si la cola está desbordada, al sitio alterno. El 0800-555-0200 va al IVR de Banco Ejemplo. Los números 2XXX van a las extensiones de los agentes y, si no contestan, al buzón. El 9 más un número externo sale por la troncal solo si quien marca es supervisor. Todo lo demás termina en un mensaje de número no válido. Cada hoja del árbol es un destino.</figcaption></figure><div class="prose"><p>Un plan de marcación es poder y es riesgo. Una regla mal escrita puede mandar todas las llamadas del banco al IVR del operador, o dejar que cualquier extensión llame a números internacionales caros. Por eso Julián prueba cada cambio con llamadas de prueba antes de aplicarlo, y por eso conviene que lo pruebes tú también.</p></div><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Plan de marcación</h3></div><p class="hint">Cambia las reglas de la central: a dónde va cada número gratuito, quién puede sacar llamadas al exterior y qué pasa cuando la cola de Fibra Ejemplo se llena. Después elige una llamada o escribe un número y aprieta «Llamar» para ver qué reglas recorre y a dónde llega.</p><style>
+[id="03-lab-2"] .cc3b-h{font:700 .78rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+[id="03-lab-2"] .cc3b-fila{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+[id="03-lab-2"] .cc3b-fila label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);flex:1 1 200px;min-width:0}
+[id="03-lab-2"] .cc3b-fila input[type=text]{font:500 .95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+[id="03-lab-2"] .cc3b-traza{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+[id="03-lab-2"] .cc3b-traza li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;font:500 .9rem var(--f-body)}
+[id="03-lab-2"] .cc3b-traza li::before{content:"·";font:700 1rem var(--f-mono);color:var(--muted);text-align:center}
+[id="03-lab-2"] .cc3b-traza li.si::before{content:"✓";color:var(--good)}
+[id="03-lab-2"] .cc3b-traza li.no::before{content:"–";color:var(--muted)}
+[id="03-lab-2"] .cc3b-traza li.mal::before{content:"!";color:var(--warm)}
+[id="03-lab-2"] .cc3b-dest{font:700 1.05rem var(--f-display);color:var(--accent)}
+[id="03-lab-2"] .cc3b-dest.mal{color:var(--warm)}
+</style>
+<p class="cc3b-h">Las reglas de la central</p>
+<div class="opciones">
+  <label>El 0800-555-0100 va a
+    <select id="cc3b-r1"><option value="ivrF" selected>IVR de Fibra Ejemplo</option><option value="ivrB">IVR de Banco Ejemplo</option><option value="colF">Directo a la cola de Fibra Ejemplo</option><option value="buzon">Buzón de voz</option></select></label>
+  <label>El 0800-555-0200 va a
+    <select id="cc3b-r2"><option value="ivrB" selected>IVR de Banco Ejemplo</option><option value="ivrF">IVR de Fibra Ejemplo</option><option value="colB">Directo a la cola del banco</option><option value="buzon">Buzón de voz</option></select></label>
+  <label>Las extensiones 2XXX
+    <select id="cc3b-r3"><option value="20" selected>Suenan 20 s y luego buzón</option><option value="sin">Suenan sin límite</option><option value="bloq">Bloqueadas</option></select></label>
+  <label>El 9 + número externo
+    <select id="cc3b-r4"><option value="sup" selected>Solo supervisores</option><option value="todos">Cualquier puesto</option><option value="nadie">Nadie</option></select></label>
+  <label>Si la cola de Fibra Ejemplo se desborda
+    <select id="cc3b-r5"><option value="alterno" selected>Al sitio alterno</option><option value="callback">Ofrecer devolución de llamada</option><option value="msg">Mensaje y colgar</option><option value="nada">Nada: sigue entrando a la cola</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Se desborda con más de <output id="cc3b-limv">20</output><input type="range" id="cc3b-lim" min="5" max="40" step="1" value="20" aria-label="Llamadas esperando a partir de las cuales se desborda"></label>
+  <label class="ctl">Llamadas esperando ahora en la cola de Fibra Ejemplo <output id="cc3b-espv">6</output><input type="range" id="cc3b-esp" min="0" max="40" step="1" value="6" aria-label="Llamadas esperando ahora en la cola de Fibra Ejemplo"></label>
+</div>
+<p class="cc3b-h">Haz una llamada</p>
+<div class="cc3b-fila">
+  <label>Llamada de ejemplo
+    <select id="cc3b-ej">
+      <option value="0">Héctor llama al 0800-555-0100</option>
+      <option value="1">Patricia llama al 0800-555-0200</option>
+      <option value="2">Lucía marca la extensión 2100 de Mónica</option>
+      <option value="3">Un agente marca 9 y un celular</option>
+      <option value="4">Mónica marca 9 y un celular</option>
+      <option value="5">Un agente marca 9 y un número internacional</option>
+      <option value="6">Llega una llamada al 0800-555-0199, que no es de nadie</option>
+    </select></label>
+  <label>o escribe el número
+    <input type="text" id="cc3b-num" value="0800-555-0100" inputmode="tel" aria-label="Número marcado"></label>
+  <label>Quién marca
+    <select id="cc3b-org"><option value="ext" selected>Un cliente desde afuera</option><option value="age">Un agente</option><option value="sup">Una supervisora</option></select></label>
+  <div class="btns"><button type="button" class="primary" id="cc3b-llamar">Llamar</button></div>
+</div>
+<div class="readout texto" id="cc3b-out" aria-live="polite"></div></div></section>
+<section><h2>Troncales: de los circuitos E1 a las troncales SIP</h2><div class="prose"><p>Una <b>troncal</b> (<i>trunk</i>) es la conexión entre la central del centro de contacto y la red pública. Por ella entran las llamadas de los clientes y salen las del marcador y los agentes. Lo importante de una troncal es cuántas llamadas lleva a la vez, y eso depende de su tipo.</p><h3>El circuito E1</h3><p>Durante décadas, la troncal típica fue el <b>E1</b>, un circuito digital normalizado por la UIT-T (recomendación G.704) que se usa en casi todo el mundo salvo Norteamérica y Japón. Un E1 transmite 2,048 Mbit/s divididos en 32 turnos fijos (<i>timeslots</i>) de 64 kbit/s. Uno se usa para sincronizar, otro para la señalización (los mensajes de «llamada entrante al número tal», «contestó», «colgó») y los otros <b>30 llevan voz</b>: un E1 son 30 llamadas a la vez, ni una más. En Norteamérica se usa el <b>T1</b>, con 24 canales en 1,544 Mbit/s.</p><p>Cada canal de 64 kbit/s lleva una llamada con el códec <b>G.711</b> (UIT-T G.711), la forma estándar de convertir la voz en números: 8.000 muestras por segundo de 8 bits cada una. Es la calidad de la telefonía de toda la vida.</p><p>Un centro de contacto que necesitaba 60 llamadas a la vez contrataba dos E1, con dos cables físicos y dos tarjetas en la central. Si al año siguiente necesitaba 70, tenía que contratar un tercero completo, aunque usara solo 10 canales de los 30 nuevos, y esperar semanas a que el operador lo instalara.</p><h3>La troncal SIP</h3><p>Hoy casi todos los centros usan <b>troncales SIP</b> (<i>SIP trunks</i>). En lugar de un circuito con canales fijos, la troncal es una conexión de datos (por Internet o, mejor, por un enlace privado con el operador) por la que viajan llamadas de voz sobre IP. La llamada se arma y se cierra con mensajes <b>SIP</b> (<i>Session Initiation Protocol</i>, protocolo de inicio de sesión) y la voz viaja en paquetes <b>RTP</b> (<i>Real-time Transport Protocol</i>, protocolo de transporte en tiempo real); cómo funcionan por dentro está en el capítulo <a href="https://aaramirez.github.io/telco/22-voz-sobre-ip.html" target="_blank" rel="noopener">Voz sobre IP de Cómo funciona un telco</a>.</p><p>Con una troncal SIP, la capacidad ya no la fijan los cables sino dos números:</p><ul><li><b>Las sesiones simultáneas contratadas</b> (<i>concurrent sessions</i> o <i>channels</i>): cuántas llamadas a la vez permite el operador. Se contratan de a una o de a diez, y se pueden ampliar en horas.</li><li><b>El ancho de banda del enlace</b>: cada llamada en G.711 ocupa unos 64 kbit/s de voz más las cabeceras de los paquetes, unos 80 kbit/s por sentido medidos en IP con paquetes cada 20 milisegundos. Con códecs comprimidos se ocupa menos, a cambio de algo de calidad.</li></ul></div><figure class="fig fig-comparacion" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 390" style="min-width:740px" role="img" aria-label="Comparación entre un circuito E1 y una troncal SIP. Arriba, el E1 de 2,048 Mbit/s dibujado como 32 carriles de 64 kilobits por segundo: el carril 0 sincroniza, el 16 lleva la señalización y los otros 30 llevan voz; la llamada 31 no encuentra carril y suena ocupado. Abajo, la troncal SIP: un enlace de datos donde viajan mezclados los paquetes de muchas llamadas, limitado por las sesiones contratadas y el ancho de banda. A la derecha, la comparación: capacidad, 30 llamadas por E1 frente a las sesiones contratadas; ampliar, otro E1 completo en semanas frente a cambiar el contrato en horas; ancho por llamada, 64 kilobits fijos frente a unos 80 en IP con G.711; si se corta, sin llamadas en ese E1 frente a pasar a otro operador o sitio; llega por un cable dedicado frente a Internet o un enlace privado.">
+  <text x="14" y="30" class="t t-b k-red">CIRCUITO E1 · 2,048 Mbit/s</text>
+  <rect x="14" y="44" width="560" height="120" rx="10" class="caja"/>
+  <rect x="24.0" y="56" width="16" height="70" rx="2" class="c-fis"/>
+  <rect x="41.2" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="58.4" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="75.6" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="92.8" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="110.0" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="127.2" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="144.4" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="161.6" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="178.8" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="196.0" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="213.2" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="230.4" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="247.6" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="264.8" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="282.0" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="299.2" y="56" width="16" height="70" rx="2" class="c-tra"/>
+  <rect x="316.4" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="333.6" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="350.8" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="368.0" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="385.2" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="402.4" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="419.6" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="436.8" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="454.0" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="471.2" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="488.4" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="505.6" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="522.8" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="540.0" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <rect x="557.2" y="56" width="16" height="70" rx="2" class="c-enl"/>
+  <text x="32" y="146" text-anchor="middle" class="t t-b k-fis" style="font-size:12px">0</text>
+  <text x="307.2" y="146" text-anchor="middle" class="t t-b k-tra" style="font-size:12px">16</text>
+  <text x="300" y="158" text-anchor="middle" class="t" style="font-size:12px">32 turnos de 64 kbit/s: 1 sincroniza, 1 señaliza, 30 llevan voz</text>
+  <path d="M590 92 H620" class="ln" style="stroke:var(--warm);stroke-width:2"/><path d="M604 84 l12 16 M616 84 l-12 16" style="stroke:var(--warm);stroke-width:2.4"/>
+  <text x="596" y="74" class="t t-b" style="font-size:12px;fill:var(--warm)">llamada 31:</text><text x="596" y="120" class="t t-b" style="font-size:12px;fill:var(--warm)">ocupado</text>
+  <text x="14" y="214" class="t t-b k-apl">TRONCAL SIP · enlace de datos</text>
+  <rect x="14" y="228" width="560" height="120" rx="60" class="c-apl" style="fill-opacity:.35"/>
+  <rect x="45" y="246" width="18" height="12" rx="3" style="fill:var(--c-enl)"/>
+  <rect x="98" y="246" width="18" height="12" rx="3" style="fill:var(--c-tra)"/>
+  <rect x="128" y="246" width="18" height="12" rx="3" style="fill:var(--c-enl)"/>
+  <rect x="153" y="246" width="18" height="12" rx="3" style="fill:var(--d-casa)"/>
+  <rect x="213" y="246" width="18" height="12" rx="3" style="fill:var(--c-enl)"/>
+  <rect x="246" y="246" width="18" height="12" rx="3" style="fill:var(--d-casa)"/>
+  <rect x="285" y="246" width="18" height="12" rx="3" style="fill:var(--c-red)"/>
+  <rect x="342" y="246" width="18" height="12" rx="3" style="fill:var(--c-fis)"/>
+  <rect x="374" y="246" width="18" height="12" rx="3" style="fill:var(--c-enl)"/>
+  <rect x="431" y="246" width="18" height="12" rx="3" style="fill:var(--c-fis)"/>
+  <rect x="487" y="246" width="18" height="12" rx="3" style="fill:var(--c-red)"/>
+  <rect x="518" y="246" width="18" height="12" rx="3" style="fill:var(--c-fis)"/>
+  <rect x="55" y="270" width="18" height="12" rx="3" style="fill:var(--c-fis)"/>
+  <rect x="82" y="270" width="18" height="12" rx="3" style="fill:var(--d-casa)"/>
+  <rect x="120" y="270" width="18" height="12" rx="3" style="fill:var(--c-tra)"/>
+  <rect x="164" y="270" width="18" height="12" rx="3" style="fill:var(--c-red)"/>
+  <rect x="198" y="270" width="18" height="12" rx="3" style="fill:var(--c-fis)"/>
+  <rect x="225" y="270" width="18" height="12" rx="3" style="fill:var(--d-casa)"/>
+  <rect x="283" y="270" width="18" height="12" rx="3" style="fill:var(--c-enl)"/>
+  <rect x="343" y="270" width="18" height="12" rx="3" style="fill:var(--d-casa)"/>
+  <rect x="395" y="270" width="18" height="12" rx="3" style="fill:var(--c-fis)"/>
+  <rect x="453" y="270" width="18" height="12" rx="3" style="fill:var(--d-casa)"/>
+  <rect x="485" y="270" width="18" height="12" rx="3" style="fill:var(--c-tra)"/>
+  <rect x="533" y="270" width="18" height="12" rx="3" style="fill:var(--c-tra)"/>
+  <rect x="45" y="294" width="18" height="12" rx="3" style="fill:var(--c-fis)"/>
+  <rect x="101" y="294" width="18" height="12" rx="3" style="fill:var(--c-enl)"/>
+  <rect x="128" y="294" width="18" height="12" rx="3" style="fill:var(--c-tra)"/>
+  <rect x="177" y="294" width="18" height="12" rx="3" style="fill:var(--c-fis)"/>
+  <rect x="222" y="294" width="18" height="12" rx="3" style="fill:var(--c-tra)"/>
+  <rect x="274" y="294" width="18" height="12" rx="3" style="fill:var(--c-red)"/>
+  <rect x="338" y="294" width="18" height="12" rx="3" style="fill:var(--c-red)"/>
+  <rect x="365" y="294" width="18" height="12" rx="3" style="fill:var(--c-red)"/>
+  <rect x="414" y="294" width="18" height="12" rx="3" style="fill:var(--c-tra)"/>
+  <rect x="449" y="294" width="18" height="12" rx="3" style="fill:var(--c-fis)"/>
+  <rect x="491" y="294" width="18" height="12" rx="3" style="fill:var(--d-casa)"/>
+  <rect x="528" y="294" width="18" height="12" rx="3" style="fill:var(--d-casa)"/>
+  <rect x="46" y="318" width="18" height="12" rx="3" style="fill:var(--c-enl)"/>
+  <rect x="99" y="318" width="18" height="12" rx="3" style="fill:var(--c-fis)"/>
+  <rect x="153" y="318" width="18" height="12" rx="3" style="fill:var(--d-casa)"/>
+  <rect x="212" y="318" width="18" height="12" rx="3" style="fill:var(--c-enl)"/>
+  <rect x="249" y="318" width="18" height="12" rx="3" style="fill:var(--c-red)"/>
+  <rect x="285" y="318" width="18" height="12" rx="3" style="fill:var(--c-enl)"/>
+  <rect x="310" y="318" width="18" height="12" rx="3" style="fill:var(--c-enl)"/>
+  <rect x="370" y="318" width="18" height="12" rx="3" style="fill:var(--c-fis)"/>
+  <rect x="424" y="318" width="18" height="12" rx="3" style="fill:var(--c-fis)"/>
+  <rect x="448" y="318" width="18" height="12" rx="3" style="fill:var(--c-fis)"/>
+  <rect x="485" y="318" width="18" height="12" rx="3" style="fill:var(--c-red)"/>
+  <text x="300" y="370" text-anchor="middle" class="t" style="font-size:12px">paquetes de muchas llamadas mezclados; límite: sesiones contratadas y ancho de banda</text>
+  <text x="660" y="30" class="t t-b t-m">COMPARACIÓN</text>
+  <text x="660" y="58" class="t t-b k-red" style="font-size:12px">primera línea: E1</text><text x="790" y="58" class="t t-b k-apl" style="font-size:12px">segunda: troncal SIP</text>
+  <line x1="660" y1="82" x2="950" y2="82" style="stroke:var(--line)"/>
+  <text x="660" y="100" class="t t-b" style="font-size:12px">Capacidad</text>
+  <text x="660" y="118" class="t k-red" style="font-size:12px">30 llamadas por E1</text>
+  <text x="660" y="136" class="t k-apl" style="font-size:12px">las sesiones contratadas</text>
+  <line x1="660" y1="142" x2="950" y2="142" style="stroke:var(--line)"/>
+  <text x="660" y="160" class="t t-b" style="font-size:12px">Ampliar</text>
+  <text x="660" y="178" class="t k-red" style="font-size:12px">otro E1 completo, semanas</text>
+  <text x="660" y="196" class="t k-apl" style="font-size:12px">cambiar el contrato, horas</text>
+  <line x1="660" y1="202" x2="950" y2="202" style="stroke:var(--line)"/>
+  <text x="660" y="220" class="t t-b" style="font-size:12px">Ancho por llamada</text>
+  <text x="660" y="238" class="t k-red" style="font-size:12px">64 kbit/s fijos</text>
+  <text x="660" y="256" class="t k-apl" style="font-size:12px">unos 80 kbit/s en IP (G.711)</text>
+  <line x1="660" y1="262" x2="950" y2="262" style="stroke:var(--line)"/>
+  <text x="660" y="280" class="t t-b" style="font-size:12px">Si se corta</text>
+  <text x="660" y="298" class="t k-red" style="font-size:12px">sin llamadas en ese E1</text>
+  <text x="660" y="316" class="t k-apl" style="font-size:12px">pasar a otro operador o sitio</text>
+  <line x1="660" y1="322" x2="950" y2="322" style="stroke:var(--line)"/>
+  <text x="660" y="340" class="t t-b" style="font-size:12px">Llega por</text>
+  <text x="660" y="358" class="t k-red" style="font-size:12px">un cable dedicado</text>
+  <text x="660" y="376" class="t k-apl" style="font-size:12px">Internet o un enlace privado</text>
+</svg></div><figcaption><b>E1 frente a troncal SIP.</b> Arriba, un E1: un tubo dividido en 32 carriles iguales; uno sincroniza, otro lleva la señalización y 30 llevan voz. Si llega la llamada 31, no hay carril y suena ocupado. Abajo, una troncal SIP: un tubo de datos donde las llamadas viajan como paquetes, con un límite de sesiones contratadas y un ancho de banda; ampliar es cambiar un número en el contrato. A la derecha, la comparación: capacidad, cómo se amplía, qué pasa si se corta y cuánto tarda en instalarse.</figcaption></figure><div class="prose"><p>La troncal SIP tiene otras ventajas que importan en un centro de contacto. Se puede contratar con dos operadores a la vez y repartir las llamadas, para que una falla de uno no deje mudo al centro. Se puede llevar al sitio alterno con un cambio de configuración. Y el operador puede entregar en la misma troncal números de varias ciudades o países.</p><p>Para encontrar los servidores del operador, la central suele usar el <b>DNS</b> (<i>Domain Name System</i>, sistema de nombres de dominio), el mismo directorio que traduce nombres de páginas web a direcciones. Un tipo especial de registro, el <b>SRV</b> (<i>service record</i>, registro de servicio), dice qué servidores atienden SIP para un dominio, en qué puerto y en qué orden de preferencia. Si el primero no responde, la central prueba el siguiente.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Busca los servidores SIP de un proveedor público</h3></div><p>Vas a consultar en el DNS, con un comando de solo lectura, qué servidores atienden llamadas SIP para el dominio de un servicio público de voz sobre IP (Linphone, un proyecto de código abierto). Es la misma consulta que hace una central cuando su troncal está configurada con un nombre de dominio. No te conectas a ningún servidor de voz: solo preguntas al directorio.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>nslookup -type=SRV _sip._udp.sip.linphone.org</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>nslookup -type=SRV _sips._tcp.sip.linphone.org</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>dig SRV _sip._udp.sip.linphone.org +short</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>dig SRV _sips._tcp.sip.linphone.org +short</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira la primera respuesta: cada línea tiene una prioridad, un peso, un puerto y el nombre de un servidor.</span></li><li><span>Compara las dos consultas: la primera pregunta por SIP sobre UDP y la segunda por SIP cifrado (<code>sips</code>) sobre TCP.</span></li><li><span>Fíjate si hay más de un servidor y cuál tiene el número de prioridad más bajo.</span></li></ol><p><b>Qué observar:</b> en SIP sin cifrar aparece el puerto 5060, el puerto estándar de SIP; en SIP cifrado, el 5061 y a veces el 443. Cuando hay varios servidores, el de número de prioridad más bajo es el preferido y los demás son el respaldo: si el primero no responde, la central prueba el siguiente. Así se arma la redundancia de una troncal sin cambiar nada en la central. Los nombres y la cantidad de servidores pueden cambiar con el tiempo, porque los decide el proveedor.</p></div></section>
+<section><h2>Números gratuitos, números cortos y cuántas llamadas caben a la vez</h2><div class="prose"><p>Los clientes no marcan la troncal: marcan un número. Hay varios tipos.</p><p><b>Números gratuitos</b> (<i>toll-free numbers</i>), como el 0800-555-0100 de Fibra Ejemplo y el 0800-555-0200 de Banco Ejemplo. La llamada la paga la empresa que lo contrata, no quien llama. El prefijo depende del país (0800, 1-800 y otros). Como vimos en el capítulo anterior, la red pública traduce el número gratuito a un destino real, y ese destino se puede cambiar sin cambiar el número.</p><p><b>Números cortos</b> (<i>short codes</i>), de tres o cuatro dígitos, que los operadores móviles asignan para sus propios servicios o para empresas, con reglas que fija cada regulador. Son fáciles de recordar, pero suelen funcionar solo desde ciertas redes.</p><p><b>Números geográficos</b> comunes, de una ciudad, que muchas empresas mantienen además del gratuito, para quienes llaman desde el exterior o desde redes que no permiten el gratuito.</p><p>Todos esos números llegan por las mismas troncales, y la central los distingue por el número marcado. Y todos compiten por la misma capacidad: si las troncales de Contacto Uno admiten 120 llamadas a la vez y están todas ocupadas, la llamada 121 recibe tono de ocupado, sea del banco o del operador.</p><h3>Cuántas líneas hacen falta</h3><p>La pregunta de Julián es: ¿cuántas llamadas pueden estar abiertas al mismo tiempo en la hora pico? Para responderla se usa una medida que inventó a principios del siglo XX un ingeniero danés de la compañía telefónica de Copenhague, Agner Krarup Erlang. El <b>erlang</b> es la unidad de <b>tráfico</b> (<i>traffic</i>): un erlang es una línea ocupada durante toda una hora. Se calcula así:</p><p><b>Tráfico (erlang) = llamadas por hora × duración media en segundos ÷ 3.600</b></p><p>La duración que importa aquí es la que la llamada ocupa la troncal: desde que entra hasta que cuelga. Incluye el IVR, la cola, la conversación y las esperas dentro de la llamada, pero no el trabajo posterior del agente, porque para entonces el cliente ya colgó y la línea quedó libre. En la cola de Fibra Ejemplo, una llamada que llega a un agente ocupa la troncal unos 336 segundos en promedio: unos 60 en el IVR (Héctor tardó 36, pero muchos clientes escuchan el menú completo), unos 16 en la cola, 240 de conversación y 20 de espera. Con las 420 llamadas por hora que llegan a la cola a las nueve del lunes:</p><p>420 × 336 ÷ 3.600 = <b>39,2 erlang</b></p><p>Eso quiere decir que, en promedio, hay unas 39 llamadas abiertas a la vez. Pero no se puede contratar justo 39 canales: las llamadas no llegan en fila ordenada sino al azar, y en algunos minutos hay 45 o 50 abiertas. Para saber cuántos canales hacen falta para que solo una pequeña fracción de las llamadas encuentre todo ocupado se usa la fórmula de <b>Erlang B</b>. Con 39,2 erlang y un objetivo de 1 % de llamadas bloqueadas, Erlang B pide <b>52 canales</b>: dos E1 de los de antes o una troncal SIP de 52 sesiones o más.</p><p>Una aclaración que evita una confusión frecuente. <b>Erlang B</b> supone que la llamada que no encuentra lugar se pierde: el cliente oye ocupado y cuelga. Sirve para las troncales. <b>Erlang C</b> supone que la llamada que no encuentra agente espera en una cola. Sirve para calcular agentes, y es la que da los 43 agentes de Sergio en el capítulo <a href="05-acd-y-distribucion.html">ACD y distribución</a>. Misma familia, distinta pregunta.</p><p>Hay que sumar lo que comparte la troncal. A las nueve del lunes, las troncales de Contacto Uno llevan también las llamadas que terminan en el IVR sin llegar a la cola, la cola del banco, las salientes del marcador y las de las otras líneas. Y hay que dimensionar para la hora pico, no para el promedio del día: si Julián contratara canales para el promedio del lunes, la mitad de las llamadas de esa media hora sobrarían, y las que sobran no esperan: suenan ocupado.</p></div><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Cuántas líneas?</h3></div><p class="hint">Mueve las llamadas por hora, cuánto ocupa cada llamada la troncal y el porcentaje de llamadas que aceptas que encuentren ocupado. Mira cuántos canales pide Erlang B, cuántos E1 serían y cuánto ancho de banda ocupa una troncal SIP con G.711. Abajo, mira qué pasaría si se dimensionara para el promedio del día.</p><style>
+[id="03-lab-1"] .cc3a-lienzo{overflow-x:auto}
+[id="03-lab-1"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="03-lab-1"] .cc3a-eje{stroke:var(--line);stroke-width:1}
+[id="03-lab-1"] .cc3a-tx{fill:var(--muted);font-size:12px}
+[id="03-lab-1"] .cc3a-cur{fill:none;stroke:var(--accent);stroke-width:2.6}
+[id="03-lab-1"] .cc3a-obj{stroke:var(--warm);stroke-width:1.6;stroke-dasharray:6 4}
+[id="03-lab-1"] .cc3a-objt{fill:var(--warm);font-size:12px;font-weight:600}
+[id="03-lab-1"] .cc3a-n{stroke:var(--good);stroke-width:2}
+[id="03-lab-1"] .cc3a-p{fill:var(--good)}
+[id="03-lab-1"] .cc3a-m{fill:var(--warm)}
+[id="03-lab-1"] .cc3a-nt{fill:var(--good);font-size:12px;font-weight:700}
+</style>
+<div class="ctls">
+  <label class="ctl">Llamadas por hora en la hora pico <output id="cc3a-cv">420</output><input type="range" id="cc3a-c" min="10" max="1500" step="10" value="420" aria-label="Llamadas por hora en la hora pico"></label>
+  <label class="ctl">Segundos que ocupa cada llamada la troncal <output id="cc3a-dv">336 s</output><input type="range" id="cc3a-d" min="60" max="900" step="4" value="336" aria-label="Segundos que ocupa cada llamada la troncal"></label>
+</div>
+<div class="btns" role="group" aria-label="Porcentaje de llamadas que aceptas que encuentren ocupado" id="cc3a-bs">
+  <button type="button" data-b="0.001" aria-pressed="false">0,1 % ocupado</button>
+  <button type="button" data-b="0.005" aria-pressed="false">0,5 %</button>
+  <button type="button" data-b="0.01" aria-pressed="true">1 %</button>
+  <button type="button" data-b="0.02" aria-pressed="false">2 %</button>
+  <button type="button" data-b="0.05" aria-pressed="false">5 %</button>
+</div>
+<div class="cc3a-lienzo"><svg id="cc3a-svg" viewBox="0 0 600 270" role="img" aria-label="Probabilidad de encontrar ocupado según el número de canales, con Erlang B"></svg></div>
+<div class="readout texto" id="cc3a-out" aria-live="polite"></div>
+<p class="hint">Erlang B supone que las llamadas llegan al azar y que la que encuentra todo ocupado se pierde (no espera). El ancho de banda supone G.711 con paquetes cada 20 ms: unos 80 kbit/s por llamada y por sentido, medidos en IP.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Compara con una calculadora pública de Erlang B</h3></div><p>Vas a comprobar el cálculo del laboratorio con una calculadora de Erlang B pública y gratuita que no pide registro.</p><ol class="steps"><li><span>Abre la calculadora de Erlang B de Westbay Engineers: <a href="https://www.erlang.com/calculator/erlb/" target="_blank" rel="noopener">erlang.com/calculator/erlb</a>.</span></li><li><span>Escribe un tráfico de 39,2 erlang (o el que te dé el laboratorio) y un bloqueo (<i>blocking</i>) de 0,01, que es 1 %.</span></li><li><span>Calcula y anota cuántas líneas (<i>lines</i>) pide.</span></li><li><span>Repite con un bloqueo de 0,001 (0,1 %) y luego con 0,05 (5 %).</span></li></ol><p><b>Qué observar:</b> con 39,2 erlang y 1 % de bloqueo deberías ver 52 líneas, igual que en el laboratorio. Pasar de 1 % a 0,1 % cuesta solo unas siete líneas más, y aflojar a 5 % ahorra otras siete: en ese rango la curva es empinada, y unos pocos canales cambian mucho el bloqueo. Como las troncales SIP se contratan por sesión, a muchos centros les conviene apuntar a un bloqueo muy bajo en la hora pico. El formato de la calculadora puede cambiar, pero el resultado de la fórmula es el mismo en cualquier calculadora de Erlang B.</p></div></section>
+<section><h2>El controlador de borde de sesión (SBC): la puerta de seguridad de la voz</h2><div class="prose"><p>Entre la troncal y la central hay una pieza que el cliente nunca nota: el <b>SBC</b> (<i>Session Border Controller</i>, controlador de borde de sesión). Es un equipo o un programa que se pone justo en el borde, entre la red del operador (o Internet) y la red del centro de contacto, y por el que pasa toda la voz que entra y sale.</p></div><div class="analogia"><b>Imagínalo así</b><p>El SBC es el guardia de la puerta de un edificio de oficinas. No deja entrar a cualquiera: revisa que el visitante venga de una empresa con cita, le da una credencial de visita para que nadie de afuera conozca los números internos de las oficinas, controla que no entren más personas de las que caben y, si alguien llega hablando otro idioma, le traduce. Adentro, nadie tiene que preocuparse de quién viene de la calle.</p></div><div class="prose"><p>Lo que hace el SBC, en concreto:</p><ul><li><b>Seguridad.</b> Acepta llamadas solo de las direcciones de los operadores con contrato y rechaza el resto. Filtra los intentos de saturar la central con miles de mensajes falsos, un ataque de <b>denegación de servicio</b> (<i>Denial of Service</i>, DoS), y los barridos automáticos que buscan centrales mal configuradas para hacer llamadas caras a costa de otros. El capítulo <a href="13-seguridad-cumplimiento-y-continuidad.html">Seguridad y continuidad</a> vuelve sobre ese fraude.</li><li><b>Ocultar la red interna</b> (<i>topology hiding</i>). Hacia afuera, todas las llamadas parecen venir del SBC. Nadie de afuera ve las direcciones de la central, del IVR ni de los agentes.</li><li><b>Control de admisión</b> (<i>call admission control</i>). Limita cuántas llamadas entran a la vez para no pasarse de las sesiones contratadas ni del ancho de banda del enlace.</li><li><b>Normalizar</b> (<i>normalization</i>). Cada operador y cada fabricante implementa SIP con pequeñas diferencias. El SBC corrige los mensajes para que la central los entienda.</li><li><b>Traducir códecs</b> (<i>transcoding</i>), si el operador usa uno y la central otro.</li><li><b>Cifrar</b>, cuando la troncal lo permite: los mensajes SIP con <b>TLS</b> (<i>Transport Layer Security</i>, seguridad de la capa de transporte) y la voz con <b>SRTP</b> (<i>Secure RTP</i>, RTP seguro).</li><li><b>Resolver el NAT</b> (<i>Network Address Translation</i>, traducción de direcciones de red), el mecanismo que permite que varias máquinas compartan una dirección pública y que suele romper la voz si nadie lo maneja.</li></ul><p>Técnicamente, el SBC actúa como un <b>B2BUA</b> (<i>Back-to-Back User Agent</i>, agente de usuario espalda con espalda): no deja pasar la llamada tal cual, sino que la termina de un lado y abre otra nueva del otro. Por eso puede cambiar lo que haga falta en el medio.</p></div><figure class="fig fig-flujo" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 500" style="min-width:760px" role="img" aria-label="Diagrama de secuencia de una llamada que cruza el SBC, con cuatro participantes: el operador, el SBC, la central y el IVR. Uno: el operador manda el pedido de llamada INVITE al 0800-555-0100. El SBC revisa que el origen esté permitido, que queden sesiones libres y que el mensaje esté bien formado. Dos: abre una llamada nueva hacia la central, sin datos de la red externa. Tres: la central aplica el plan de marcación y conecta con el IVR de Fibra Ejemplo. Cuatro: el IVR contesta con 200 OK, que vuelve a la central, al SBC y al operador. Cinco: el operador confirma con ACK. Seis: la voz viaja en paquetes RTP del operador al SBC y del SBC al IVR. Abajo, una llamada desde un origen desconocido llega al SBC y es rechazada sin tocar la central.">
+  <defs>
+    <marker id="c3d4-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker>
+    <marker id="c3d4-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="c3d4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <g class="t t-b" text-anchor="middle">
+    <rect x="30" y="14" width="120" height="48" rx="9" class="caja"/><text x="90" y="43">Operador</text>
+    <rect x="240" y="14" width="120" height="48" rx="9" class="c-red"/><text x="300" y="43">SBC</text>
+    <rect x="460" y="14" width="120" height="48" rx="9" class="c-red"/><text x="520" y="43">Central</text>
+    <rect x="640" y="14" width="120" height="48" rx="9" class="c-apl"/><text x="700" y="43">IVR Fibra</text>
+  </g>
+  <g class="vida"><line x1="90" y1="62" x2="90" y2="480"/><line x1="300" y1="62" x2="300" y2="480"/><line x1="520" y1="62" x2="520" y2="480"/><line x1="700" y1="62" x2="700" y2="480"/></g>
+  <line x1="196" y1="62" x2="196" y2="410" style="stroke:var(--warm);stroke-width:1.4;stroke-dasharray:8 5"/>
+  <text x="200" y="80" class="t t-m" style="font-size:12px">borde</text>
+
+  <g class="t" style="font-size:12px">
+    <line x1="90" y1="110" x2="297" y2="110" class="ln s-red" style="stroke-width:2.2" marker-end="url(#c3d4-r)"/>
+    <text x="96" y="102">① INVITE al 0800-555-0100</text>
+    <rect x="292" y="120" width="16" height="36" rx="3" class="c-red"/>
+    <text x="316" y="142">revisa</text>
+    <line x1="300" y1="178" x2="517" y2="178" class="ln s-red" style="stroke-width:2.2" marker-end="url(#c3d4-r)"/>
+    <text x="306" y="170">② INVITE nuevo, sin datos de afuera</text>
+    <line x1="520" y1="216" x2="697" y2="216" class="ln s-red" style="stroke-width:2.2" marker-end="url(#c3d4-r)"/>
+    <text x="526" y="208">③ plan de marcación</text>
+    <line x1="700" y1="254" x2="523" y2="254" class="ln s-red ln-d" style="stroke-width:2" marker-end="url(#c3d4-r)"/>
+    <text x="690" y="270" text-anchor="end">④ 200 OK (contestó)</text>
+    <line x1="520" y1="282" x2="303" y2="282" class="ln s-red ln-d" style="stroke-width:2" marker-end="url(#c3d4-r)"/>
+    <line x1="300" y1="300" x2="93" y2="300" class="ln s-red ln-d" style="stroke-width:2" marker-end="url(#c3d4-r)"/>
+    <text x="96" y="292">200 OK</text>
+    <line x1="90" y1="332" x2="297" y2="332" class="ln s-red" style="stroke-width:2" marker-end="url(#c3d4-r)"/>
+    <text x="96" y="350">⑤ ACK</text>
+    <line x1="94" y1="384" x2="296" y2="384" class="ln s-enl" style="stroke-width:3.4" marker-start="url(#c3d4-e)" marker-end="url(#c3d4-e)"/>
+    <line x1="304" y1="384" x2="696" y2="384" class="ln s-enl" style="stroke-width:3.4" marker-start="url(#c3d4-e)" marker-end="url(#c3d4-e)"/>
+    <text x="500" y="376" text-anchor="middle" class="t-b">⑥ voz en paquetes RTP, a través del SBC</text>
+
+    <line x1="90" y1="444" x2="292" y2="444" style="stroke:var(--warm);stroke-width:2" marker-end="url(#c3d4-w)"/>
+    <text x="96" y="436" style="fill:var(--warm)">INVITE desde un origen desconocido</text>
+    <path d="M304 434 l18 20 M322 434 l-18 20" style="stroke:var(--warm);stroke-width:2.6"/>
+    <text x="332" y="450" style="fill:var(--warm)" class="t-b">rechazada: nunca llega a la central</text>
+  </g>
+
+  <rect x="780" y="88" width="170" height="324" rx="10" class="caja"/>
+  <g class="t" style="font-size:12px">
+    <text x="792" y="112" class="t-b t-m">QUÉ REVISA EL SBC</text>
+    <text x="792" y="140" class="t-b">①</text><text x="810" y="140">¿operador permitido?</text>
+    <text x="810" y="160">¿quedan sesiones?</text>
+    <text x="810" y="180">¿mensaje correcto?</text>
+    <text x="810" y="200">¿demasiados intentos?</text>
+    <text x="792" y="232" class="t-b">②</text><text x="810" y="232">oculta direcciones</text>
+    <text x="810" y="252">internas</text>
+    <text x="810" y="272">corrige diferencias</text>
+    <text x="810" y="292">de cada fabricante</text>
+    <text x="792" y="324" class="t-b">⑥</text><text x="810" y="324">cifra o traduce</text>
+    <text x="810" y="344">la voz si hace falta</text>
+    <text x="810" y="364">y cuenta cuántas</text>
+    <text x="810" y="384">llamadas hay abiertas</text>
+  </g>
+</svg></div><figcaption><b>La llamada de Héctor cruza el borde.</b> Cuatro participantes: el operador, el SBC, la central y el IVR. ① El operador manda el pedido de llamada (INVITE) al número 0800-555-0100. ② El SBC comprueba que viene de un operador permitido, que quedan sesiones libres, oculta los datos internos y abre una llamada nueva hacia la central. ③ La central aplica el plan de marcación y conecta con el IVR. ④ El IVR contesta y la respuesta (200 OK) vuelve por el mismo camino, ⑤ y el operador confirma (ACK). ⑥ La voz viaja en paquetes RTP entre el operador y el SBC, y del SBC a la central y al IVR. A la derecha, qué revisa el SBC en cada paso. Abajo, una llamada de un origen desconocido se rechaza en esa revisión y nunca llega a la central.</figcaption></figure></section>
+<section><h2>Teléfonos, softphones y diademas: el puesto del agente</h2><div class="prose"><p>La última pieza de la cadena es la más cercana al agente: el aparato con el que habla.</p><p><b>El teléfono IP</b> (<i>IP phone</i>, <i>desk phone</i>) es un aparato físico con pantalla y teclado que se conecta al cable de red. Sigue en uso en muchos centros por su robustez, pero cada vez menos.</p><p><b>El softphone</b> (teléfono por software) es un programa en la computadora del agente que hace lo mismo. Hoy muchos funcionan dentro del propio navegador, gracias a <b>WebRTC</b> (<i>Web Real-Time Communication</i>, comunicación web en tiempo real), una tecnología que permite que una página web capture la voz del micrófono y la mande por la red. Así, el teléfono queda integrado en la misma pantalla donde aparece la ficha del cliente, y el agente puede trabajar desde cualquier computadora.</p><p><b>La diadema</b> (<i>headset</i>), el auricular con micrófono, es la herramienta más importante del agente, y donde peor se ahorra. Una buena diadema para centro de contacto tiene micrófono con cancelación de ruido, para que el cliente no oiga al agente de al lado; protección contra picos de volumen, para cuidar el oído de quien la usa ocho horas; y, si el códec lo permite, <b>banda ancha</b> (<i>wideband</i>), que transmite más frecuencias y hace la voz más natural que la telefonía clásica.</p><p>Detrás del puesto, la red del edificio tiene que tratar la voz con cuidado. Los paquetes de voz se marcan con <b>QoS</b> (<i>Quality of Service</i>, calidad de servicio) para que los equipos de la red los dejen pasar antes que una descarga, y muchas veces viajan en una <b>VLAN</b> (<i>Virtual LAN</i>, red local virtual) separada de la de las computadoras. Tres números miden si la voz llega bien: el <b>retardo</b> (<i>latency</i>), cuánto tarda la voz en llegar; la <b>variación del retardo</b> (<i>jitter</i>), cuánto cambia ese tiempo de un paquete a otro; y la <b>pérdida de paquetes</b> (<i>packet loss</i>). Con un retardo de más de unos 150 milisegundos en un sentido la conversación empieza a pisarse, y con más de 1 % de pérdida se oye entrecortada. El capítulo <a href="12-contact-center-en-la-nube.html">El contact center en la nube</a> vuelve sobre esto con los agentes que trabajan desde su casa.</p></div><figure class="fig fig-arquitectura" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 360" style="min-width:740px" role="img" aria-label="El puesto de Lucía en tres franjas. En el puesto: Lucía con su diadema con cancelación de ruido, conectada por USB a la computadora, donde el softphone corre en el navegador junto a la ficha del cliente. En la red del edificio: el cable llega al switch del piso, donde la voz viaja en su propia VLAN y con prioridad de calidad de servicio. En la plataforma: la central, el ACD y la grabación, en la sala de servidores o en la nube. Debajo, los tres números que deciden si la voz se oye bien: retardo de menos de 150 milisegundos en un sentido, jitter de menos de unos 30 milisegundos y pérdida de paquetes de menos de 1 por ciento.">
+  <defs>
+    <marker id="c3d5-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+    <symbol id="c3d5-dia" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="7" rx="1.5"/><rect x="17.5" y="13" width="4" height="7" rx="1.5"/><path d="M6 19c0 2 3 3 6 3"/><circle cx="13" cy="22" r="1"/></g></symbol>
+    <symbol id="c3d5-pc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="3" width="20" height="13" rx="1.5"/><path d="M8 21h8M12 16v5"/></g></symbol>
+    <symbol id="c3d5-sw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 12h.01M9 12h.01M12 12h.01M15 12h.01M18 12h.01"/></g></symbol>
+  </defs>
+  <rect x="8" y="8" width="420" height="200" rx="12" class="d-casa" style="fill-opacity:.5"/>
+  <rect x="436" y="8" width="230" height="200" rx="12" class="d-oper" style="fill-opacity:.5"/>
+  <rect x="674" y="8" width="278" height="200" rx="12" class="d-sis" style="fill-opacity:.5"/>
+  <text x="218" y="32" text-anchor="middle" class="t t-b k-casa">EL PUESTO</text>
+  <text x="551" y="32" text-anchor="middle" class="t t-b k-oper">RED DEL EDIFICIO</text>
+  <text x="813" y="32" text-anchor="middle" class="t t-b k-sis">PLATAFORMA</text>
+
+  <rect x="22" y="52" width="150" height="140" rx="10" class="caja"/>
+  <use href="#c3d5-dia" x="72" y="60" width="50" height="50" class="ico"/>
+  <text x="97" y="132" text-anchor="middle" class="t t-b">Lucía</text>
+  <text x="97" y="152" text-anchor="middle" class="t" style="font-size:12px">diadema con</text>
+  <text x="97" y="168" text-anchor="middle" class="t" style="font-size:12px">cancelación de ruido</text>
+  <path d="M172 122 H218" class="ln" style="stroke-width:2" marker-end="url(#c3d5-fl)" marker-start="url(#c3d5-fl)"/>
+  <text x="195" y="114" text-anchor="middle" class="t" style="font-size:12px">USB</text>
+
+  <rect x="222" y="52" width="194" height="140" rx="10" class="caja"/>
+  <use href="#c3d5-pc" x="294" y="58" width="50" height="44" class="ico"/>
+  <rect x="236" y="110" width="80" height="66" rx="6" class="c-red"/>
+  <text x="276" y="138" text-anchor="middle" class="t t-b" style="font-size:12px">softphone</text>
+  <text x="276" y="156" text-anchor="middle" class="t" style="font-size:12px">navegador</text>
+  <rect x="322" y="110" width="80" height="66" rx="6" class="c-apl"/>
+  <text x="362" y="138" text-anchor="middle" class="t t-b" style="font-size:12px">ficha</text>
+  <text x="362" y="156" text-anchor="middle" class="t" style="font-size:12px">del cliente</text>
+
+  <path d="M416 122 H470" class="ln" style="stroke-width:2.2" marker-end="url(#c3d5-fl)" marker-start="url(#c3d5-fl)"/>
+  <rect x="474" y="72" width="160" height="100" rx="10" class="caja"/>
+  <use href="#c3d5-sw" x="529" y="70" width="50" height="40" class="ico"/>
+  <text x="554" y="124" text-anchor="middle" class="t t-b">Switch del piso</text>
+  <text x="554" y="144" text-anchor="middle" class="t" style="font-size:12px">VLAN de voz</text>
+  <text x="554" y="160" text-anchor="middle" class="t" style="font-size:12px">prioridad (QoS)</text>
+
+  <path d="M634 122 H700" class="ln" style="stroke-width:2.2" marker-end="url(#c3d5-fl)" marker-start="url(#c3d5-fl)"/>
+  <rect x="704" y="56" width="234" height="132" rx="10" class="caja"/>
+  <text x="821" y="82" text-anchor="middle" class="t t-b">Central, ACD y grabación</text>
+  <text x="821" y="104" text-anchor="middle" class="t" style="font-size:12px">en la sala de servidores</text>
+  <text x="821" y="122" text-anchor="middle" class="t" style="font-size:12px">o en la nube</text>
+  <text x="821" y="152" text-anchor="middle" class="t t-m" style="font-size:12px">CRM y sistemas de cada</text>
+  <text x="821" y="170" text-anchor="middle" class="t t-m" style="font-size:12px">empresa, por la CTI</text>
+
+  <text x="14" y="246" class="t t-b t-m">¿SE OYE BIEN? TRES NÚMEROS</text>
+  <g class="t">
+    <rect x="14" y="260" width="300" height="84" rx="10" class="caja"/>
+    <text x="28" y="286" class="t-b">Retardo (latency)</text>
+    <text x="28" y="308" style="font-size:12px">cuánto tarda la voz en llegar</text>
+    <text x="28" y="330" class="t-b k-enl" style="font-size:12px">menos de 150 ms en un sentido</text>
+    <rect x="330" y="260" width="300" height="84" rx="10" class="caja"/>
+    <text x="344" y="286" class="t-b">Variación (jitter)</text>
+    <text x="344" y="308" style="font-size:12px">cuánto cambia ese tiempo</text>
+    <text x="344" y="330" class="t-b k-enl" style="font-size:12px">menos de unos 30 ms</text>
+    <rect x="646" y="260" width="300" height="84" rx="10" class="caja"/>
+    <text x="660" y="286" class="t-b">Pérdida (packet loss)</text>
+    <text x="660" y="308" style="font-size:12px">paquetes que no llegan</text>
+    <text x="660" y="330" class="t-b k-enl" style="font-size:12px">menos de 1 %</text>
+  </g>
+</svg></div><figcaption><b>El puesto de Lucía.</b> De izquierda a derecha: Lucía con su diadema, conectada a la computadora; en la pantalla, el softphone en el navegador junto a la ficha del cliente; el cable de red hasta el switch del piso, donde la voz viaja en su propia VLAN y con prioridad; y de ahí, la central y la plataforma del centro de contacto en la sala de servidores o en la nube. Debajo, los tres números que deciden si la voz se oye bien: retardo, jitter y pérdida, con sus límites de referencia.</figcaption></figure></section>
+<section><h2>Centrales de código abierto y comerciales como ejemplos del mercado</h2><div class="prose"><p>Una central no es un producto único: hay muchas, con modelos distintos. Todas aparecen aquí como ejemplos públicos del mercado, no como recomendación.</p><p><b>De código abierto.</b> <b>Asterisk</b>, creada en 1999, es la central de software libre más conocida: corre en un servidor Linux, se configura con archivos de texto y se le suman colas, IVR y grabación. <b>FreeSWITCH</b> es otra plataforma libre, pensada para alto volumen, que usan como base varios productos comerciales. <b>Kamailio</b> y <b>OpenSIPS</b> no son centrales sino servidores SIP de muy alto rendimiento que se ponen delante de las centrales para repartir y proteger el tráfico. Sobre estas piezas hay distribuciones listas para usar, con interfaz web.</p><p><b>Comerciales locales.</b> Fabricantes como Cisco, Avaya o Mitel, y productos como 3CX, venden centrales y suites de centro de contacto que se instalan en el centro de datos de la empresa.</p><p><b>En la nube.</b> Genesys Cloud, Amazon Connect, Twilio Flex, NICE CXone, Five9 y otras plataformas incluyen la central, el IVR, el ACD, la grabación y los reportes como un servicio que se paga por agente o por minuto. Ahí la central casi desaparece de la vista: se configura el flujo de la llamada en una pantalla y el proveedor se ocupa de las troncales, el SBC y los servidores.</p><p>La elección depende del volumen, del personal técnico, de las integraciones y de las normas. Un centro con un equipo técnico fuerte puede armar una plataforma de código abierto a la medida; uno que prefiere no operar servidores alquila una plataforma en la nube. En todas, los conceptos de este capítulo son los mismos: extensiones, plan de marcación, troncales con capacidad finita y un borde que protege.</p></div><div class="caso"><b>Un caso real</b><p>Un centro de contacto de la región que atiende a un banco mediano tenía sus troncales contratadas con un solo operador. Un viernes por la tarde, un corte de fibra en la red de ese operador dejó al centro sin troncales durante dos horas. Los agentes estaban en sus puestos, la central funcionaba y el IVR estaba listo, pero no entraba ninguna llamada: los clientes oían que el número no estaba disponible. Después del incidente, el centro contrató troncales SIP con un segundo operador, por otro camino físico, configuró la central para repartir las llamadas entre los dos y pidió que los números gratuitos pudieran redirigirse al segundo operador en minutos. La lección: la capacidad se dimensiona con Erlang B, pero la disponibilidad se diseña con caminos duplicados.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en marketing, ventas o producto, avisa al centro de contacto antes de publicar un número gratuito en una campaña masiva: una publicidad en televisión puede multiplicar las llamadas en minutos, y el primer límite que aparece no siempre es el de agentes sino el de troncales. Si trabajas en finanzas, cuando revises la factura de troncales recuerda que se paga por capacidad contratada y por minutos: recortar canales ahorra poco y, en la hora pico, cada canal que falta es un cliente que oye ocupado y del que nadie se entera.</p></div><div class="prose"><p>La idea con la que cierra este capítulo es simple: <b>la troncal es un tubo con capacidad finita: se dimensiona como cualquier cola, para la hora pico y no para el promedio.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es una PBX y qué decide su plan de marcación?</summary><p>Es la central privada que conecta los teléfonos internos entre sí y con la red pública. Su plan de marcación decide, regla por regla, qué hacer con cada número marcado: a qué IVR, cola o extensión mandarlo, o si rechazarlo.</p></details><details><summary>¿Cuántas llamadas lleva un E1 y por qué no 32?</summary><p>30. De sus 32 canales de 64 kbit/s, uno se usa para sincronizar y otro para la señalización.</p></details><details><summary>¿Qué dos números limitan una troncal SIP?</summary><p>Las sesiones simultáneas contratadas con el operador y el ancho de banda del enlace de datos.</p></details><details><summary>Con 420 llamadas por hora que ocupan la troncal 336 segundos cada una, ¿cuánto tráfico hay?</summary><p>420 × 336 ÷ 3.600 = 39,2 erlang.</p></details><details><summary>¿Por qué el trabajo posterior del agente no cuenta para dimensionar las troncales?</summary><p>Porque cuando el agente tipifica, el cliente ya colgó y la línea quedó libre: la troncal solo se ocupa mientras la llamada está abierta.</p></details><details><summary>¿En qué se diferencian Erlang B y Erlang C?</summary><p>Erlang B supone que la llamada que no encuentra lugar se pierde (tono de ocupado) y sirve para troncales; Erlang C supone que espera en una cola y sirve para calcular agentes.</p></details><details><summary>Nombra tres funciones del SBC.</summary><p>Aceptar solo llamadas de orígenes permitidos y filtrar ataques, ocultar la red interna, limitar las llamadas simultáneas, normalizar el SIP de distintos fabricantes, traducir códecs y cifrar.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la señalización ISDN PRI que viaja por el canal 16 de un E1 y en qué se parecen sus mensajes a los de SIP?<small>Pista: busca «ISDN PRI Q.931 mensajes SETUP CONNECT».</small></li><li>¿Por qué Norteamérica y Japón usan T1 y el resto del mundo E1?<small>Pista: busca «historia jerarquía digital plesiócrona T1 E1».</small></li><li>¿Qué es la portabilidad numérica y cómo afecta a los números gratuitos de una empresa que cambia de operador?<small>Pista: busca la reglamentación de portabilidad de tu regulador de telecomunicaciones.</small></li><li>¿Qué códecs de banda ancha se usan en telefonía, como G.722 u Opus, y por qué la red pública tradicional no los lleva de punta a punta?<small>Pista: busca «HD voice G.722 interconexión».</small></li><li>¿Qué es el fraude de tráfico internacional con centrales mal configuradas (<i>toll fraud</i>) y cuánto cuesta cada año al sector?<small>Pista: busca «CFCA fraud loss survey toll fraud».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/22-voz-sobre-ip.html" target="_blank" rel="noopener">Voz sobre IP: SIP, RTP y la telefonía del operador, capítulo 22 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.704" target="_blank" rel="noopener">UIT-T G.704: estructura de las tramas de los circuitos digitales como el E1 (inglés) <small>norma</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.711" target="_blank" rel="noopener">UIT-T G.711: el códec de la telefonía (inglés) <small>norma</small></a><a class="vid" href="https://docs.asterisk.org/Configuration/Dialplan/" target="_blank" rel="noopener">El plan de marcación en la documentación de Asterisk (inglés) <small>referencia</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc3263" target="_blank" rel="noopener">RFC 3263: cómo SIP encuentra servidores con DNS (inglés) <small>norma</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Session_border_controller" target="_blank" rel="noopener">Session border controller (Wikipedia, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const EJ=[['0800-555-0100','ext'],['0800-555-0200','ext'],['2100','age'],['9 555 0137','age'],['9 555 0137','sup'],['9 00 1 202 555 0175','age'],['0800-555-0199','ext']];
+  const NOM={ivrF:'el IVR de Fibra Ejemplo',ivrB:'el IVR de Banco Ejemplo',colF:'la cola de Fibra Ejemplo, sin pasar por el IVR',colB:'la cola del banco, sin pasar por el IVR',buzon:'un buzón de voz'};
+  function v(id){return $('#cc3b-'+id).value;}
+  function desborde(t){
+    const lim=+v('lim'),esp=+v('esp'),acc=v('r5');
+    if(esp<=lim){t.push(['no','Desborde: la cola de Fibra Ejemplo tiene '+esp+' esperando, no pasa de '+lim+'. Entra a la cola.']);return null;}
+    if(acc==='nada'){t.push(['mal','Desborde: hay '+esp+' esperando, más de '+lim+', pero la regla dice «nada». La llamada se suma a una cola cada vez más larga.']);return null;}
+    const d={alterno:'el sitio alterno de Contacto Uno, en otra ciudad',callback:'la oferta de devolución de llamada: el cliente cuelga y conserva su lugar',msg:'un mensaje de «intente más tarde» y se corta'}[acc];
+    t.push([acc==='msg'?'mal':'si','Desborde: hay '+esp+' esperando, más de '+lim+'. La llamada se desvía: '+d+'.']);
+    return d;
+  }
+  function llamar(){
+    const raw=$('#cc3b-num').value,org=v('org'),n=raw.replace(/[^0-9]/g,'');
+    const t=[];let dest='',mal=false,avisos=[];
+    // regla 1
+    if(n==='08005550100'){
+      const r=v('r1');t.push(['si','Regla 1: es el 0800-555-0100 (Fibra Ejemplo). Destino: '+NOM[r]+'.']);
+      dest=NOM[r];
+      if(r==='ivrB'){mal=true;avisos.push('Un cliente de Fibra Ejemplo terminó en el menú del banco: el IVR no lo va a reconocer y el agente que lo atienda no tiene su ficha.');}
+      if(r==='buzon'){mal=true;avisos.push('Ninguna persona va a atender las llamadas del operador: quedan en un buzón.');}
+      if(r==='colF'){avisos.push('Sin IVR, nadie identifica al cliente ni le avisa de la falla masiva: todas las llamadas llegan a un agente.');}
+      if(r==='ivrF'||r==='colF'){const d=desborde(t);if(d)dest=d;}
+    } else {
+      t.push(['no','Regla 1: no es el 0800-555-0100.']);
+      if(n==='08005550200'){
+        const r=v('r2');t.push(['si','Regla 2: es el 0800-555-0200 (Banco Ejemplo). Destino: '+NOM[r]+'.']);dest=NOM[r];
+        if(r==='ivrF'){mal=true;avisos.push('Una clienta del banco terminó en el menú del operador. Si quería bloquear una tarjeta, perdió minutos que importan.');const d=desborde(t);if(d)dest=d;}
+        if(r==='buzon'){mal=true;avisos.push('Nadie atiende al banco: un robo de tarjeta queda en un buzón hasta mañana.');}
+        if(r==='colB')avisos.push('Sin IVR, el agente tiene que identificar a cada cliente desde cero.');
+      } else {
+        t.push(['no','Regla 2: no es el 0800-555-0200.']);
+        if(/^2\d{3}$/.test(n)){
+          if(org==='ext'){t.push(['mal','Regla 3: es una extensión interna, pero viene de afuera. Las extensiones no se pueden marcar desde la red pública.']);dest='un mensaje de «número no válido»';mal=true;}
+          else{const r=v('r3');
+            if(r==='bloq'){t.push(['mal','Regla 3: es la extensión '+n+', pero las extensiones están bloqueadas.']);dest='un mensaje de llamada rechazada';mal=true;avisos.push('Con las extensiones bloqueadas, Lucía no puede consultar a Mónica por teléfono.');}
+            else{t.push(['si','Regla 3: es la extensión '+n+'. Suena el teléfono de ese puesto.']);dest='la extensión '+n+(r==='20'?' (si nadie contesta en 20 s, su buzón)':' (suena hasta que contesten o cuelguen)');if(r==='sin')avisos.push('Sin límite, una extensión vacía deja sonando la llamada para siempre.');}
+          }
+        } else {
+          t.push(['no','Regla 3: no es una extensión 2XXX.']);
+          if(/^9\d{7,}$/.test(n)){
+            const intl=/^900/.test(n),r=v('r4'),quien={ext:'un cliente de afuera',age:'un agente',sup:'una supervisora'}[org];
+            if(org==='ext'){t.push(['mal','Regla 4: es una salida al exterior, pero viene de afuera. Nadie de afuera puede usar la central para llamar.']);dest='un mensaje de «número no válido»';mal=true;}
+            else if(r==='nadie'||(r==='sup'&&org!=='sup')){t.push(['mal','Regla 4: salida al exterior pedida por '+quien+'. La regla dice «'+(r==='nadie'?'nadie':'solo supervisores')+'».']);dest='un mensaje de «no autorizado»';mal=true;}
+            else{t.push(['si','Regla 4: salida al exterior pedida por '+quien+'. Permitida.']);dest='la troncal: sale a la red pública'+(intl?' hacia un número internacional':'');
+              if(r==='todos')avisos.push('Cualquier puesto puede llamar afuera'+(intl?', incluso a destinos internacionales caros':'')+'. Es la puerta típica del fraude telefónico: limita la salida por perfil y por destino.');}
+          } else {
+            t.push(['no','Regla 4: no es un 9 seguido de un número externo.']);
+            t.push(['mal','Regla 5: ninguna regla coincide.']);dest='un mensaje de «número no válido»';
+            if(org==='ext')avisos.push('El número llegó a la troncal pero no es de ninguna empresa cliente: conviene revisar con el operador por qué se entrega aquí.');
+          }
+        }
+      }
+    }
+    $('#cc3b-out').innerHTML='<span>Marcó: <b>'+raw.replace(/</g,'')+'</b></span><ol class="cc3b-traza">'+t.map(x=>'<li class="'+x[0]+'">'+x[1]+'</li>').join('')+'</ol><span class="cc3b-dest'+(mal?' mal':'')+'">Llega a: '+dest+'</span>'+avisos.map(a=>'<span class="warn">'+a+'</span>').join('');
+  }
+  $('#cc3b-ej').addEventListener('change',()=>{const e=EJ[+v('ej')];$('#cc3b-num').value=e[0];$('#cc3b-org').value=e[1];llamar();});
+  $('#cc3b-llamar').addEventListener('click',llamar);
+  $('#cc3b-num').addEventListener('keydown',ev=>{if(ev.key==='Enter')llamar();});
+  ['r1','r2','r3','r4','r5','org'].forEach(id=>$('#cc3b-'+id).addEventListener('change',llamar));
+  ['lim','esp'].forEach(id=>$('#cc3b-'+id).addEventListener('input',()=>{$('#cc3b-'+id+'v').textContent=v(id);llamar();}));
+  llamar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  let obj=0.01;
+  function erlb(A,N){let b=1;for(let k=1;k<=N;k++)b=A*b/(k+A*b);return b;}
+  function canales(A,t){let N=0,b=1;while(b>t){N++;b=A*b/(N+A*b);}return N;}
+  const f=(x,d)=>x.toLocaleString('es',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+  const pc=x=>x<0.001?'menos de 0,1 %':f(x*100,x<0.1?1:0)+' %';
+  function calc(){
+    const c=+$('#cc3a-c').value,d=+$('#cc3a-d').value,A=c*d/3600;
+    $('#cc3a-cv').textContent=f(c);$('#cc3a-dv').textContent=d+' s';
+    const N=canales(A,obj),Nh=canales(A/2,obj),bh=erlb(A,Nh),b2=erlb(2*A,N);
+    // gráfico: x canales, y log bloqueo
+    const x0=Math.max(1,Math.floor(A*0.6)-2),x1=Math.max(x0+10,Math.ceil(N*1.25)+2);
+    const X=n=>50+(n-x0)/(x1-x0)*530;
+    const ly0=-4,ly1=0,Y=p=>20+(ly1-Math.log10(Math.max(p,1e-4)))/(ly1-ly0)*210;
+    let h='<line x1="50" y1="230" x2="582" y2="230" class="cc3a-eje"/><line x1="50" y1="20" x2="50" y2="230" class="cc3a-eje"/>';
+    [[1,'100 %'],[0.1,'10 %'],[0.01,'1 %'],[0.001,'0,1 %'],[0.0001,'0,01 %']].forEach(t=>{h+='<line x1="50" y1="'+Y(t[0])+'" x2="582" y2="'+Y(t[0])+'" class="cc3a-eje" style="stroke-dasharray:2 4"/><text x="45" y="'+(Y(t[0])+4)+'" text-anchor="end" class="cc3a-tx">'+t[1]+'</text>';});
+    const paso=Math.max(1,Math.round((x1-x0)/8));
+    for(let n=x0;n<=x1;n+=paso)h+='<text x="'+X(n)+'" y="248" text-anchor="middle" class="cc3a-tx">'+n+'</text>';
+    h+='<text x="582" y="266" text-anchor="end" class="cc3a-tx">canales de troncal</text><text x="8" y="12" class="cc3a-tx">llamadas que encuentran ocupado</text>';
+    let p='';for(let n=x0;n<=x1;n++){p+=(p?'L':'M')+X(n).toFixed(1)+' '+Y(erlb(A,n)).toFixed(1);}
+    h+='<path d="'+p+'" class="cc3a-cur"/>';
+    h+='<line x1="50" y1="'+Y(obj)+'" x2="582" y2="'+Y(obj)+'" class="cc3a-obj"/><text x="578" y="'+(Y(obj)-6)+'" text-anchor="end" class="cc3a-objt">objetivo</text>';
+    h+='<line x1="'+X(N)+'" y1="20" x2="'+X(N)+'" y2="230" class="cc3a-n"/><circle cx="'+X(N)+'" cy="'+Y(erlb(A,N))+'" r="5" class="cc3a-p"/><text x="'+(X(N)+6)+'" y="34" class="cc3a-nt">'+N+' canales</text>';
+    if(Nh>=x0)h+='<circle cx="'+X(Nh)+'" cy="'+Y(bh)+'" r="5" class="cc3a-m"/>';
+    $('#cc3a-svg').innerHTML=h;
+    const e1=Math.ceil(N/30),bw=N*80/1000;
+    $('#cc3a-out').innerHTML=
+      '<span class="big">'+f(A,1)+' erlang → '+N+' canales para que encuentre ocupado como mucho el '+pc(obj)+'</span>'+
+      '<span>Tráfico: '+f(c)+' llamadas × '+d+' s ÷ 3.600 = '+f(A,1)+' erlang (unas '+Math.round(A)+' llamadas abiertas en promedio). Hacen falta '+(N-Math.round(A))+' canales más que el promedio para absorber los minutos de más llamadas.</span>'+
+      '<span>Con circuitos: '+e1+' E1 ('+(e1*30)+' canales, '+(e1*30-N)+' sin usar). Con troncal SIP: '+N+' sesiones y unos '+f(bw,1)+' Mbit/s por sentido.</span>'+
+      '<span class="warn">Si se dimensionara para el promedio del día (la mitad del pico): '+Nh+' canales. En la hora pico encontraría ocupado el '+pc(bh)+': unas '+f(c*bh)+' llamadas por hora que nadie atiende (punto rojo).</span>'+
+      '<span>Y si una falla duplicara las llamadas con los '+N+' canales, encontraría ocupado el '+pc(b2)+'.</span>';
+  }
+  $('#cc3a-bs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;obj=+b.dataset.b;$('#cc3a-bs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));calc();});
+  ['#cc3a-c','#cc3a-d'].forEach(s=>$(s).addEventListener('input',calc));
+  calc();
+})();
+</script>
+</body>
+</html>
