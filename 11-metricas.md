@@ -15,7 +15,7 @@ licencia: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es)
 
 Lunes, 9:30. En la pared de la sala de Contacto Uno hay una pantalla grande con la cola de Fibra Ejemplo. Mónica, la supervisora, la mira cada pocos minutos: «Nivel de servicio 80,7 %. Espera media, 15,6 segundos. Tiempo medio de atención, 320 segundos. Ocupación, 87 %». Media hora antes, Héctor Salinas llamó porque se quedó sin Internet, y Lucía lo atendió. Su llamada ya es parte de esos números.
 
-A esa misma hora, en otra oficina, Sergio, el analista de fuerza de trabajo, compara la cifra con su plan: había puesto 43 agentes para esa media hora, justo los que pide Erlang C. Y Paula, la analista de calidad, mira otra cosa: cuántos de los clientes que llamaron el viernes volvieron a llamar hoy por lo mismo.
+A esa misma hora, en otra oficina, Sergio, el analista de fuerza de trabajo, compara la cifra con su plan: había puesto 43 agentes para esa media hora, justo los que pide **Erlang C** (la fórmula de teoría de colas que calcula cuántos agentes hacen falta para cumplir un nivel de servicio, con llamadas que llegan al azar). Y Paula, la analista de calidad, mira otra cosa: cuántos de los clientes que llamaron el viernes volvieron a llamar hoy por lo mismo.
 
 Cada uno mira un número distinto, y los tres tienen razón. Este capítulo recorre esos números: qué mide cada uno, de qué datos sale y por qué **ninguno sirve solo**.
 
@@ -75,10 +75,11 @@ Vas a usar una calculadora de Erlang gratuita y sin registro para comprobar los 
 
 1. Abre la calculadora de Erlang de Call Centre Tools: `https://www.callcentretools.com/tools/erlang-calculator/`.
 2. Escribe 420 llamadas en 1 hora (*1 Hour*), un AHT de 320 segundos, nivel de servicio requerido del 80 % y tiempo de respuesta de 20 segundos. Deja los reductores (*shrinkage*) en 0.
-3. Anota cuántos agentes pide. Después cambia el AHT a 300 y a 350 segundos y anota de nuevo.
-4. Por último, pon 30 % de reductores y mira cuántas personas hay que tener contratadas para que estén conectadas las que pide la fórmula.
+3. Abre las opciones avanzadas (*Show Advanced Options*). Por defecto la calculadora trae una ocupación máxima (*Max Occupancy*) del 85 % y una paciencia media (*Average Patience*) de 60 segundos. Pon la ocupación máxima en 100 %; si no, con 43 agentes la ocupación es del 87 % y la calculadora pedirá más para no pasarse de 85 %. La paciencia (60 segundos) no cambia el número de agentes: solo se usa para estimar los abandonos.
+4. Anota cuántos agentes pide. Después cambia el AHT a 300 y a 350 segundos y anota de nuevo.
+5. Por último, pon 30 % de reductores y mira cuántas personas hay que tener contratadas para que estén conectadas las que pide la fórmula.
 
-**Qué observar:** con 320 segundos debería pedir unos 43 agentes; con 300, unos dos menos; con 350, unos cuatro más. Si la calculadora da uno de diferencia, es porque mezcla Erlang C con otro modelo que considera el abandono, como explica su propia página. Con 30 % de reductores, la cifra sube mucho: es la diferencia entre agentes conectados y personas en nómina, que el capítulo de fuerza de trabajo trata a fondo.
+**Qué observar:** con la ocupación máxima en 100 %, 320 segundos dan 43 agentes; con 300, 41 (dos menos); con 350, 47 (cuatro más). Si te da un agente de diferencia, es que la calculadora redondea distinto que Erlang C puro. La herramienta es híbrida: el número de agentes sale de Erlang C, y la paciencia de 60 segundos solo alimenta el modelo **Erlang A**, que estima los abandonos (clientes que cuelgan en la cola). Si dejaste la ocupación en 85 %, verás 44, porque con 43 agentes la ocupación (87 %) pasa de ese tope: es un límite que pone la herramienta, no la fórmula. Con 30 % de reductores, la cifra sube mucho (43 / 0,7 ≈ 61,4, o sea 62 personas): es la diferencia entre agentes conectados y personas en nómina, que el capítulo de fuerza de trabajo trata a fondo.
 
 ## Resolución al primer contacto (FCR) y llamadas repetidas
 
@@ -104,13 +105,13 @@ Cuatro métricas más cuentan qué pasa en la cola y con el tiempo de los agente
 
 **Utilización** (*utilization*): de todo el tiempo pagado, qué parte pasan atendiendo. La diferencia con la ocupación son los **reductores** (*shrinkage*): descansos, formación, reuniones, ausencias. Si los reductores son del 30 %, un agente con 87 % de ocupación tiene una utilización cercana al 61 % (0,70 × 0,87). Confundir las dos métricas lleva a conclusiones malas: «los agentes trabajan solo el 61 % del tiempo» no es una queja, es la cuenta.
 
-**Adherencia** (*schedule adherence*): qué parte de su horario el agente estuvo en el estado que le tocaba (conectado cuando debía, en descanso cuando debía). Si Sergio planificó 43 agentes para las 9:00 y a las 9:10 hay 41 porque dos volvieron tarde del descanso, el plan estaba bien y la adherencia falló. Se calcula con los **estados del agente** que registra el ACS: disponible, en llamada, en trabajo posterior, en descanso, en formación.
+**Adherencia** (*schedule adherence*): qué parte de su horario el agente estuvo en el estado que le tocaba (conectado cuando debía, en descanso cuando debía). Si Sergio planificó 43 agentes para las 9:00 y a las 9:10 hay 41 porque dos volvieron tarde del descanso, el plan estaba bien y la adherencia falló. Se calcula con los **estados del agente** que registra el ACD: disponible, en llamada, en trabajo posterior, en descanso, en formación.
 
 *Diagrama: **Las métricas en pares que se equilibran.** Cuatro pares, cada uno en una fila: a la izquierda, la métrica de eficiencia o velocidad; a la derecha, la que la equilibra. Nivel de servicio frente a ocupación (contestar rápido exige agentes libres), AHT frente a FCR (atender corto puede dejar problemas sin resolver), costo por contacto frente a costo por resolución, y adherencia frente a satisfacción. En el centro de cada par, una balanza y la pregunta que se hace al mirarlos juntos.* ([ver el diagrama](https://aaramirez.github.io/call-center/11-metricas.html#11-diagrama-1))
 
 ## Satisfacción, NPS y esfuerzo del cliente
 
-Hasta aquí, todo sale de los sistemas. Las tres métricas siguientes salen de **preguntarle al cliente**, casi siempre con una encuesta corta al final de la llamada (por el IVR, con tonos) o por SMS, correo o WhatsApp minutos después.
+Hasta aquí, todo sale de los sistemas. Las tres métricas siguientes salen de **preguntarle al cliente**, casi siempre con una encuesta corta al final de la llamada (por el IVR, con tonos) o por **SMS** (*Short Message Service*, servicio de mensajes cortos), correo o WhatsApp minutos después.
 
 - **Satisfacción** (*Customer Satisfaction*, CSAT): «¿Qué tan satisfecho quedó con la atención?», en una escala de 1 a 5. Se reporta como el porcentaje que eligió 4 o 5. Mide la atención de ese contacto.
 - **NPS** (*Net Promoter Score*, índice neto de promotores): «Del 0 al 10, ¿qué tan probable es que recomiende a Fibra Ejemplo a un amigo?». Los que dan 9 o 10 son promotores; los de 0 a 6, detractores. El NPS es el porcentaje de promotores menos el de detractores, y va de −100 a +100. Lo propuso Fred Reichheld en 2003. Mide la relación con la empresa, no solo la llamada: Héctor puede dar un 10 a Lucía en la encuesta de satisfacción y un 3 en el NPS, porque está enojado con el corte.
@@ -239,14 +240,14 @@ El laboratorio muestra la cuenta completa: qué pasa con las llamadas, los agent
 
 *Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.*
 
-1. ¿Qué es el modelo Erlang A y en qué se diferencia de Erlang C al calcular agentes?
-   Pista: busca «Erlang A abandonment Palm model».
+1. ¿Qué parámetro describe la paciencia de los clientes en el modelo Erlang A y cómo se estima con los abandonos reales?
+   Pista: busca «Erlang A abandonment Palm model patience theta».
 2. ¿Por qué el NPS se calcula restando porcentajes y qué críticas ha recibido como medida?
    Pista: busca «Net Promoter Score criticism».
 3. ¿Qué es el sesgo de no respuesta en las encuestas y cómo se corrige?
    Pista: busca «non-response bias survey weighting».
-4. ¿Qué diferencia hay entre una base de datos que atiende a una aplicación y un almacén de datos para reportes?
-   Pista: busca «OLTP vs OLAP».
+4. ¿Qué es un esquema en estrella (*star schema*) y por qué se usa en un almacén de datos?
+   Pista: busca «star schema fact table dimension table».
 5. ¿Qué es la ley de Campbell y cómo se relaciona con la de Goodhart?
    Pista: busca «Campbell's law Goodhart's law».
 

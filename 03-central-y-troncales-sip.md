@@ -15,7 +15,7 @@ licencia: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es)
 
 Son las 8:55 del lunes. Julián, el jefe de tecnología de Contacto Uno, mira en su pantalla un número que casi nadie más en el edificio conoce: cuántas llamadas hay abiertas en las troncales en este momento. Marca 31. En cinco minutos empieza la hora más cargada de la semana y, desde las 8:40, hay una falla en Las Acacias que hace sonar más los teléfonos de Fibra Ejemplo. Julián sabe que el número de agentes es asunto de Sergio, pero el número de llamadas que caben a la vez por los tubos que conectan el centro con el mundo es asunto suyo. Si ese tubo se llena, la siguiente persona que marque el 0800 no oirá un menú ni una música: oirá el tono de ocupado, y el centro de contacto ni siquiera sabrá que llamó.
 
-En el capítulo anterior, la llamada de Héctor pasó por la troncal, el SBC y la central en cuatro segundos. Este capítulo se detiene en esos cuatro segundos: qué es una central, cómo decide a dónde va cada número, qué es una troncal y cuántas hacen falta, qué hace la puerta de seguridad de la voz y con qué trabaja el agente en su puesto.
+En el capítulo anterior, la llamada de Héctor pasó por la troncal, el **SBC** (*Session Border Controller*, controlador de borde de sesión: el equipo que vigila la entrada de la voz) y la central en cuatro segundos. Este capítulo se detiene en esos cuatro segundos: qué es una central, cómo decide a dónde va cada número, qué es una troncal y cuántas hacen falta, qué hace la puerta de seguridad de la voz y con qué trabaja el agente en su puesto.
 
 ## De la operadora con cables a la central por software
 
@@ -32,7 +32,7 @@ La historia de la PBX tiene cuatro etapas, y en todas la idea es la misma:
 
 *Diagrama: **Cuatro generaciones de la central.** De izquierda a derecha: la operadora con su cuadro de cables, la central digital en un armario con sus tarjetas, la central IP como un programa en un servidor y la central en la nube, alquilada por Internet. Debajo de cada una, cómo viaja la voz: por cables dedicados, por canales fijos de un circuito digital, por paquetes en la red de la empresa y por paquetes a través de Internet. La función no cambia: recibir la llamada, decidir a dónde va y contar las líneas libres.* ([ver el diagrama](https://aaramirez.github.io/call-center/03-central-y-troncales-sip.html#03-diagrama-1))
 
-En un centro de contacto, la central tiene un trabajo más exigente que en una oficina. En una oficina, la mayoría de las llamadas son internas o salientes, y pocas suenan a la vez. En Contacto Uno, a las nueve de un lunes, entran decenas de llamadas por minuto, cada una tiene que ir a un IVR, una cola o un agente, y ninguna puede perderse. Por eso la central de un centro de contacto casi siempre trabaja junto al IVR y al ACD, y muchos productos traen las tres cosas en el mismo paquete.
+En un centro de contacto, la central tiene un trabajo más exigente que en una oficina. En una oficina, la mayoría de las llamadas son internas o salientes, y pocas suenan a la vez. En Contacto Uno, a las nueve de un lunes, entran decenas de llamadas por minuto, cada una tiene que ir a un **IVR** (*Interactive Voice Response*, respuesta de voz interactiva), una cola o un agente, y ninguna puede perderse. Por eso la central de un centro de contacto casi siempre trabaja junto al IVR y al **ACD** (*Automatic Call Distributor*, distribuidor automático de llamadas), y muchos productos traen las tres cosas en el mismo paquete.
 
 ## La central telefónica (PBX): extensiones, grupos y planes de marcación
 
@@ -52,8 +52,10 @@ El plan de marcación de Contacto Uno, simplificado, se parece a esto:
 | Una llamada al 0800-555-0200 | Mándala al IVR de Banco Ejemplo |
 | Un número de cuatro dígitos que empieza con 2 | Llama a esa extensión |
 | Un 9 seguido de un número externo, desde un supervisor | Sácala por la troncal |
-| Un 9 seguido de un número externo, desde un agente | Recházala con un mensaje |
+| Un 9 seguido de un número externo, marcado a mano por un agente | Recházala con un mensaje |
 | Cualquier otra cosa | Mensaje de «número no válido» |
+
+La cuarta y la quinta fila limitan el marcado libre hacia afuera: solo los supervisores pueden sacar una llamada marcando el 9, y la de un agente se rechaza. Eso no impide las salientes del trabajo. La cobranza, la confirmación de visitas técnicas y las devoluciones de llamada las lanza el marcador o el ACD con un perfil saliente propio, que trae su lista de números y sale por la troncal sin pasar por esa regla; el agente solo participa cuando el cliente contesta. El capítulo [Marcadores salientes](https://aaramirez.github.io/call-center/09-marcadores-salientes.html) las explica.
 
 Y algunas reglas condicionales: si la cola de Fibra Ejemplo tiene más de cierta cantidad de llamadas esperando, las nuevas se desbordan al sitio alterno de Contacto Uno en otra ciudad; si alguien llama a la línea de ventas fuera de horario, oye un mensaje con el horario.
 
@@ -73,7 +75,7 @@ Un plan de marcación es poder y es riesgo. Una regla mal escrita puede mandar t
 
 > **Laboratorio interactivo: Plan de marcación**
 >
-> Cambia las reglas de la central: a dónde va cada número gratuito, quién puede sacar llamadas al exterior y qué pasa cuando la cola de Fibra Ejemplo se llena. Después elige una llamada o escribe un número y aprieta «Llamar» para ver qué reglas recorre y a dónde llega.
+> Cambia las reglas de la central: a dónde va cada número gratuito, quién puede sacar llamadas al exterior y qué pasa cuando la cola de Fibra Ejemplo se llena. Después elige una llamada o escribe un número, indica quién marca (un cliente, un agente, una supervisora o el marcador) y aprieta «Llamar» para ver qué reglas recorre y a dónde llega.
 >
 > Se usa en la página: https://aaramirez.github.io/call-center/03-central-y-troncales-sip.html#03-lab-2
 
@@ -83,9 +85,9 @@ Una **troncal** (*trunk*) es la conexión entre la central del centro de contact
 
 ### El circuito E1
 
-Durante décadas, la troncal típica fue el **E1**, un circuito digital normalizado por la UIT-T (recomendación G.704) que se usa en casi todo el mundo salvo Norteamérica y Japón. Un E1 transmite 2,048 Mbit/s divididos en 32 turnos fijos (*timeslots*) de 64 kbit/s. Uno se usa para sincronizar, otro para la señalización (los mensajes de «llamada entrante al número tal», «contestó», «colgó») y los otros **30 llevan voz**: un E1 son 30 llamadas a la vez, ni una más. En Norteamérica se usa el **T1**, con 24 canales en 1,544 Mbit/s.
+Durante décadas, la troncal típica fue el **E1**, un circuito digital normalizado por la **UIT-T** (*ITU-T*, el sector de normalización de la Unión Internacional de Telecomunicaciones; recomendación G.704) que se usa en casi todo el mundo salvo Norteamérica y Japón. Un E1 transmite 2,048 Mbit/s divididos en 32 turnos fijos (*timeslots*) de 64 kbit/s. Uno se usa para sincronizar, otro para la señalización (los mensajes de «llamada entrante al número tal», «contestó», «colgó») y los otros **30 llevan voz**: un E1 son 30 llamadas a la vez, ni una más. En Norteamérica se usa el **T1**, con 24 canales en 1,544 Mbit/s.
 
-Cada canal de 64 kbit/s lleva una llamada con el códec **G.711** (UIT-T G.711), la forma estándar de convertir la voz en números: 8.000 muestras por segundo de 8 bits cada una. Es la calidad de la telefonía de toda la vida.
+Cada canal de 64 kbit/s lleva una llamada con el **códec** (*codec*, codificador-decodificador) **G.711** (UIT-T G.711), la forma estándar de convertir la voz en números: 8.000 muestras por segundo de 8 bits cada una. Es la calidad de la telefonía de toda la vida.
 
 Un centro de contacto que necesitaba 60 llamadas a la vez contrataba dos E1, con dos cables físicos y dos tarjetas en la central. Si al año siguiente necesitaba 70, tenía que contratar un tercero completo, aunque usara solo 10 canales de los 30 nuevos, y esperar semanas a que el operador lo instalara.
 
@@ -104,6 +106,8 @@ La troncal SIP tiene otras ventajas que importan en un centro de contacto. Se pu
 
 Para encontrar los servidores del operador, la central suele usar el **DNS** (*Domain Name System*, sistema de nombres de dominio), el mismo directorio que traduce nombres de páginas web a direcciones. Un tipo especial de registro, el **SRV** (*service record*, registro de servicio), dice qué servidores atienden SIP para un dominio, en qué puerto y en qué orden de preferencia. Si el primero no responde, la central prueba el siguiente.
 
+*Diagrama: **Cómo la central encuentra los servidores SIP con el DNS.** Cuatro participantes: la central, el DNS y dos servidores del operador, uno preferido (sip1) y otro de respaldo (sip2). El tiempo corre hacia abajo. ① La central pregunta por el registro SRV del dominio del operador. ② El DNS responde con dos servidores y su prioridad: sip1 con 10 y sip2 con 20. ③ y ④ La central pregunta la dirección IP de sip1 y la recibe. ⑤ Manda a sip1 el pedido de llamada (**INVITE**, el mensaje SIP que pide abrir una llamada) y no hay respuesta: espera unos segundos. ⑥ Prueba con sip2, el de prioridad 20. ⑦ sip2 contesta con 200 OK y la llamada sigue. A la derecha, los cuatro datos de un registro SRV: prioridad, peso, puerto y nombre del servidor.* ([ver el diagrama](https://aaramirez.github.io/call-center/03-central-y-troncales-sip.html#03-diagrama-6))
+
 ### Práctica (en la terminal): Busca los servidores SIP de un proveedor público
 
 Vas a consultar en el DNS, con un comando de solo lectura, qué servidores atienden llamadas SIP para el dominio de un servicio público de voz sobre IP (Linphone, un proyecto de código abierto). Es la misma consulta que hace una central cuando su troncal está configurada con un nombre de dominio. No te conectas a ningún servidor de voz: solo preguntas al directorio.
@@ -119,7 +123,7 @@ dig SRV _sips._tcp.sip.linphone.org +short
 ```
 
 1. Mira la primera respuesta: cada línea tiene una prioridad, un peso, un puerto y el nombre de un servidor.
-2. Compara las dos consultas: la primera pregunta por SIP sobre UDP y la segunda por SIP cifrado (`sips`) sobre TCP.
+2. Compara las dos consultas: la primera pregunta por SIP sobre **UDP** (*User Datagram Protocol*, protocolo de datagramas de usuario: envía sin pedir confirmación) y la segunda por SIP cifrado (`sips`) sobre **TCP** (*Transmission Control Protocol*, protocolo de control de transmisión: confirma cada envío).
 3. Fíjate si hay más de un servidor y cuál tiene el número de prioridad más bajo.
 
 **Qué observar:** en SIP sin cifrar aparece el puerto 5060, el puerto estándar de SIP; en SIP cifrado, el 5061 y a veces el 443. Cuando hay varios servidores, el de número de prioridad más bajo es el preferido y los demás son el respaldo: si el primero no responde, la central prueba el siguiente. Así se arma la redundancia de una troncal sin cambiar nada en la central. Los nombres y la cantidad de servidores pueden cambiar con el tiempo, porque los decide el proveedor.
@@ -150,7 +154,7 @@ Eso quiere decir que, en promedio, hay unas 39 llamadas abiertas a la vez. Pero 
 
 Una aclaración que evita una confusión frecuente. **Erlang B** supone que la llamada que no encuentra lugar se pierde: el cliente oye ocupado y cuelga. Sirve para las troncales. **Erlang C** supone que la llamada que no encuentra agente espera en una cola. Sirve para calcular agentes, y es la que da los 43 agentes de Sergio en el capítulo [ACD y distribución](https://aaramirez.github.io/call-center/05-acd-y-distribucion.html). Misma familia, distinta pregunta.
 
-Hay que sumar lo que comparte la troncal. A las nueve del lunes, las troncales de Contacto Uno llevan también las llamadas que terminan en el IVR sin llegar a la cola, la cola del banco, las salientes del marcador y las de las otras líneas. Y hay que dimensionar para la hora pico, no para el promedio del día: si Julián contratara canales para el promedio del lunes, la mitad de las llamadas de esa media hora sobrarían, y las que sobran no esperan: suenan ocupado.
+Hay que sumar lo que comparte la troncal. A las nueve del lunes, las troncales de Contacto Uno llevan también las llamadas que terminan en el IVR sin llegar a la cola, la cola del banco, las salientes del marcador y las de las otras líneas. Y hay que dimensionar para la hora pico, no para el promedio del día: si Julián contratara canales para el promedio del lunes, alrededor de una de cada ocho llamadas de esa media hora encontraría todo ocupado (con 39 canales para 39,2 erlang, Erlang B da un bloqueo cercano al 12 %), y las que no encuentran lugar no esperan: suenan ocupado.
 
 > **Laboratorio interactivo: ¿Cuántas líneas?**
 >
@@ -173,7 +177,7 @@ Vas a comprobar el cálculo del laboratorio con una calculadora de Erlang B púb
 
 ## El controlador de borde de sesión (SBC): la puerta de seguridad de la voz
 
-Entre la troncal y la central hay una pieza que el cliente nunca nota: el **SBC** (*Session Border Controller*, controlador de borde de sesión). Es un equipo o un programa que se pone justo en el borde, entre la red del operador (o Internet) y la red del centro de contacto, y por el que pasa toda la voz que entra y sale.
+Entre la troncal y la central hay una pieza que el cliente nunca nota: el **SBC**. Es un equipo o un programa que se pone justo en el borde, entre la red del operador (o Internet) y la red del centro de contacto, y por el que pasa toda la voz que entra y sale.
 
 > **Imagínalo así.** El SBC es el guardia de la puerta de un edificio de oficinas. No deja entrar a cualquiera: revisa que el visitante venga de una empresa con cita, le da una credencial de visita para que nadie de afuera conozca los números internos de las oficinas, controla que no entren más personas de las que caben y, si alguien llega hablando otro idioma, le traduce. Adentro, nadie tiene que preocuparse de quién viene de la calle.
 

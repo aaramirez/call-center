@@ -13,21 +13,21 @@ licencia: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es)
 
 > Versión en Markdown de la página, para leerla con un asistente de IA. Los laboratorios y diagramas interactivos están en https://aaramirez.github.io/call-center/05-acd-y-distribucion.html.
 
-Lunes, 9:00. Héctor Salinas, de la casa 118 de Las Acacias, lleva veinte minutos sin Internet. Marca el 0800-555-0100 de Fibra Ejemplo, el IVR lo reconoce por su número, le avisa que hay una falla en su zona y él, igual, pide hablar con alguien. En ese instante, en la central de Contacto Uno, otras seis llamadas para Fibra Ejemplo esperan su turno, 43 agentes de esa cola están conectados y casi todos están hablando. Lucía acaba de cerrar una llamada y queda libre.
+Lunes, 9:00:40. Héctor Salinas, de la casa 118 de Las Acacias, lleva veinte minutos sin Internet. Marca el 0800-555-0100 de Fibra Ejemplo, el **IVR** (*Interactive Voice Response*, respuesta de voz interactiva: el menú automático) lo reconoce por su número, le avisa que hay una falla en su zona y él, igual, pide hablar con alguien. En ese instante, en la central de Contacto Uno, 43 agentes de esa cola están conectados y todos están hablando o cerrando su llamada anterior: ninguno está disponible, así que Héctor entra a la cola con dos llamadas delante. Lucía, que lleva una conversación larga con otro cliente, está por terminar.
 
-¿Quién atiende a Héctor? ¿Lucía, o el agente que lleva más tiempo sin llamadas? ¿Héctor pasa antes que la persona que llamó hace dos minutos? ¿Y si nadie se libera en un minuto? Todas esas preguntas las responde, en milisegundos y miles de veces por hora, una sola pieza del centro de contacto: el distribuidor automático de llamadas. Este capítulo cuenta qué decide, con qué reglas, y por qué la espera de una cola no crece en línea recta.
+¿Quién atiende a Héctor? ¿La primera que quede libre, o el agente que lleve más tiempo sin llamadas? ¿Héctor pasa antes que la persona que llamó hace dos minutos? ¿Y si nadie se libera en un minuto? Todas esas preguntas las responde, en milisegundos y miles de veces por hora, una sola pieza del centro de contacto: el distribuidor automático de llamadas. Este capítulo cuenta qué decide, con qué reglas, y por qué la espera de una cola no crece en línea recta.
 
 ## La fila del banco con número y varias ventanillas
 
 **Imagínalo así.** Entras a una oficina de banco grande. En la puerta hay una máquina que te pregunta a qué vienes: caja, créditos o tarjetas. Eliges «tarjetas» y te da el número T-047. Te sientas. En la pantalla aparecen los números que se llaman y a qué ventanilla ir. Cuando una ventanilla de tarjetas se libera, la pantalla llama al siguiente número de tarjetas, no al siguiente de caja.
 
-> **Imagínalo así.** La máquina de la puerta es el IVR, que ya conociste en el [capítulo 4](https://aaramirez.github.io/call-center/04-ivr.html): pregunta el motivo. El número que te dan es tu lugar en la **cola** (*queue*). Las ventanillas son los agentes. Y la pantalla que decide qué número va a qué ventanilla es el ACD. Si un día una ventanilla de caja está libre y en tarjetas hay diez personas, una buena oficina le pide a esa cajera que atienda tarjetas, si sabe. Eso, con reglas escritas, es el enrutamiento por habilidades.
+> **Imagínalo así.** La máquina de la puerta es el IVR, que ya conociste en el [capítulo 4](https://aaramirez.github.io/call-center/04-ivr.html): pregunta el motivo. El número que te dan es tu lugar en la **cola** (*queue*). Las ventanillas son los agentes. Y la pantalla que decide qué número va a qué ventanilla es el **ACD** (*Automatic Call Distributor*, distribuidor automático de llamadas). Si un día una ventanilla de caja está libre y en tarjetas hay diez personas, una buena oficina le pide a esa cajera que atienda tarjetas, si sabe. Eso, con reglas escritas, es el enrutamiento por habilidades.
 
 La analogía tiene un límite útil: en el banco ves la fila. Por teléfono, el cliente no ve nada. Solo oye música, y cada segundo le parece más largo que en una silla. Por eso el centro de contacto mide la espera al segundo y por eso el ACD tiene tantas reglas para que nadie se quede olvidado.
 
 ## El distribuidor automático de llamadas (ACD): qué decide y en qué orden
 
-El **ACD** (*Automatic Call Distributor*, distribuidor automático de llamadas) es el programa que recibe cada llamada que ya pasó por el IVR, la pone en la cola correcta y la entrega al agente adecuado cuando hay uno disponible. En las centrales antiguas era una función de la central telefónica; hoy es un módulo de software de la plataforma de contact center, junto a la central y al IVR (el [capítulo 3](https://aaramirez.github.io/call-center/03-central-y-troncales-sip.html) cuenta la central y el [12](https://aaramirez.github.io/call-center/12-contact-center-en-la-nube.html), las plataformas en la nube). En sistemas de código abierto como Asterisk se configura como «colas» (*queues*); en plataformas comerciales como Genesys Cloud o Amazon Connect, como colas con **perfiles de enrutamiento** (*routing profiles*), que dicen qué colas atiende cada agente y con qué prioridad.
+El **ACD** es el programa que recibe cada llamada que ya pasó por el IVR, la pone en la cola correcta y la entrega al agente adecuado cuando hay uno disponible. En las centrales antiguas era una función de la central telefónica; hoy es un módulo de software de la plataforma de contact center, junto a la central y al IVR (el [capítulo 3](https://aaramirez.github.io/call-center/03-central-y-troncales-sip.html) cuenta la central y el [12](https://aaramirez.github.io/call-center/12-contact-center-en-la-nube.html), las plataformas en la nube). En sistemas de código abierto como Asterisk se configura como «colas» (*queues*); en plataformas comerciales como Genesys Cloud o Amazon Connect, como colas con **perfiles de enrutamiento** (*routing profiles*), que dicen qué colas atiende cada agente y con qué prioridad.
 
 Cada vez que llega una llamada o un agente se libera, el ACD hace la misma secuencia de preguntas:
 
@@ -43,21 +43,21 @@ El ACD también lleva la cuenta de todo: cuándo entró cada llamada, cuánto es
 
 ## Estrategias: el agente más libre, el que lleva más tiempo esperando, por turno
 
-Supón que, cuando entra Héctor, hay tres agentes disponibles de la cola de Fibra Ejemplo: Lucía, que se liberó hace 5 segundos; otro agente, libre desde hace 40; y una tercera, libre desde hace 15. ¿A quién le suena? Depende de la estrategia que configuró Julián, el jefe de tecnología de Contacto Uno, junto con Mónica, la supervisora de la cola:
+Para comparar las estrategias, imagina un momento distinto y hipotético, un lunes más tranquilo en que sí hay tres agentes disponibles de la cola de Fibra Ejemplo: Lucía, libre desde hace 70 segundos; otro agente, libre desde hace 40; y una tercera, libre desde hace 15. ¿A quién le suena la llamada de Héctor? Depende de la estrategia que configuró Julián, el jefe de tecnología de Contacto Uno, junto con Mónica, la supervisora de la cola:
 
-- **El que lleva más tiempo libre** (*longest idle agent*). Le toca al de los 40 segundos. Es la estrategia más común porque reparte la carga de forma pareja: nadie encadena llamadas mientras otro descansa. Las plataformas la llaman de distintas formas (en Asterisk, `leastrecent`).
+- **El que lleva más tiempo libre** (*longest idle agent*). Le toca a Lucía, la de los 70 segundos. Es la estrategia más común porque reparte la carga de forma pareja: nadie encadena llamadas mientras otro descansa. Las plataformas la llaman de distintas formas (en Asterisk, `leastrecent`).
 - **Por turno** (*round robin*, en ronda). Las llamadas se entregan en un orden fijo, uno tras otro, como quien reparte cartas. Es simple y predecible, pero no mira quién acaba de terminar una llamada larga.
-- **El que menos llamadas atendió hoy** (*fewest calls*). Empareja la cantidad de llamadas, no el tiempo. Puede castigar al agente que atiende llamadas cortas.
+- **El que menos llamadas atendió hoy** (*fewest calls*). Empareja la cantidad de llamadas, no el tiempo. Puede castigar al agente que atiende llamadas largas: como tiene menos llamadas contadas, recibe más.
 - **Por orden fijo** (*linear* o jerárquica). Siempre se prueba primero al mismo agente, luego al segundo… Sirve para tener un equipo de reserva que solo atiende cuando los de adelante están ocupados.
 - **Todos a la vez** (*ring all*). Suena en todos los disponibles y la toma el primero que contesta. Es común en oficinas pequeñas; en un centro grande genera carreras y es injusto.
 
 Hay estrategias más finas, como entregar la llamada al agente con mejor resultado en ese tipo de llamada, pero las cinco de arriba son las que vas a encontrar en casi cualquier plataforma.
 
-*Diagrama: **Tres estrategias con los mismos tres agentes.** Cada fila es una estrategia; en cada una, los tres agentes disponibles con el tiempo que llevan libres (5, 40 y 15 segundos) y cuántas llamadas atendieron hoy. Un recuadro de color con una marca ✓ señala a quién le suena la llamada de Héctor: con «más tiempo libre», al de los 40 segundos; con «por turno», a Lucía, que sigue en la ronda aunque acaba de colgar; con «menos llamadas», a la agente que atendió 31 llamadas largas contra las 38 de los otros. A la derecha, qué busca cada estrategia y su punto débil.* ([ver el diagrama](https://aaramirez.github.io/call-center/05-acd-y-distribucion.html#05-diagrama-2))
+*Diagrama: **Tres estrategias con los mismos tres agentes en un momento hipotético.** Cada fila es una estrategia; en cada una, los tres agentes disponibles con el tiempo que llevan libres (70, 40 y 15 segundos) y cuántas llamadas atendieron hoy. Un recuadro de color con una marca ✓ señala a quién le suena la llamada: con «más tiempo libre», a Lucía, la de 70 segundos; con «por turno», al agente 2, al que le toca en la ronda aunque lleve menos tiempo libre; con «menos llamadas», a la agente que atendió 31 llamadas largas contra las 38 de los otros. A la derecha, qué busca cada estrategia y su punto débil.* ([ver el diagrama](https://aaramirez.github.io/call-center/05-acd-y-distribucion.html#05-diagrama-2))
 
 ## Enrutamiento por habilidades: idioma, producto, nivel y cliente preferente
 
-Con una sola cola y agentes iguales, la estrategia basta. Pero Contacto Uno atiende dos empresas, y en cada una hay motivos muy distintos: no sabe lo mismo quien bloquea tarjetas que quien revisa una ONT, ni quien vende un plan de 500 megas que quien negocia una deuda. Además, algunos clientes hablan inglés y algunos son preferentes. Para eso existe el **enrutamiento por habilidades** (*skills-based routing*, SBR).
+Con una sola cola y agentes iguales, la estrategia basta. Pero Contacto Uno atiende dos empresas, y en cada una hay motivos muy distintos: no sabe lo mismo quien bloquea tarjetas que quien revisa una **ONT** (*Optical Network Terminal*, el aparato de fibra que el operador instala en la casa del cliente), ni quien vende un plan de 500 megas que quien negocia una deuda. Además, algunos clientes hablan inglés y algunos son preferentes. Para eso existe el **enrutamiento por habilidades** (*skills-based routing*, SBR).
 
 Funciona en dos partes:
 
@@ -74,9 +74,9 @@ El otro problema es más sutil: si el ACD le entrega una llamada común a la ún
 
 > **Laboratorio interactivo: Enrutador por habilidades**
 >
-> Asigna habilidades a los seis agentes de la cola de Fibra Ejemplo tocando la tabla, elige una estrategia y aprieta «Repartir». Ocho llamadas llegan a la vez a las 9:00: mira quién atiende cada una, cuáles se quedan en cola y por qué. Después quítale el inglés a la única agente que lo tiene, o cambia a «el menos versátil primero», y mira qué cola se queda sin gente.
+> Asigna habilidades a los seis agentes de la cola de Fibra Ejemplo tocando la tabla, elige una estrategia y aprieta «Repartir». Es un momento hipotético, distinto del de Héctor, con los seis agentes libres a la vez (Lucía lleva 70 segundos). Ocho llamadas llegan juntas: mira quién atiende cada una, cuáles se quedan en cola y por qué. Después quítale el inglés a la única agente que lo tiene, o cambia a «el menos versátil primero», y mira qué cola se queda sin gente.
 >
-> Las llamadas de prioridad alta (marcadas con ▲) se reparten primero; entre iguales, por orden de llegada. Cada agente atiende una llamada; las demás esperan en cola al próximo agente con todas las habilidades que piden.
+> Las llamadas de prioridad alta (marcadas con ▲) se reparten primero; entre iguales, por orden de llegada. Con «por turno» el reparto depende de a quién le tocaba la ronda; aquí empieza en la primera fila. Cada agente atiende una llamada; las demás esperan en cola al próximo agente con todas las habilidades que piden.
 >
 > Se usa en la página: https://aaramirez.github.io/call-center/05-acd-y-distribucion.html#05-lab-1
 
@@ -125,7 +125,7 @@ El objetivo de Contacto Uno para Fibra Ejemplo es el clásico **80/20**: el 80 %
 | 44 | 85 % | 21 % | 86,1 % | 10,1 s |
 | 46 | 81 % | 12 % | 93,1 % | 4,4 s |
 
-Mira la columna de la espera. De 46 a 44 agentes, la espera media sube unos 6 segundos. De 43 a 42, sube 9. De 41 a 40, casi 30. Y con 38 agentes, apenas por encima de los 37,3 erlangs, la espera media pasaría de 7 minutos y la cola no pararía de crecer. **Cerca del límite, cada agente que falta pesa más que el anterior.** Por eso Sergio, el analista de fuerza de trabajo, planifica 43 agentes para esa media hora y no 40: con 42 ya no se cumple el 80/20, y si dos agentes se van al baño a la vez, la cola lo nota en un minuto.
+Mira la columna de la espera. De 46 a 44 agentes, la espera media sube unos 6 segundos. De 43 a 42, sube 9. De 41 a 40, casi 30. Y con 38 agentes, apenas por encima de los 37,3 erlangs, la espera media pasaría de 7 minutos; con 37 o menos, la cola crece sin fin. **Cerca del límite, cada agente que falta pesa más que el anterior.** Por eso Sergio, el analista de fuerza de trabajo, planifica 43 agentes para esa media hora y no 40: con 42 ya no se cumple el 80/20, y si dos agentes se van al baño a la vez, la cola lo nota en un minuto.
 
 *Diagrama: **La curva del palo de hockey.** Eje horizontal: agentes conectados en la cola de Fibra Ejemplo, de 39 a 48, con 37,3 erlangs de tráfico. Barras: espera media en segundos según Erlang C; sobre cada barra, la ocupación. A la derecha la curva es casi plana (de 48 a 44 agentes la espera apenas pasa de 2 a 10 segundos); a la izquierda se dispara (con 39 agentes, 136 segundos). Una línea marca los 43 agentes del plan (80,7 % en 20 s) y otra, los 42 con los que ya no se cumple el objetivo.* ([ver el diagrama](https://aaramirez.github.io/call-center/05-acd-y-distribucion.html#05-diagrama-5))
 
@@ -165,11 +165,11 @@ El abandono tiene además un efecto que engaña: **cuando la cola se llena, los 
 
 Hay tres cosas que bajan el abandono sin poner más agentes: **decir la verdad sobre la espera** (anunciar la posición o el tiempo estimado ayuda a que el cliente decida a tiempo, en lugar de colgar a los tres minutos frustrado), **ofrecer la devolución de la llamada** de la sección anterior, y **resolver en el IVR** lo que se puede, como el aviso de falla masiva que escuchó Héctor: cada cliente que ya sabe que hay una cuadrilla trabajando y cuelga contento es una llamada menos en la cola.
 
-> **Un caso real.** Un centro de contacto de la región que atendía a un operador de fibra tenía su cola de soporte con los agentes justos para el 80/20 en un día normal. Cuando hubo un corte grande un lunes por la mañana, las llamadas se triplicaron en veinte minutos; la espera pasó de segundos a más de diez minutos y el abandono superó el 40 %. Lo que más ayudó no fueron los agentes que se sumaron desde otras colas, sino dos cambios en el IVR: anunciar la falla por zona apenas el centro de operaciones la confirmó y ofrecer la devolución de la llamada cuando la espera estimada pasaba de cinco minutos. Después crearon un procedimiento: con cada falla masiva confirmada, el aviso en el IVR se activa en menos de diez minutos.
+> **Un caso real.** Un centro de contacto de la región que atendía a un operador de fibra tenía su cola de soporte con los agentes justos para el 80/20 en un día normal. Cuando hubo un corte grande un lunes por la mañana, las llamadas se triplicaron en veinte minutos; la espera pasó de segundos a más de diez minutos y el abandono superó el 40 %. Lo que más ayudó no fueron los agentes que se sumaron desde otras colas, sino dos cambios en el IVR: anunciar la falla por zona apenas el centro de operaciones la confirmó y ofrecer la devolución de la llamada a quien ya llevaba dos minutos esperando. Después crearon un procedimiento: con cada falla masiva confirmada, el aviso en el IVR se activa en menos de diez minutos.
 
 > **En la práctica.** Cuando una supervisora mira el tablero de su cola, las tres preguntas que se hace son estas: ¿cuántas llamadas esperan y desde hace cuánto la más vieja?, ¿cuántos agentes están disponibles, en llamada y en pausa?, ¿cómo vamos en la media hora contra el 80/20? Si la llamada más vieja pasa de un minuto, Mónica no espera al reporte del día: pide que los agentes en trabajo posterior lo terminen, posterga una formación o activa el desborde. Con 43 agentes y 37,3 erlangs, dos agentes en pausa no planificada ya bastan para pasar del 80 % al 64 %.
 
-Volvamos a Héctor. A las 9:00 había seis llamadas antes que él. El ACD le dio prioridad normal, lo puso en la cola de soporte de Fibra Ejemplo y, a los 16 segundos, cuando Lucía terminó su trabajo posterior y era la agente con más tiempo libre entre las que tenían la habilidad de soporte, le entregó la llamada. En ese mismo instante, la pantalla de Lucía empezó a llenarse con los datos de Héctor, la falla de su zona y el estado de su ONT. Cómo se llena esa pantalla es el tema del [capítulo 6](https://aaramirez.github.io/call-center/06-cti-y-ficha-del-cliente.html).
+Volvamos a Héctor. A las 9:00:40 tenía dos llamadas delante. El ACD le dio prioridad normal y lo puso al final de la cola de soporte de Fibra Ejemplo. Con 43 agentes terminando llamadas, en 16 segundos se liberaron tres: los dos primeros se llevaron las llamadas más antiguas y, a las 9:00:56, cuando Lucía terminó su trabajo posterior, la llamada de Héctor era la primera de la cola y el ACD se la entregó. En ese mismo instante, la pantalla de Lucía empezó a llenarse con los datos de Héctor, la falla de su zona y el estado de su ONT. Cómo se llena esa pantalla es el tema del [capítulo 6](https://aaramirez.github.io/call-center/06-cti-y-ficha-del-cliente.html).
 
 ### Pruébate
 
@@ -180,7 +180,7 @@ Volvamos a Héctor. A las 9:00 había seis llamadas antes que él. El ACD le dio
 - **Llegan 600 llamadas por hora con un AHT de 300 segundos. ¿Cuál es el tráfico?**
   Respuesta: 600 × 300 ÷ 3.600 = 50 erlangs.
 - **Con 37,3 erlangs, ¿por qué no alcanza con 38 agentes?**
-  Respuesta: Porque las llamadas llegan al azar: con una ocupación del 98 % casi no queda margen para los picos, la espera media pasa de 7 minutos y la cola no se vacía.
+  Respuesta: Porque las llamadas llegan al azar: con una ocupación del 98 % casi no queda margen para los picos y la espera media pasa de 7 minutos; con 37 agentes o menos, la cola crece sin fin.
 - **¿Qué ventaja tiene la cola virtual con devolución de la llamada para el centro, además de la del cliente?**
   Respuesta: Baja el abandono y libera canales de troncal, porque el cliente no ocupa una línea mientras espera.
 - **Si el nivel de servicio mejora pero el abandono sube, ¿por qué no es buena noticia?**
@@ -194,8 +194,8 @@ Volvamos a Héctor. A las 9:00 había seis llamadas antes que él. El ACD le dio
    Pista: busca «proceso de Poisson llegadas aleatorias».
 2. ¿Qué es Erlang B, en qué se diferencia de Erlang C y por qué se usa para las troncales?
    Pista: busca «Erlang B fórmula de bloqueo».
-3. ¿Cómo funciona el modelo Erlang A y qué datos de paciencia necesita?
-   Pista: busca «Erlang A modelo de Palm abandono».
+3. ¿Cómo se mide en la práctica la paciencia de los clientes a partir de los registros de llamadas, incluidos los que no colgaron?
+   Pista: busca «customer patience estimation call center abandonment data».
 4. ¿Por qué algunos centros usan objetivos como 90/10 o 70/30 en lugar de 80/20, y quién los decide?
    Pista: busca «service level objective call center 80/20 origen».
 5. ¿Qué es el enrutamiento predictivo o por emparejamiento (*predictive behavioral routing*) y qué datos usa?

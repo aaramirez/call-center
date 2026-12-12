@@ -13,7 +13,7 @@ licencia: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es)
 
 > Versión en Markdown de la página, para leerla con un asistente de IA. Los laboratorios y diagramas interactivos están en https://aaramirez.github.io/call-center/12-contact-center-en-la-nube.html.
 
-Julián, el jefe de tecnología de Contacto Uno, tiene una reunión con la gerencia el viernes. El contrato de mantenimiento de la plataforma vence el año que viene, los servidores tienen seis años y Banco Ejemplo pidió algo nuevo: que veinte de sus agentes nocturnos puedan trabajar desde casa. Julián tiene que llevar una recomendación con tres caminos: renovar todo en la sala de servidores propia, llevar los mismos equipos a un centro de datos de terceros o alquilar la plataforma completa en la nube.
+Julián, el jefe de tecnología de Contacto Uno, tiene una reunión con la gerencia el viernes. El contrato de mantenimiento de la plataforma vence el año que viene, los servidores tienen seis años y Banco Ejemplo pidió algo nuevo: que sus agentes nocturnos (veinte entre todos los turnos de la noche, unos siete a la vez) puedan trabajar desde casa. Julián tiene que llevar una recomendación con tres caminos: renovar todo en la sala de servidores propia, llevar los mismos equipos a un centro de datos de terceros o alquilar la plataforma completa en la nube.
 
 Para Lucía y para Gabriel, el cambio debería ser invisible: la llamada tiene que sonar, la ficha tiene que aparecer y la voz tiene que oírse clara. Para Héctor y para Patricia, también. Pero detrás de esa pantalla cambia quién compra los servidores, quién actualiza el software, cómo se paga, por dónde viaja la voz y qué pasa si se corta Internet. Este capítulo recorre esas decisiones.
 
@@ -35,14 +35,14 @@ Lo que nunca se delega es lo que el patrón de este capítulo llama la operació
 
 ## Pago por agente y por minuto: el costo frente a la central propia
 
-La forma de pagar es la diferencia que más se nota en finanzas. Con la central propia, el gasto grande viene al principio: servidores, licencias, instalación. Se llama **inversión de capital** (*Capital Expenditure*, CAPEX) y se amortiza en varios años. Después vienen el mantenimiento anual (que suele rondar una quinta parte del valor de las licencias), los técnicos y, cada cinco a siete años, la renovación del hardware.
+La forma de pagar es la diferencia que más se nota en finanzas. Con la central propia, el gasto grande viene al principio: servidores, licencias, instalación. Se llama **inversión de capital** (*Capital Expenditure*, CAPEX) y se amortiza en varios años. Después vienen el mantenimiento anual (que suele rondar una quinta parte del valor de los equipos y las licencias), los técnicos y, cada cinco a siete años, la renovación del hardware.
 
 En la nube casi todo es **gasto operativo** (*Operating Expenditure*, OPEX), que se paga mes a mes. Los modelos de cobro más comunes del mercado son:
 
 - **Por agente nombrado** (*named user*): un precio mensual por cada persona que tiene usuario, se conecte o no.
 - **Por agente concurrente** (*concurrent user*): por el máximo de agentes conectados a la vez.
 - **Por uso**: por minuto de llamada, por mensaje o por hora conectada.
-- **Por paquete de funciones**: el precio sube si se agregan la grabación de pantalla, la gestión de la fuerza de trabajo (WFM), la analítica de voz o las funciones de IA.
+- **Por paquete de funciones**: el precio sube si se agregan la grabación de pantalla, la gestión de la fuerza de trabajo (**WFM**, *Workforce Management*, planificar cuántos agentes hacen falta y en qué horarios), la analítica de voz o las funciones de **IA** (*Artificial Intelligence*, inteligencia artificial: programas que reconocen voz y texto y sugieren respuestas).
 
 En los dos modelos se paga aparte el **transporte de la voz**: las troncales y los minutos hacia la red telefónica (capítulo 3), que a veces vende el propio proveedor de la nube y a veces un operador.
 
@@ -58,7 +58,7 @@ Lo que la cuenta suele olvidar es lo que no se va con la nube: alguien sigue dis
 >
 > Mueve los puestos, los años, el crecimiento anual y el precio mensual por agente en la nube, y activa o no un pico de temporada. Mira el costo acumulado de cada opción año por año, en qué año se cruzan las curvas y cuánto cuesta cada puesto por mes. Prueba con 30 puestos y con 300.
 >
-> Números de ejemplo, en miles de una moneda cualquiera. Central propia: 80 de equipos fijos, 1,2 de licencias por puesto, 20 % anual de mantenimiento, 2 técnicos de 36 al año y renovación del hardware al quinto año. Nube: 30 de implementación, el precio mensual por agente y 1 administrador de 36 al año. Las troncales y los minutos se pagan igual en las dos y no están en la cuenta.
+> Números de ejemplo, en miles de una moneda cualquiera. Central propia: 80 de equipos fijos, 1,2 de licencias por puesto, 20 % anual de mantenimiento sobre equipos y licencias, 2 técnicos de 36 al año y renovación del hardware al quinto año. Nube: 30 de implementación, el precio mensual por agente y 1 administrador de 36 al año. Las troncales y los minutos se pagan igual en las dos y no están en la cuenta.
 >
 > Se usa en la página: https://aaramirez.github.io/call-center/12-contact-center-en-la-nube.html#12-lab-1
 
@@ -79,7 +79,7 @@ Al elegir, Julián compara cosas que no salen en la publicidad: en qué región 
 
 La plataforma sola no sabe quién es Héctor ni si su barrio tiene una falla. Esa información está en los sistemas de Fibra Ejemplo: el **CRM** (*Customer Relationship Management*, gestión de la relación con el cliente), el sistema que vigila la red y el que guarda el estado de cada **ONT** (*Optical Network Terminal*, terminal de red óptica, el equipo de fibra de la casa). Para que el IVR avise de la falla y la ficha aparezca en la pantalla de Lucía (capítulos 4 y 6), la plataforma tiene que **preguntarle** a esos sistemas.
 
-En la nube eso se hace con **API** (*Application Programming Interface*, interfaz de programación de aplicaciones): puertas que un sistema publica para que otros le hagan preguntas o le pidan acciones con un formato fijo. Casi siempre son **API REST**: pedidos por HTTPS a una dirección, con la respuesta en **JSON** (*JavaScript Object Notation*), un formato de texto con pares de nombre y valor que leen igual una persona y un programa.
+En la nube eso se hace con **API** (*Application Programming Interface*, interfaz de programación de aplicaciones): puertas que un sistema publica para que otros le hagan preguntas o le pidan acciones con un formato fijo. Casi siempre son **API REST** (*Representational State Transfer*, transferencia de estado representacional, un estilo de API basado en pedidos web): pedidos por **HTTPS** (*Hypertext Transfer Protocol Secure*, protocolo seguro de transferencia de hipertexto, el de las páginas con candado) a una dirección, con la respuesta en **JSON** (*JavaScript Object Notation*), un formato de texto con pares de nombre y valor que leen igual una persona y un programa.
 
 Hay dos direcciones de integración:
 
@@ -102,7 +102,7 @@ La nube hizo fácil algo que antes era difícil: que un agente trabaje desde su 
 
 **Pérdida de paquetes** (*packet loss*): paquetes que nunca llegan, por un Wi-Fi saturado, una red congestionada o un cable en mal estado. Cada paquete perdido es un trocito de voz que falta. Los teléfonos rellenan los huecos chicos con un **ocultamiento de pérdida** (*Packet Loss Concealment*, PLC), que repite o estira el sonido anterior, pero por encima del **1 %** de pérdida la voz se empieza a oír entrecortada o «robótica».
 
-¿Cómo se juntan los tres en una sola nota? Con el **modelo E** de la recomendación **UIT-T G.107**, que calcula un **factor R** de 0 a 100 a partir del retardo, la pérdida y el códec, y lo traduce a la **nota media de opinión** (*Mean Opinion Score*, MOS), la escala de 1 a 5 que usarían personas reales para calificar la llamada. Una llamada con MOS de 4 o más se oye muy bien; por debajo de 3,6, muchos usuarios ya están insatisfechos.
+¿Cómo se juntan los tres en una sola nota? Con el **modelo E** de la recomendación **UIT-T G.107**, que calcula un **factor R** de 0 a 100 a partir del retardo, la pérdida y el **códec** (*codec*, de «codificador-decodificador»: el método que convierte la voz en datos y los datos otra vez en voz), y lo traduce a la **nota media de opinión** (*Mean Opinion Score*, MOS), la escala de 1 a 5 que usarían personas reales para calificar la llamada. Una llamada con MOS de 4 o más se oye muy bien; por debajo de 3,6, muchos usuarios ya están insatisfechos.
 
 *Diagrama: **Por dónde viaja la voz de un agente en casa.** De izquierda a derecha: la diadema y la computadora de Gabriel con el navegador, el Wi-Fi y el router de su casa, la red de su operador, Internet, la plataforma en la nube y, al otro lado, la red telefónica hasta el celular de Patricia. Debajo de cada tramo, qué problema suele aparecer ahí: el Wi-Fi compartido con otros aparatos agrega jitter y pérdida, el router se llena cuando alguien descarga algo (latencia bajo carga), la distancia hasta la región de la nube agrega latencia. Abajo, una regla con los valores de referencia: menos de 150 ms de latencia en una dirección (UIT-T G.114), menos de 30 ms de jitter y menos de 1 % de pérdida.* ([ver el diagrama](https://aaramirez.github.io/call-center/12-contact-center-en-la-nube.html#12-diagrama-3))
 
@@ -123,17 +123,18 @@ En la práctica, los centros que trabajan con agentes en casa ponen reglas: cabl
 Vas a mandar 30 mensajes de prueba a un servidor público de Cloudflare (`1.1.1.1`) y medir cuánto tardan en ir y volver y cuánto varía ese tiempo. Es una prueba liviana y de solo lectura. Hazla dos veces: una con tu computadora conectada por cable o cerca del router, y otra lejos del router, por Wi-Fi.
 
 ```
-# Windows (PowerShell)
+# Windows
 ping -n 30 1.1.1.1
-$t = Test-Connection 1.1.1.1 -Count 30 | ForEach-Object { if ($_.Latency) { $_.Latency } else { $_.ResponseTime } }
-$d = for ($i = 1; $i -lt $t.Count; $i++) { [math]::Abs($t[$i] - $t[$i-1]) }; "latencia media: {0:N1} ms, jitter medio: {1:N1} ms" -f ($t | Measure-Object -Average).Average, ($d | Measure-Object -Average).Average
+$t = Test-Connection 1.1.1.1 -Count 30 | ForEach-Object { if ($null -ne $_.Latency) { $_.Latency } else { $_.ResponseTime } }
+$d = for ($i = 1; $i -lt $t.Count; $i++) { [math]::Abs($t[$i] - $t[$i-1]) }
+"latencia media: {0:N1} ms, jitter medio: {1:N1} ms" -f ($t | Measure-Object -Average).Average, ($d | Measure-Object -Average).Average
 
 # macOS y Linux
 ping -c 30 1.1.1.1
 ```
 
-1. Anota el tiempo mínimo, el promedio y el máximo de ida y vuelta, y si se perdió algún paquete (la última línea del resultado).
-2. En Windows, la tercera línea calcula el jitter como el promedio de la diferencia entre una respuesta y la siguiente. En macOS y Linux, mira el último número de la línea final (`mdev` o `stddev`), que mide cuánto se alejan los tiempos del promedio.
+1. `ping` es la medición que tienes que leer: anota el tiempo mínimo, el promedio y el máximo de ida y vuelta, y si se perdió algún paquete (la última línea del resultado).
+2. En Windows, las otras tres líneas son opcionales: ejecútalas en orden, en la misma ventana de PowerShell, porque cada una usa lo que guardó la anterior. Calculan el jitter como el promedio de la diferencia entre una respuesta y la siguiente. En macOS y Linux, mira el último número de la línea final (`mdev` o `stddev`), que mide cuánto se alejan los tiempos del promedio.
 3. Repite lejos del router y, si puedes, mientras alguien de la casa mira un video.
 
 **Qué observar:** `ping` mide ida y vuelta, así que la latencia de una sola dirección es más o menos la mitad del promedio. Con fibra y cable, lo normal es ver pocos milisegundos de jitter y cero pérdidas; lejos del router o con la red cargada, el jitter y el máximo suben, y puede aparecer algún paquete perdido. El servidor de la plataforma de un centro de contacto puede estar más lejos que `1.1.1.1`, que responde desde un punto cercano a ti, así que la latencia hacia la nube real será mayor.
@@ -165,11 +166,11 @@ Cambiar de plataforma es como cambiar el motor de un avión en vuelo: el centro 
 
 ## Dónde entra la IA: asistencia al agente, resúmenes y bots
 
-Las plataformas en la nube traen cada vez más funciones de **inteligencia artificial** (*Artificial Intelligence*, IA), y conviene saber dónde encajan sin confundirlas con magia. En una línea cada una: la **asistencia al agente** transcribe la llamada en vivo y le sugiere a Lucía el artículo de la base de conocimiento que corresponde; el **resumen automático** escribe la nota del trabajo posterior, lo que puede bajar esos 60 segundos del **AHT** (*Average Handling Time*, tiempo medio de atención); la **analítica** clasifica los motivos de todas las llamadas (capítulo 7), y los **bots de voz y de chat** atienden solos los casos simples, como el aviso de falla masiva o el bloqueo de una tarjeta. Todo eso usa los mismos datos y APIs de este capítulo. El diseño de esos bots y sus límites están a fondo en [Chatbots empresariales](https://aaramirez.github.io/chatbots-empresariales/temario.html).
+Las plataformas en la nube traen cada vez más funciones de IA, y conviene saber dónde encajan sin confundirlas con magia. En una línea cada una: la **asistencia al agente** transcribe la llamada en vivo y le sugiere a Lucía el artículo de la base de conocimiento que corresponde; el **resumen automático** escribe la nota del trabajo posterior, lo que puede bajar esos 60 segundos del **AHT** (*Average Handling Time*, tiempo medio de atención); la **analítica** clasifica los motivos de todas las llamadas (capítulo 7), y los **bots de voz y de chat** atienden solos los casos simples, como el aviso de falla masiva o el bloqueo de una tarjeta. Todo eso usa los mismos datos y APIs de este capítulo. El diseño de esos bots y sus límites están a fondo en [Chatbots empresariales](https://aaramirez.github.io/chatbots-empresariales/temario.html).
 
 > **En la práctica.** Si te toca participar en una decisión de nube, lleva cuatro preguntas. ¿Quién hará las integraciones con nuestros sistemas y cuánto cuestan? ¿En qué región están los datos y qué dice la ley del país sobre eso? ¿Cómo sacamos las grabaciones y los registros si mañana cambiamos de proveedor? ¿Qué conexión mínima pediremos a cada agente en casa y cómo la vamos a medir? Si nadie tiene la respuesta, el precio por agente todavía no dice cuánto va a costar.
 
-Julián llegó el viernes con una recomendación mixta: pasar a la nube la cola nocturna del banco primero, con sus veinte agentes en casa, medir seis meses la calidad de la voz y el costo real, y decidir después el resto. La plataforma se puede alquilar; el criterio para elegirla, no.
+Julián llegó el viernes con una recomendación mixta: pasar a la nube la cola nocturna del banco primero, con sus veinte agentes en casa (unos siete a la vez), medir seis meses la calidad de la voz y el costo real, y decidir después el resto. La plataforma se puede alquilar; el criterio para elegirla, no.
 
 **Lo que te llevas:** en la nube se alquila la plataforma, no la operación: los flujos, las colas y las personas siguen siendo trabajo propio.
 
@@ -194,8 +195,8 @@ Julián llegó el viernes con una recomendación mixta: pasar a la nube la cola 
 
 1. ¿Qué es la portabilidad numérica y cómo funciona en tu país para los números gratuitos?
    Pista: busca el nombre de tu regulador y «portabilidad numérica números 0800».
-2. ¿Qué es el «bufferbloat» y cómo se mide en un router doméstico?
-   Pista: busca «bufferbloat test».
+2. ¿Qué técnicas de gestión de colas en un router, como CoDel o fq_codel, evitan que la latencia suba cuando la conexión está ocupada?
+   Pista: busca «fq_codel CoDel [RFC 8289](https://www.rfc-editor.org/rfc/rfc8289)».
 3. ¿Qué es una arquitectura multiinquilino (*multi-tenant*) y cómo separa los datos de cada cliente en una misma plataforma?
    Pista: busca «multi-tenant SaaS data isolation».
 4. ¿Qué es el códec Opus y por qué lo usan los navegadores en WebRTC en lugar de G.711?

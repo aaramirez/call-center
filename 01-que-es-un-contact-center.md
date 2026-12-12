@@ -15,7 +15,7 @@ licencia: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es)
 
 Es lunes, son las nueve de la mañana y en el piso de **Contacto Uno** suenan las llamadas sin parar. En una pared, una pantalla grande muestra dos filas de números. La primera dice «Fibra Ejemplo: 38 llamadas en curso, 6 esperando, la más antigua hace 12 segundos». La segunda dice «Banco Ejemplo: 9 en curso, ninguna esperando». Mónica, la supervisora de la cola de Fibra Ejemplo, mira la primera fila con atención: hace veinte minutos una cuadrilla de una obra municipal cortó un cable en el barrio Las Acacias y los teléfonos empezaron a sonar más que de costumbre.
 
-Contacto Uno es un **centro de contacto** (*contact center*) inventado para este curso: una empresa de la región, con unos 180 puestos de trabajo, que atiende por teléfono y por escrito a los clientes de otras dos empresas. Una es **Fibra Ejemplo**, el operador de fibra hasta el hogar que aparece en todos los cursos de telecomunicaciones de esta biblioteca. La otra es **Banco Ejemplo**, un banco mediano de la región. Cada una tiene su línea gratuita y su equipo de agentes, y comparten edificio, sistemas y técnicos.
+Contacto Uno es un **centro de contacto** (*contact center*) inventado para este curso: una empresa de la región, con unos 180 puestos de trabajo, que atiende por teléfono y por escrito a los clientes de otras dos empresas. Una es **Fibra Ejemplo**, el operador de fibra hasta el hogar (**FTTH**, *Fiber To The Home*) que aparece en todos los cursos de telecomunicaciones de esta biblioteca. La otra es **Banco Ejemplo**, un banco mediano de la región. Cada una tiene su línea gratuita y su equipo de agentes, y comparten edificio, sistemas y técnicos.
 
 Este capítulo dibuja el mapa de ese lugar: qué es un centro de contacto, para qué existe, qué tipos de trabajo hace, por qué una empresa lo tiene propio o lo contrata afuera, quién trabaja en él y qué sistemas lo sostienen. Al final conocerás a las dos personas cuyas llamadas seguiremos durante todo el curso.
 
@@ -27,7 +27,7 @@ Un centro de contacto es esa recepción, pero para miles de clientes que no est�
 
 La analogía también muestra lo que no se ve. El huésped solo ve al recepcionista, pero el recepcionista depende de que el sistema de reservas funcione, de que alguien haya puesto la cantidad justa de gente en el turno y de que los teléfonos internos conecten. En un centro de contacto pasa lo mismo: el cliente oye a una persona, y detrás de esa voz trabaja una cadena de sistemas.
 
-*Diagrama: **El mapa de Contacto Uno.** Cuatro franjas, de izquierda a derecha. Primero, los clientes con su teléfono o su chat. Luego, la red pública de los operadores, por donde llegan las llamadas a los números gratuitos. En el centro, Contacto Uno: la puerta de seguridad de la voz (SBC), la central telefónica, el menú automático (IVR), el distribuidor de llamadas (ACD) y los agentes, con la grabación, la planificación de turnos (WFM) y los reportes alrededor. A la derecha, los sistemas de cada empresa cliente: la ficha y el estado del servicio de Fibra Ejemplo, y la ficha y las tarjetas de Banco Ejemplo, a los que se llega por la integración con la computadora (CTI). Cada capítulo del curso enciende una de estas cajas.* ([ver el diagrama](https://aaramirez.github.io/call-center/01-que-es-un-contact-center.html#01-diagrama-1))
+*Diagrama: **El mapa de Contacto Uno.** Cuatro franjas, de izquierda a derecha. Primero, los clientes con su teléfono o su chat. Luego, la red pública de los operadores, por donde llegan las llamadas a los números gratuitos. En el centro, Contacto Uno: la puerta de seguridad de la voz (**SBC**, *Session Border Controller*, controlador de borde de sesión), la central telefónica, el menú automático (**IVR**, *Interactive Voice Response*, respuesta de voz interactiva), el distribuidor de llamadas (**ACD**, *Automatic Call Distribution*, distribución automática de llamadas) y los agentes, con la grabación, la planificación de turnos (**WFM**, *Workforce Management*, gestión de la fuerza de trabajo) y los reportes alrededor. A la derecha, los sistemas de cada empresa cliente: la ficha y el estado del servicio de Fibra Ejemplo (con el de la **ONT**, *Optical Network Terminal*, terminal óptico de red, el equipo de fibra que está dentro de la casa), y la ficha y las tarjetas de Banco Ejemplo, a los que se llega por la integración de telefonía y computadora (**CTI**, *Computer Telephony Integration*). Cada capítulo del curso enciende una de estas cajas.* ([ver el diagrama](https://aaramirez.github.io/call-center/01-que-es-un-contact-center.html#01-diagrama-1))
 
 ## Call center y contact center: de la voz a todos los canales
 
@@ -106,9 +106,9 @@ Casi siempre el contrato agrega un **acuerdo de nivel de servicio** (*Service Le
 
 > **Laboratorio interactivo: ¿Propio o tercerizado?**
 >
-> Mueve las llamadas que recibe la empresa cada mes, lo que le cuesta un agente propio y lo que cobra el tercero por minuto atendido. Mira cuántos agentes necesitaría un centro propio, cuánto costaría cada opción y en qué volumen se cruzan las dos líneas. Las cifras son de ejemplo y no corresponden a ningún contrato real.
+> Mueve las llamadas que recibe la empresa cada mes, lo que le cuesta un agente propio y lo que cobra el tercero por minuto atendido. Mira cuántos agentes necesitaría un centro propio (con margen para la hora pico y para cubrir todos los turnos), cuánto costaría cada opción y en qué volumen se cruzan las dos líneas. Las cifras son de ejemplo y no corresponden a ningún contrato real.
 >
-> Supuestos de ejemplo: cada llamada ocupa 320 segundos del agente (conversación, espera y trabajo posterior); un agente propio atiende 120 horas al mes de las 160 que se le pagan; hay un supervisor cada 15 agentes, que cuesta 1,5 veces un agente; la plataforma, el edificio y la tecnología propios cuestan $15.000 fijos más $150 por puesto. El tercero cobra los mismos 320 segundos por llamada.
+> Supuestos de ejemplo: cada llamada ocupa 320 segundos del agente (conversación, espera y trabajo posterior); un agente propio atiende 120 horas al mes de las 160 que se le pagan; como el centro se dimensiona para la hora pico y debe cubrir todos los turnos, el número de agentes se calcula con la carga media más un 30 % de margen; hay un supervisor cada 15 agentes, que cuesta 1,5 veces un agente; la plataforma, el edificio y la tecnología propios cuestan $15.000 fijos más $150 por puesto. El tercero cobra los mismos 320 segundos por llamada.
 >
 > Se usa en la página: https://aaramirez.github.io/call-center/01-que-es-un-contact-center.html#01-lab-2
 
@@ -136,21 +136,21 @@ Una idea que conviene llevarse desde ya: el agente es la parte más costosa del 
 
 Ahora las piezas. Cada una tiene su capítulo; aquí basta con saber qué hace y con quién habla. El orden sigue el camino de una llamada entrante.
 
-**Las troncales** (*trunks*) son las líneas por las que entran y salen las llamadas desde la red pública. Antes eran circuitos físicos; hoy casi siempre son **troncales SIP** (*SIP trunks*), llamadas que viajan como datos por una conexión a Internet o por un enlace privado con el operador.
+**Las troncales** (*trunks*) son las líneas por las que entran y salen las llamadas desde la red pública. Antes eran circuitos físicos; hoy casi siempre son **troncales SIP** (*SIP trunks*, por el protocolo **SIP**, *Session Initiation Protocol*, protocolo de inicio de sesión), llamadas que viajan como datos por una conexión a Internet o por un enlace privado con el operador.
 
-**El SBC** (*Session Border Controller*, controlador de borde de sesión) es la puerta de seguridad de la voz: está en el borde, entre la red del operador y la red del centro de contacto, y deja pasar solo las llamadas legítimas.
+**El SBC** es la puerta de seguridad de la voz: está en el borde, entre la red del operador y la red del centro de contacto, y deja pasar solo las llamadas legítimas.
 
 **La central telefónica** o **PBX** (*Private Branch Exchange*, central privada) recibe cada llamada y decide a dónde va según el número marcado. Tiene las extensiones de los agentes y las reglas de marcación. El capítulo [Central y troncales SIP](https://aaramirez.github.io/call-center/03-central-y-troncales-sip.html) abre estas tres piezas.
 
-**El IVR** (*Interactive Voice Response*, respuesta de voz interactiva) es el menú que contesta primero: «para soporte técnico, marque 1». Identifica al cliente, resuelve lo simple y averigua qué necesita lo demás. Capítulo [IVR](https://aaramirez.github.io/call-center/04-ivr.html).
+**El IVR** es el menú que contesta primero: «para soporte técnico, marque 1». Identifica al cliente, resuelve lo simple y averigua qué necesita lo demás. Capítulo [IVR](https://aaramirez.github.io/call-center/04-ivr.html).
 
-**El ACD** (*Automatic Call Distribution*, distribución automática de llamadas) pone las llamadas en colas y elige qué agente atiende cada una, según quién está libre, quién sabe de qué y quién lleva más tiempo esperando. Capítulo [ACD y distribución](https://aaramirez.github.io/call-center/05-acd-y-distribucion.html).
+**El ACD** pone las llamadas en colas y elige qué agente atiende cada una, según quién está libre, quién sabe de qué y quién lleva más tiempo esperando. Capítulo [ACD y distribución](https://aaramirez.github.io/call-center/05-acd-y-distribucion.html).
 
-**La CTI** (*Computer Telephony Integration*, integración de telefonía y computación) conecta el teléfono con la computadora del agente: cuando suena la llamada, le dice al sistema quién llama, y el sistema abre la ficha del cliente en la pantalla. **El CRM** (*Customer Relationship Management*, gestión de la relación con el cliente) es donde vive esa ficha: datos, productos, historial de contactos y casos abiertos. En un BPO, el CRM suele ser de la empresa cliente, y Contacto Uno se conecta a él. Capítulo [CTI y ficha del cliente](https://aaramirez.github.io/call-center/06-cti-y-ficha-del-cliente.html).
+**La CTI** conecta el teléfono con la computadora del agente: cuando suena la llamada, le dice al sistema quién llama, y el sistema abre la ficha del cliente en la pantalla. **El CRM** (*Customer Relationship Management*, gestión de la relación con el cliente) es donde vive esa ficha: datos, productos, historial de contactos y casos abiertos. En un BPO, el CRM suele ser de la empresa cliente, y Contacto Uno se conecta a él. Capítulo [CTI y ficha del cliente](https://aaramirez.github.io/call-center/06-cti-y-ficha-del-cliente.html).
 
 **La grabación** (*call recording*) guarda la voz y a veces la pantalla de cada llamada, para la calidad, los reclamos y las obligaciones legales. Capítulo [Grabación y calidad](https://aaramirez.github.io/call-center/07-grabacion-y-calidad.html).
 
-**El WFM** (*Workforce Management*, gestión de la fuerza de trabajo) es el sistema del analista: guarda el historial de llamadas, pronostica, calcula agentes, arma turnos y mide si cada agente está conectado cuando debe. Capítulo [Gestión de la fuerza de trabajo](https://aaramirez.github.io/call-center/08-gestion-de-la-fuerza-de-trabajo.html).
+**El WFM** es el sistema del analista: guarda el historial de llamadas, pronostica, calcula agentes, arma turnos y mide si cada agente está conectado cuando debe. Capítulo [Gestión de la fuerza de trabajo](https://aaramirez.github.io/call-center/08-gestion-de-la-fuerza-de-trabajo.html).
 
 **El marcador** (*dialer*) hace las llamadas salientes de las campañas. Capítulo [Marcadores salientes](https://aaramirez.github.io/call-center/09-marcadores-salientes.html).
 
@@ -222,8 +222,8 @@ La idea con la que cierra este capítulo es la que ordena todo el curso: **un ce
 
 *Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.*
 
-1. ¿Qué cuentan los registros históricos sobre los primeros centros de llamadas de las aerolíneas y por qué fueron las primeras en concentrar las reservas por teléfono?
-   Pista: busca «history of call centers airline reservations».
+1. ¿Qué problema técnico resolvió SABRE en los años sesenta para las reservas de las aerolíneas?
+   Pista: busca «SABRE airline reservation system history».
 2. ¿Qué países de la región se han vuelto exportadores de servicios de centro de contacto y qué los hace atractivos para empresas de otros países?
    Pista: busca «nearshore contact center América Latina».
 3. ¿Qué es la rotación de personal (*attrition*) en un centro de contacto y cuánto suele ser en el sector?
