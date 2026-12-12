@@ -1,0 +1,36 @@
+# Cómo funciona un call center
+
+> Un centro de contacto por dentro, para operadores y para bancos: la llamada de punta a punta, la central y las troncales SIP, el IVR, la distribución de llamadas, la ficha del cliente, la grabación y la calidad, la gestión de la fuerza de trabajo, los marcadores, la omnicanalidad, las métricas y el contact center en la nube.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/call-center/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/call-center/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/call-center/temario.md)
+
+## Parte 1 · El mapa
+
+- [01. Qué es un contact center](https://aaramirez.github.io/call-center/01-que-es-un-contact-center.md)
+- [02. La llamada de punta a punta](https://aaramirez.github.io/call-center/02-la-llamada-de-punta-a-punta.md)
+
+## Parte 2 · La voz y el enrutamiento
+
+- [03. Central y troncales SIP](https://aaramirez.github.io/call-center/03-central-y-troncales-sip.md)
+- [04. IVR](https://aaramirez.github.io/call-center/04-ivr.md)
+- [05. ACD y distribución](https://aaramirez.github.io/call-center/05-acd-y-distribucion.md)
+- [06. CTI y ficha del cliente](https://aaramirez.github.io/call-center/06-cti-y-ficha-del-cliente.md)
+
+## Parte 3 · Personas, calidad y llamadas salientes
+
+- [07. Grabación y calidad](https://aaramirez.github.io/call-center/07-grabacion-y-calidad.md)
+- [08. Fuerza de trabajo (WFM)](https://aaramirez.github.io/call-center/08-gestion-de-la-fuerza-de-trabajo.md)
+- [09. Marcadores salientes](https://aaramirez.github.io/call-center/09-marcadores-salientes.md)
+
+## Parte 4 · Todos los canales, los números y la nube
+
+- [10. Omnicanalidad](https://aaramirez.github.io/call-center/10-omnicanalidad.md)
+- [11. Métricas](https://aaramirez.github.io/call-center/11-metricas.md)
+- [12. En la nube](https://aaramirez.github.io/call-center/12-contact-center-en-la-nube.md)
+- [13. Seguridad y continuidad](https://aaramirez.github.io/call-center/13-seguridad-cumplimiento-y-continuidad.md)
